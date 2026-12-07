@@ -1,0 +1,1912 @@
+{
+  "meta": {
+    "version": "IBME-DISERTASI-BMS-KB-2.1",
+    "source_archive": "Referensi kebijakan new (80 arsip ZIP -> 64 terisi / 68 file terekstrak, 16 arsip kosong)",
+    "total_zips": 80,
+    "extracted_archives": 64,
+    "extracted_files": 68,
+    "empty_archives_count": 16,
+    "empty_archives": [
+      "Lampiran Penyusunan HPS.zip",
+      "Manual Pemeliharaan Jembatan Suspensi.zip",
+      "Pedoman Pemeliharaan Berkala Jembatan.zip",
+      "Pedoman Pemeliharaan Rutin Jembatan.zip",
+      "Pedoman Pemeriksaan Jembatan.zip",
+      "Pedoman Penanggulangan Korosi Tiang Pancang Pipa Baja Jembatan dengan Proteksi Katoda Anoda Karbon.zip",
+      "Pemeliharaan Jembatan Cable Stayed.zip",
+      "Pemeliharaan Jembatan Pelengkung Beton.zip",
+      "Pengawasan dan Pengendalian kendaraan Berdimensi Lebih dan_atau Bermuatan lebih (Over Dimension-Overload_OD-OL) pada Proyek Konstruksi Jalan dan Jembatan.zip",
+      "Perubahan Spesifikasi Teknis Bab 9 Perkerasan Aspal di Lingkungan Grup Pengelola Jalan Tol (BUJT).zip",
+      "Petunjuk Praktis Pemeliharaan Rutin Jalan UPR.03.2 Pemeliharaan Rutin Bangunan Bawah Jembatan.zip",
+      "Petunjuk Praktis Pemeliharaan Rutin Jalan UPR.03.2 Pemeliharaan Rutin Perawatan Aliran Sungai.zip",
+      "Sistem Manajemen Jembatan - Panduan Pemeliharaan dan Rehabilitasi Jembatan.zip",
+      "Sistem Manajemen Jembatan - Standar Spesifikasi Rehabilitasi Jembatan.zip",
+      "Spesifikasi Khusus Divisi 10b - Pemeliharaan Kinerja Jembatan.zip",
+      "Standar Operasional Prosedur Penyusunan SNI Bidang Jalan dan Jembatan.zip"
+    ],
+    "primary_standards": [
+      "TIER 1 (UTAMA): IBME-POL-00 — Kebijakan Utama Disertasi IBME 2.0 (Rev. 2025)",
+      "TIER 1 (UTAMA): IBME-PED-01 & IBME-PED-02 — Buku Pedoman WBS Struktur Atas & Bawah (Rev. 2025)",
+      "TIER 1 (UTAMA): IBME-SOP-01 — SOP Proses Bisnis (10+1 Fase) & 133 SOP Komponen WBS (Rev. 2025)",
+      "TIER 1 (UTAMA): IBME-SMKK-01 — Pedoman Terpadu SMK3/SMKK & Safety Plan IBPRP (Rev. 2025)",
+      "TIER 1 (UTAMA): IBME-SMM-01 — Manual SMM ISO 9001:2015, IK, Checklist & Rekaman Mutu (Rev. 2025)",
+      "TIER 2: Pedoman Pemeriksaan Jembatan No. 01/P/BM/2022 & Buku Saku 1–2 (2021)",
+      "TIER 2: Pedoman Pemeliharaan Rutin (005-02/P/BM/2011), Berkala (005-03/P/BM/2011) & Manual 018/BM/2011",
+      "TIER 2: Juknis Rehabilitasi No. 020/BM/2009, Pd T-02-2004-B & Modul 2 BPSDM (2015)",
+      "TIER 2: Spesifikasi Khusus Divisi 10.b (SKh-2.10.b — SLA 7/14/28 Hari) & Spec Umum 2018 Rev.2 (16.1/SE/Db/2020)",
+      "TIER 2: Permen PUPR No. 10/2021 (SMKK), SE 24/SE/M/2015 (SHMS), SE 11/SE/Db/2021 (BIM) & KPTS 159/2022 Rev. 238/2024"
+    ],
+    "primary_policy_authority": "Kebijakan Utama Disertasi IBME 2.0 (Rev. 2025): Pedoman WBS, SOP (Proses Bisnis & 133 Komponen), SMK3/SMKK & SMM ISO 9001:2015",
+    "dissertation_docs_count": 6,
+    "acuan_regulasi_added": 7,
+    "total_unique_policies": 76,
+    "fulfilled_from_acuan_regulasi": [
+      "Pedoman Pemeriksaan Jembatan No. 01/P/BM/2022",
+      "Pedoman Pemeliharaan Rutin Jembatan No. 005-02/P/BM/2011",
+      "Pedoman Pemeliharaan Berkala Jembatan No. 005-03/P/BM/2011",
+      "Spesifikasi Khusus Divisi 10.b — Pemeliharaan Kinerja Jembatan (SKh-2.10.b)",
+      "Permen PUPR No. 10 Tahun 2021 tentang Pedoman SMKK (Sublampiran A–K)",
+      "Spesifikasi Umum 2018 Revisi 2 (SE Dirjen Bina Marga No. 16.1/SE/Db/2020)",
+      "Modul 2 BPSDM PUPR (2015) — Perbaikan Kerusakan Berdasarkan Bahan Beton"
+    ]
+  },
+  "inspection_types": [
+    {
+      "id": "inventarisasi",
+      "name": "Pemeriksaan Inventarisasi",
+      "cycle": "Awal pembangunan, serah terima, atau pasca rehabilitasi/penggantian",
+      "forms": "Form I-1 s.d. I-4 & Pengkodean 16 Karakter BMS",
+      "scope": "Identitas jembatan, lokasi/KM/STA, tipe lintasan (JN/SL/SM/SB/KA), dimensi P×L, tipe struktur atas/bawah/fondasi, kapasitas beban, dan elemen Level 2–4.",
+      "refs": [
+        "Buku Saku 1 BMS 2021 (Bab 4)",
+        "No. 017/T/BNKT/1990"
+      ]
+    },
+    {
+      "id": "rutin",
+      "name": "Pemeriksaan Rutin",
+      "cycle": "Minimal 1 kali per tahun (di antara jadwal Pemeriksaan Detail)",
+      "forms": "Form Pemeriksaan Rutin BMS & Daftar Simak Keamanan/Keselamatan",
+      "scope": "Verifikasi kondisi aktual Keamanan, Keselamatan, Kenyamanan, riwayat pemeliharaan, drainase, kebersihan, dan deteksi dini kebutuhan Tindakan Darurat.",
+      "refs": [
+        "Buku Saku 1 BMS 2021 (Bab 6)",
+        "Manual 018/BM/2011 (Bab 6.2)"
+      ]
+    },
+    {
+      "id": "detail",
+      "name": "Pemeriksaan Detail",
+      "cycle": "Maksimal 5 tahun sekali, atau segera bila NK ≥ 3 / pasca bencana",
+      "forms": "Form Detail S-R-K-F-P Level 5 -> Level 4 -> Agregasi Level 3–1",
+      "scope": "Penilaian mendalam seluruh elemen jembatan hingga Level 5 menggunakan 5 parameter (Struktur S, Kerusakan R, Kuantitas K, Fungsi F, Pengaruh P) untuk menghasilkan Nilai Kondisi (NK 0–5).",
+      "refs": [
+        "Buku Saku 1 BMS 2021 (Bab 5)",
+        "Pedoman BUJT 159/KPTS/2022 & KPTS 238/2024",
+        "Manual 018/BM/2011 (Tabel 6.5)"
+      ]
+    },
+    {
+      "id": "khusus",
+      "name": "Pemeriksaan Khusus",
+      "cycle": "Kondisional (bila NK ≥ 3/4, keraguan kapasitas, dampak ODOL/gempa/banjir, atau rencana pelebaran/peningkatan kelas beban)",
+      "forms": "Laporan Investigasi NDT/DT & Evaluasi Kapasitas Struktur",
+      "scope": "Pengujian non-destruktif & destruktif (Hammer Test, UPV, Covermeter, Half-Cell Potential, Karbonasi, Core Drill, GPR, TLS, Uji Beban Statis/Dinamis, PIT/PDA).",
+      "refs": [
+        "Buku Saku 1 BMS 2021 (Bab 7 & Tabel A.24–A.28)",
+        "SE Menteri PUPR No. 24/SE/M/2015"
+      ]
+    }
+  ],
+  "handling_categories": {
+    "Pemeliharaan Rutin": {
+      "slug": "rutin",
+      "nk_range": "NK 0 – 1 (dan pekerjaan rutin preventif pada NK 2 non-struktural)",
+      "color": "#0284c7",
+      "summary": "Kegiatan pemeliharaan menerus & preventif sepanjang tahun agar jembatan tetap bersih, kering, aman, dan tidak mengalami percepatan degradasi.",
+      "scope": [
+        "Pembersihan umum lantai jembatan, trotoar, kepala pilar, abutment, dan area sekitar (radius 3 m bebas vegetasi/sampah).",
+        "Pembersihan saluran drainase, pipa cucuran (deck drain) minimal setiap 4 bulan, dan celah siar muai dari pasir/kerikil.",
+        "Pengecatan sederhana pada railing, kerb, dan penanda batas jembatan.",
+        "Penambalan ringan (minor patching) permukaan aspal/beton non-struktural dan penutupan retak rambut (<0,1 mm) dengan sealant.",
+        "Pembersihan tumpukan sampah/hanyutan sungai di sekitar pilar dan perawatan jalan akses inspeksi."
+      ],
+      "refs": [
+        "UPR.03.1 (1992)",
+        "UPR.03.3 (1992)",
+        "Manual 018/BM/2011 (Subbab 8.2)",
+        "Buku Saku 1 BMS 2021 (Tabel A.23)"
+      ]
+    },
+    "Pemeliharaan Berkala": {
+      "slug": "berkala",
+      "nk_range": "NK 2 (Kondisi Rusak Sedang — Terjadwal Periodik)",
+      "color": "#7c3aed",
+      "summary": "Pekerjaan pemeliharaan terencana berulang (siklus 1–8 tahun) untuk mempertahankan kondisi pelayanan dan mencegah eskalasi kerusakan ke level struktural berat.",
+      "scope": [
+        "Pembersihan menyeluruh menggunakan water jet bertekanan tinggi (≥150 bar / 35.000 kPa) dan pembilasan endapan garam/polutan.",
+        "Pengecatan ulang pelindung anti-karat elemen baja/sandaran (siklus 5–7 tahun, tebal lapisan kering min. 150 mikron).",
+        "Penggantian/pelapisan ulang aspal permukaan lantai jembatan (siklus 5–8 tahun, tebal maks. 50 mm; wajib kupas jika akumulasi ≥100 mm agar tidak menambah beban mati).",
+        "Pemeliharaan, pembersihan, dan pelumasan perletakan (bearing) serta penyesuaian baut angkur setiap 1–3 tahun.",
+        "Penggantian komponen siar muai (asphaltic plug, strip seal, karet neoprene) dan perbaikan parapet/railing rusak.",
+        "Perbaikan keretakan/spalling lokal beton (grouting/patching mortar non-shrink) serta perbaikan erosi tebing & pasangan batu pengaman skala lokal."
+      ],
+      "refs": [
+        "Manual 018/BM/2011 (Subbab 8.3)",
+        "Buku Saku 1 BMS 2021 (Tabel A.23)",
+        "Spec Umum Bina Marga 2018 (SE 02/SE/Db/2018)"
+      ]
+    },
+    "Rehabilitasi": {
+      "slug": "rehabilitasi",
+      "nk_range": "NK 3 (Kondisi Rusak Berat) atau kerusakan struktural berat yang membutuhkan pemulihan kapasitas rencana",
+      "color": "#d97706",
+      "summary": "Penanganan struktural besar yang terpisah dari pemeliharaan rutin/berkala untuk mengembalikan kapasitas struktural, stabilitas, dan umur layanan jembatan.",
+      "scope": [
+        "Perbaikan beton struktural berat: kupas beton rusak hingga 15 mm di belakang tulangan, tambah tulangan baru bila kehilangan penampang korosi ≥20% (overlap min. 300 mm), oles bonding epoxy, cor beton/mortar non-shrink mutu ≥30 MPa, curing 3–7 hari.",
+        "Injeksi epoksi bertekanan pada retak struktural (jarak packer 30 cm): Kriteria I (0,1–0,25 mm, <30%) -> injeksi epoksi; Kriteria II (<2 mm, ~50%) -> injeksi epoksi + perkuatan pelat baja / CFRP; Kriteria III (>2 mm, >50% atau bocor) -> bongkar & cor ulang.",
+        "Perkuatan struktur atas menggunakan FRP (CFRP/GFRP), Steel Plate Bonding, atau Metode Prategang Eksternal (batas tegangan tarik efektif maks. 45% kuat putus per Pd T-02-2004-B).",
+        "Penggantian sistem perletakan (bearing) dan siar muai modular dengan prosedur pendongkrakan (jacking) simultan gelagar setinggi 1–2 cm menggunakan flat/hydraulic jack terkalibrasi.",
+        "Penanggulangan gerusan (scour) dan stabilisasi fondasi/sungai: survei batimetri 200 m hulu–hilir, pembangunan bottom controller/check dam untuk pilar, serta krib/bronjong/rip-rap geotekstil minimal 5 m di luar zona scour untuk abutment.",
+        "Penggantian elemen utama/komponen skala besar atau modifikasi struktur bangunan atas/bawah."
+      ],
+      "refs": [
+        "Petunjuk Teknis No. 020/BM/2009",
+        "Manual 018/BM/2011 (Bab 9 & 10)",
+        "Pd T-02-2004-B (2004)",
+        "Buku Saku 1 BMS 2021 (Tabel A.23)"
+      ]
+    },
+    "Penanganan Darurat": {
+      "slug": "darurat",
+      "nk_range": "NK 4 – 5 (Kritis / Runtuh) atau S = 1 (Kondisi Berbahaya / Pasca Bencana / Flag Darurat BUJT)",
+      "color": "#dc2626",
+      "summary": "Tindakan pengamanan segera untuk melindungi keselamatan pengguna jalan dan mencegah keruntuhan progresif, wajib diikuti Pemeriksaan Khusus & Rehabilitasi/Penggantian.",
+      "scope": [
+        "Opsi Darurat BMS (Tabel A.20): (1) Pembatasan beban kendaraan, (2) Penyokongan/Sangga sementara (shoring), (3) Penutupan parsial lajur, (4) Penutupan penuh jembatan, (5) Pengalihan arus / jalan memutar (detour), (6) Pemasangan jembatan sementara (Bailey/temporary bridge).",
+        "Penerapan manajemen lalu lintas daerah pekerjaan darurat dan pengamanan K3 konstruksi (207/KPTS/2016 & SK-162/KPTS/2010).",
+        "Mobilisasi segera tim Pemeriksaan Khusus (NDT/Uji Beban) dan penyusunan DED Rehabilitasi/Penggantian (177/KPTS/2014 & Rev. 105/KPTS/2015)."
+      ],
+      "refs": [
+        "Buku Saku 1 BMS 2021 (Tabel A.20 & A.23)",
+        "Pedoman Darurat 177/KPTS/2014 & Rev. 105/KPTS/2015",
+        "Pengaturan Lalin 207/KPTS/2016"
+      ]
+    }
+  },
+  "s_r_k_f_p_criteria": [
+    {
+      "code": "S",
+      "name": "Struktur",
+      "val_0": "Tidak berbahaya terhadap keselamatan struktur",
+      "val_1": "Berbahaya secara struktural (keruntuhan/kapasitas terancam)"
+    },
+    {
+      "code": "R",
+      "name": "Kerusakan",
+      "val_0": "Kerusakan tidak parah (ringan/permukaan)",
+      "val_1": "Kerusakan parah (dalam, aktif, atau struktural)"
+    },
+    {
+      "code": "K",
+      "name": "Kuantitas / Perkembangan",
+      "val_0": "Luas/volume kerusakan < 30% (struktural) atau < 50% (non-struktural)",
+      "val_1": "Luas/volume kerusakan ≥ 30% (struktural, 159/KPTS/2022) atau ≥ 50% (non-struktural)"
+    },
+    {
+      "code": "F",
+      "name": "Fungsi",
+      "val_0": "Elemen masih berfungsi sesuai desain",
+      "val_1": "Elemen tidak berfungsi lagi"
+    },
+    {
+      "code": "P",
+      "name": "Pengaruh",
+      "val_0": "Tidak memengaruhi elemen lain atau lalu lintas",
+      "val_1": "Memengaruhi elemen lain atau keselamatan/kelancaran lalu lintas"
+    }
+  ],
+  "emergency_options": [
+    {
+      "code": "TD-1",
+      "name": "Pembatasan Beban",
+      "desc": "Pemasangan rambu pembatasan tonase/MST dan portal pembatas kendaraan berat (ODOL)."
+    },
+    {
+      "code": "TD-2",
+      "name": "Penyokongan / Sangga (Shoring)",
+      "desc": "Pemasangan perancah baja/penyangga sementara pada bentang atau kepala pilar kritis."
+    },
+    {
+      "code": "TD-3",
+      "name": "Penutupan Parsial Lajur",
+      "desc": "Penutupan 1–2 lajur di atas gelagar/lantai rusak disertai rambu kerja & manajemen lalin."
+    },
+    {
+      "code": "TD-4",
+      "name": "Penutupan Penuh Jembatan",
+      "desc": "Penghentian total lalu lintas apabila terdeteksi indikasi keruntuhan/deformasi kritis."
+    },
+    {
+      "code": "TD-5",
+      "name": "Pengalihan Arus (Detour)",
+      "desc": "Pengalihan lalu lintas melalui simpang/jalur alternatif selama penanganan darurat."
+    },
+    {
+      "code": "TD-6",
+      "name": "Jembatan Sementara",
+      "desc": "Pemasangan jembatan rangka sementara (Bailey) bila jalur utama tidak dapat dialihkan."
+    }
+  ],
+  "shms_levels": [
+    {
+      "level": 1,
+      "name": "Level 1 — Pemeringkatan (Visual Rating)",
+      "trigger": "NK 0–1 (Jembatan standar kondisi baik)",
+      "instrumentation": "Inspeksi visual rutin BMS tanpa sensor permanen."
+    },
+    {
+      "level": 2,
+      "name": "Level 2 — Penilaian Kondisi (Visual + NDT Dasar)",
+      "trigger": "NK 2 (Pemeliharaan Berkala / pemantauan korosi & retak)",
+      "instrumentation": "Hammer Test, UPV, Covermeter, Half-Cell Potential & pengukuran defleksi berkala."
+    },
+    {
+      "level": 3,
+      "name": "Level 3 — Penilaian Kinerja (Parameter Modal)",
+      "trigger": "NK 3 (Rehabilitasi / jembatan bentang sedang-panjang)",
+      "instrumentation": "Accelerometer getaran, strain gauge, tiltmeter & evaluasi frekuensi alami."
+    },
+    {
+      "level": 4,
+      "name": "Level 4 — Penilaian Detail & Uji Beban",
+      "trigger": "NK 3–4 (Rehabilitasi besar / perkuatan / pasca gempa/ODOL)",
+      "instrumentation": "Uji beban statis-dinamis, kalibrasi model FEM/BIM 3D & sensor real-time multi-kanal."
+    },
+    {
+      "level": 5,
+      "name": "Level 5 — Prediksi Sisa Masa Layanan Online",
+      "trigger": "Jembatan khusus / strategis koridor tol (≥3 siklus tahunan)",
+      "instrumentation": "Sistem SHMS daring berbasis web + WIM Bridge (Pd. 15-2018-B) untuk prediksi fatik & sisa umur."
+    }
+  ],
+  "bms_elements": [
+    {
+      "bms_code": "3.310 / 4.311",
+      "wbs_id": "WBS-1-1-1",
+      "name": "Fondasi Tiang / Sumuran & Aliran Sungai",
+      "komponen": "Bangunan Bawah"
+    },
+    {
+      "bms_code": "3.320 / 4.322",
+      "wbs_id": "WBS-1-2-1",
+      "name": "Dinding Pier, Abutment & Balok Kepala",
+      "komponen": "Bangunan Bawah"
+    },
+    {
+      "bms_code": "3.410 / 3.490",
+      "wbs_id": "WBS-2-1-1",
+      "name": "Gelagar Utama / Box Girder Prategang",
+      "komponen": "Bangunan Atas"
+    },
+    {
+      "bms_code": "3.500 / 4.502",
+      "wbs_id": "WBS-2-2-1",
+      "name": "Sistem Lantai, Lapis Permukaan & Drainase",
+      "komponen": "Bangunan Atas"
+    },
+    {
+      "bms_code": "3.600 / 4.601",
+      "wbs_id": "WBS-2-3-1",
+      "name": "Sambungan Siar Muai (Expansion Joint)",
+      "komponen": "Bangunan Atas"
+    },
+    {
+      "bms_code": "3.610 / 4.611",
+      "wbs_id": "WBS-2-4-1",
+      "name": "Perletakan / Elastomer Bearing Pad",
+      "komponen": "Bangunan Atas"
+    },
+    {
+      "bms_code": "3.620 / 4.621",
+      "wbs_id": "WBS-3-1-1",
+      "name": "Sandaran (Railing), Parapet & Perlengkapan",
+      "komponen": "Perlengkapan"
+    }
+  ],
+  "damage_rules": [
+    {
+      "damage_code": "202",
+      "name": "Retak (Crack)",
+      "aliases": [
+        "retak",
+        "crack",
+        "retak lentur",
+        "retak geser",
+        "retak rambut"
+      ],
+      "applicable_wbs": [
+        "WBS-2-1-1",
+        "WBS-2-2-1",
+        "WBS-1-2-1"
+      ],
+      "ndt_tools": [
+        "Crack Width Microscope / Comparator",
+        "Ultrasonic Pulse Velocity (UPV)",
+        "Rebound Hammer Test",
+        "Covermeter / Rebar Locator"
+      ],
+      "procedures": {
+        "Pemeliharaan Rutin": [
+          "Bersihkan garis retak rambut (<0,1 mm) dari debu, oli, dan lumut menggunakan kompresor udara kering.",
+          "Aplikasikan surface crack sealant / coating kedap air (waterproofing) untuk mencegah penetrasi air hujan & karbonasi (Manual 018/BM/2011 Subbab 8.2)."
+        ],
+        "Pemeliharaan Berkala": [
+          "Lakukan pemetaan panjang & lebar retak (0,1–0,25 mm, luasan <30% — Kriteria I).",
+          "Pasang nipple/packer injeksi sepanjang garis retak dengan jarak spasi 30 cm dan tutup permukaan dengan epoxy sealing paste.",
+          "Lakukan injeksi resin epoksi viskositas rendah bertekanan terkontrol dari bawah ke atas hingga penuh (Petunjuk Teknis 020/BM/2009 & 018/BM/2011).",
+          "Verifikasi kedalaman penutupan retak pasca-injeksi menggunakan alat UPV."
+        ],
+        "Rehabilitasi": [
+          "Evaluasi kapasitas struktur melalui Pemeriksaan Khusus (UPV, Core Drill, Uji Beban / analisis FEM).",
+          "Kriteria II (lebar 0,25–2,0 mm, luasan ~50%): lakukan injeksi epoksi struktural (spasi packer 30 cm) diikuti perkuatan eksternal CFRP Sheet / Steel Plate Bonding atau Prategang Eksternal dengan batas tegangan 45% putus (Pd T-02-2004-B & 020/BM/2009).",
+          "Kriteria III (lebar >2,0 mm, luasan >50% atau bocor aktif): pasang penyangga sementara (shoring), bongkar beton terdegradasi, tambah tulangan bila perlu, dan cor ulang beton non-shrink mutu ≥30 MPa dengan curing 3–7 hari."
+        ]
+      },
+      "refs": [
+        "Petunjuk Teknis No. 020/BM/2009",
+        "Manual 018/BM/2011 (Bab 9)",
+        "Pd T-02-2004-B",
+        "Buku Saku 1 BMS 2021 (Tabel A.24)"
+      ]
+    },
+    {
+      "damage_code": "201",
+      "name": "Spalling",
+      "aliases": [
+        "spalling",
+        "kerontokan",
+        "keropos",
+        "delaminasi",
+        "berongga"
+      ],
+      "applicable_wbs": [
+        "WBS-2-2-1",
+        "WBS-2-1-1",
+        "WBS-1-2-1"
+      ],
+      "ndt_tools": [
+        "Hammer Tapping / Delamination Sounding",
+        "Rebound Hammer Test",
+        "UPV",
+        "Infrared Thermography",
+        "Phenolphthalein Carbonation Test"
+      ],
+      "procedures": {
+        "Pemeliharaan Rutin": [
+          "Ketuk area beton untuk memetakan tepi spalling dangkal non-struktural (kedalaman <20 mm, tulangan tidak terekspos).",
+          "Bersihkan bagian lepas, aplikasikan bonding agent, dan lakukan minor patch repair mortar semen polimer (UPR.03.1)."
+        ],
+        "Pemeliharaan Berkala": [
+          "Potong tepi area spalling berbentuk persegi tegak lurus (min. kedalaman 15 mm) agar tidak terjadi feather-edge.",
+          "Bersihkan permukaan dengan water jet bertekanan (≥150 bar) dan aplikasikan epoxy bonding agent.",
+          "Tutup dengan mortar perbaikan non-shrink (mutu ≥ kuat tekan beton eksisting) serta lakukan perawatan basah (curing) minimal 3 hari (Manual 018/BM/2011 Subbab 8.3)."
+        ],
+        "Rehabilitasi": [
+          "Kupas seluruh beton keropos/spalling hingga kedalaman minimal 15 mm di belakang baja tulangan yang terekspos (Petunjuk Teknis 020/BM/2009).",
+          "Bersihkan karat tulangan dengan wire brush / sandblasting dan lapisi zinc-rich anti-corrosion primer.",
+          "Jika kehilangan luas penampang tulangan akibat korosi ≥20%, pasang tulangan tambahan dengan panjang lewatan (overlap) minimal 300 mm.",
+          "Oleskan bonding epoxy, lakukan pengecoran/grouting beton non-shrink mutu ≥30 MPa (atau shotcrete), dan curing 3–7 hari."
+        ]
+      },
+      "refs": [
+        "Petunjuk Teknis No. 020/BM/2009 (Bab 4)",
+        "Manual 018/BM/2011 (Bab 9.2)",
+        "UPR.03.1"
+      ]
+    },
+    {
+      "damage_code": "203",
+      "name": "Korosi Tulangan",
+      "aliases": [
+        "korosi",
+        "karat",
+        "tulangan terekspos",
+        "karbonasi"
+      ],
+      "applicable_wbs": [
+        "WBS-1-2-1",
+        "WBS-2-1-1",
+        "WBS-2-2-1",
+        "WBS-1-1-1"
+      ],
+      "ndt_tools": [
+        "Half-Cell Potential Meter",
+        "Concrete Resistivity Meter",
+        "Covermeter (Tebal Selimut)",
+        "Uji Karbonasi (Phenolphthalein)",
+        "Uji Kandungan Klorida"
+      ],
+      "procedures": {
+        "Pemeliharaan Rutin": [
+          "Identifikasi sumber rembesan air/drainase yang membasahi pier atau gelagar dan bersihkan jalur air.",
+          "Aplikasikan lapisan pelindung permukaan (anti-carbonation coating) pada area selimut beton tipis."
+        ],
+        "Pemeliharaan Berkala": [
+          "Lakukan pengujian Half-Cell Potential & kedalaman karbonasi untuk memetakan zona korosi aktif.",
+          "Bersihkan karat permukaan pada area lokal, lapisi corrosion inhibitor / zinc-rich primer, dan tutup dengan polymer modified mortar (Manual 018/BM/2011)."
+        ],
+        "Rehabilitasi": [
+          "Bobok beton terkontaminasi klorida/karbonasi hingga 15–25 mm di belakang tulangan yang berkarat.",
+          "Lakukan sandblasting tulangan; tambahkan tulangan pengganti (overlap min. 300 mm) apabila reduksi penampang ≥20% (Petunjuk Teknis 020/BM/2009).",
+          "Pasang proteksi katodik (sacrificial anode / impressed current) bila jembatan berada di lingkungan agresif/air payau.",
+          "Cor ulang selimut beton dengan beton/mortar non-shrink mutu ≥30 MPa (tebal selimut sesuai RSNI T-12-2004) dan curing 7 hari."
+        ]
+      },
+      "refs": [
+        "Petunjuk Teknis No. 020/BM/2009",
+        "RSNI T-12-2004",
+        "Manual 018/BM/2011 (Bab 9)",
+        "Buku Saku 1 BMS 2021 (Tabel A.25)"
+      ]
+    },
+    {
+      "damage_code": "801",
+      "name": "Kerusakan Siar Muai",
+      "aliases": [
+        "siar muai",
+        "expansion joint",
+        "seal robek",
+        "sambungan"
+      ],
+      "applicable_wbs": [
+        "WBS-2-3-1"
+      ],
+      "ndt_tools": [
+        "Pengukuran Celah (Feeler/Vernier Caliper)",
+        "Inspeksi Kebocoran Bawah Lantai",
+        "Thermometer Permukaan"
+      ],
+      "procedures": {
+        "Pemeliharaan Rutin": [
+          "Bersihkan pasir, kerikil, aspal lepas, dan sampah dari celah sambungan siar muai secara rutin agar pergerakan termal tidak terkunci (UPR.03.1).",
+          "Periksa kekencangan baut pelat siar muai dan tambal sealant lokal yang terlepas."
+        ],
+        "Pemeliharaan Berkala": [
+          "Bongkar material seal/asphaltic plug yang getas/robek dan bersihkan bidang beton nosing.",
+          "Pasang ulang elastomer strip seal / asphaltic plug joint baru sesuai kapasitas gerak termal jembatan (Manual 018/BM/2011 Subbab 8.3)."
+        ],
+        "Rehabilitasi": [
+          "Siapkan manajemen lalu lintas penutupan parsial lajur (207/KPTS/2016).",
+          "Bongkar total konstruksi siar muai & beton nosing yang hancur; perbaiki dudukan dengan beton/mortar cepat keras (rapid setting ≥35 MPa).",
+          "Pasang sistem siar muai modular / finger joint baru yang kedap air lengkap dengan angkur baja dan drainase bawah sambungan (Petunjuk Teknis 020/BM/2009)."
+        ]
+      },
+      "refs": [
+        "Manual 018/BM/2011 (Subbab 8.2 & 8.3)",
+        "Petunjuk Teknis No. 020/BM/2009",
+        "UPR.03.1",
+        "207/KPTS/2016"
+      ]
+    },
+    {
+      "damage_code": "601",
+      "name": "Kerusakan Bearing",
+      "aliases": [
+        "bearing",
+        "perletakan",
+        "elastomer",
+        "landasan",
+        "pot bearing"
+      ],
+      "applicable_wbs": [
+        "WBS-2-4-1"
+      ],
+      "ndt_tools": [
+        "Pengukuran Deformasi & Pergeseran (Dial Gauge / Total Station)",
+        "Laser Scanner TLS",
+        "Pemeriksaan Kerataan Dudukan (Pedestal)"
+      ],
+      "procedures": {
+        "Pemeliharaan Rutin": [
+          "Bersihkan kepala pilar/abutment dan area sekitar perletakan dari debu, sarang burung, sampah, dan genangan air (UPR.03.1).",
+          "Verifikasi visual tidak ada pergeseran melebihi batas toleransi."
+        ],
+        "Pemeliharaan Berkala": [
+          "Lakukan pembersihan menyeluruh dan pelumasan (greasing) perletakan tipe baja/roller/pot setiap 1–3 tahun (Manual 018/BM/2011 Subbab 8.3).",
+          "Kencangkan baut angkur, perbaiki mortar pedestal retak ringan, dan cat ulang komponen baja perletakan (min. 150 mikron)."
+        ],
+        "Rehabilitasi": [
+          "Lakukan analisis beban mati & siapkan sistem pendongkrakan (jacking) menggunakan flat/hydraulic jack terkalibrasi secara simultan (elevasi angkat maks. 1–2 cm dengan monitoring dial gauge).",
+          "Keluarkan perletakan elastomer/pot bearing yang terdeformasi permanen atau retak geser.",
+          "Perbaiki beton pedestal dudukan dengan epoxy mortar mutu tinggi (≥40 MPa), pasang bearing baru berstandar SNI/AASHTO, lalu turunkan gelagar perlahan secara serempak (Petunjuk Teknis 020/BM/2009 & 018/BM/2011)."
+        ]
+      },
+      "refs": [
+        "Petunjuk Teknis No. 020/BM/2009 (Bab 5)",
+        "Manual 018/BM/2011 (Subbab 8.3 & Bab 10)",
+        "AASHTO LRFD"
+      ]
+    },
+    {
+      "damage_code": "501",
+      "name": "Drainase Tersumbat",
+      "aliases": [
+        "drainase",
+        "pipa cucuran",
+        "scour",
+        "gerusan",
+        "tersumbat",
+        "kebocoran"
+      ],
+      "applicable_wbs": [
+        "WBS-1-1-1",
+        "WBS-2-2-1"
+      ],
+      "ndt_tools": [
+        "Survei Batimetri / Echo Sounder (200 m Hulu-Hilir)",
+        "Inspeksi Bawah Air / Penyelam",
+        "GPR (Deteksi Rongga Belakang Abutment)"
+      ],
+      "procedures": {
+        "Pemeliharaan Rutin": [
+          "Bersihkan pipa cucuran (deck drain), inlet, dan saluran samping minimal setiap 4 bulan dari lumpur, sampah, dan vegetasi (UPR.03.1 & UPR.03.3).",
+          "Singkirkan tumpukan kayu/hanyutan sungai yang menyangkut di sekitar pilar dan babat vegetasi radius 3 m dari struktur."
+        ],
+        "Pemeliharaan Berkala": [
+          "Perpanjang pipa cucuran yang terlalu pendek agar air tidak membasahi gelagar/kepala pilar, dan perbaiki pasangan batu saluran yang retak (Manual 018/BM/2011 Subbab 8.3).",
+          "Perbaiki talud/erosi tebing lokal menggunakan pasangan batu kosong atau bronjong kawat (KPTS 239 Drainase & KPTS 175 Lereng)."
+        ],
+        "Rehabilitasi": [
+          "Laksanakan survei topografi & batimetri alur sungai sepanjang 200 m ke hulu dan 200 m ke hilir untuk memetakan kedalaman gerusan (scour) (Petunjuk Teknis 020/BM/2009).",
+          "Untuk pilar tergerus: bangun pengendali dasar sungai (bottom controller / check dam / groundsill) dan selimut beton bertulang (concrete jacketing) bila tiang pancang terekspos.",
+          "Untuk abutment tergerus: pasang krib bronjong, turap baja/beton (sheet pile), dan rip-rap beralas geotekstil minimal 5 m di luar zona scour."
+        ]
+      },
+      "refs": [
+        "Petunjuk Teknis No. 020/BM/2009 (Bab 6 Scour)",
+        "UPR.03.1 & UPR.03.3",
+        "Pedoman BUJT KPTS 239 (Drainase)",
+        "Pedoman BUJT KPTS 175/2023 (Lereng)"
+      ]
+    },
+    {
+      "damage_code": "206",
+      "name": "Deformasi",
+      "aliases": [
+        "deformasi",
+        "lendutan",
+        "miring",
+        "penurunan",
+        "railing rusak",
+        "settlement"
+      ],
+      "applicable_wbs": [
+        "WBS-3-1-1",
+        "WBS-2-1-1",
+        "WBS-1-2-1",
+        "WBS-1-1-1"
+      ],
+      "ndt_tools": [
+        "Total Station / Waterpass Presisi",
+        "Terrestrial Laser Scanner (TLS)",
+        "Uji Beban Statis & Dinamis (Loading Test)",
+        "Accelerometer & Strain Gauge (SHMS)"
+      ],
+      "procedures": {
+        "Pemeliharaan Rutin": [
+          "Kencangkan baut dan luruskan bagian sandaran (railing) / guard rail yang bengkok ringan serta lakukan pengecatan pemeliharaan (UPR.03.3)."
+        ],
+        "Pemeliharaan Berkala": [
+          "Ganti segmen railing, tiang sandaran, atau guardrail yang terdeformasi akibat benturan kendaraan, dan aplikasikan cat pelindung anti-karat min. 150 mikron (Manual 018/BM/2011 Subbab 8.3).",
+          "Lakukan pengukuran elevasi gelagar/oprit berkala (total station) serta leveling oprit bila terjadi penurunan pelat injak."
+        ],
+        "Rehabilitasi": [
+          "Bila terjadi lendutan permanen gelagar atau kemiringan pilar/abutment: aktifkan Tindakan Darurat (pembatasan beban / shoring) dan laksanakan Pemeriksaan Khusus + Uji Beban (Buku Saku 1 BMS 2021).",
+          "Lakukan perkuatan struktur atas (Prategang Eksternal Pd T-02-2004-B / CFRP / penambahan gelagar) atau perkuatan fondasi (underpinning / penambahan tiang bor / grouting tanah) berdasarkan DED resmi (SOP.UPM.DJBM-73)."
+        ]
+      },
+      "refs": [
+        "Pd T-02-2004-B",
+        "Petunjuk Teknis No. 020/BM/2009",
+        "SE Menteri PUPR No. 24/SE/M/2015",
+        "UPR.03.3"
+      ]
+    }
+  ],
+  "policy_catalog": [
+    {
+      "ref_id": "IBME-POL-00",
+      "code": "IBME-POL-00 (Rev. 2.0 / 2025)",
+      "title": "Kebijakan Utama Disertasi IBME 2.0 — Matriks Sinkronisasi Pedoman, SOP, SMK3/SMKK & SMM Berbasis Standar BMS",
+      "bms_phase": "Kebijakan Utama Disertasi",
+      "source": "Disertasi IBME — Fakultas Teknik Universitas Indonesia",
+      "year": 2025,
+      "file_size_kb": 44.7,
+      "tier": "Tier 1 — Kebijakan Utama Disertasi",
+      "download_id": "ibme-pol-00",
+      "pillar": "Kebijakan Induk"
+    },
+    {
+      "ref_id": "IBME-PED-01",
+      "code": "IBME-PED-01 (Rev. 2.0 / 2025)",
+      "title": "Buku Pedoman Pelaksanaan Pemeliharaan & Perawatan Komponen Struktur Atas Jembatan Beton Berbasis WBS (Rev. 2025)",
+      "bms_phase": "Kebijakan Utama Disertasi",
+      "source": "Disertasi IBME — FT Universitas Indonesia (Update 2025)",
+      "year": 2025,
+      "file_size_kb": 3427.0,
+      "tier": "Tier 1 — Kebijakan Utama Disertasi",
+      "download_id": "ibme-ped-01",
+      "pillar": "Pedoman WBS (Struktur Atas)"
+    },
+    {
+      "ref_id": "IBME-PED-02",
+      "code": "IBME-PED-02 (Rev. 2.0 / 2025)",
+      "title": "Buku Pedoman Pelaksanaan Pemeliharaan & Perawatan Komponen Struktur Bawah Jembatan Beton Berbasis WBS (Rev. 2025)",
+      "bms_phase": "Kebijakan Utama Disertasi",
+      "source": "Disertasi IBME — FT Universitas Indonesia (Update 2025)",
+      "year": 2025,
+      "file_size_kb": 2120.6,
+      "tier": "Tier 1 — Kebijakan Utama Disertasi",
+      "download_id": "ibme-ped-02",
+      "pillar": "Pedoman WBS (Struktur Bawah)"
+    },
+    {
+      "ref_id": "IBME-SOP-01",
+      "code": "IBME-SOP-01 (Rev. 2.0 / 2025)",
+      "title": "SOP Proses Bisnis (10+1 Fase BMS termasuk Darurat) & Rekap 133 SOP Komponen WBS (1.330 Lembar SOP Rev. 2025)",
+      "bms_phase": "Kebijakan Utama Disertasi",
+      "source": "Disertasi IBME — FT Universitas Indonesia (Update 2025)",
+      "year": 2025,
+      "file_size_kb": 25.7,
+      "tier": "Tier 1 — Kebijakan Utama Disertasi",
+      "download_id": "ibme-sop-01",
+      "pillar": "SOP Proses Bisnis & 133 Komponen"
+    },
+    {
+      "ref_id": "IBME-SMKK-01",
+      "code": "IBME-SMKK-01 (Rev. 2.0 / 2025)",
+      "title": "Pedoman Terpadu SMK3/SMKK & Safety Plan IBPRP Jembatan Beton — Integrasi Safety Plan, Resource & 9 Komponen Safety Cost (Rev. 2025)",
+      "bms_phase": "Kebijakan Utama Disertasi",
+      "source": "Disertasi IBME — FT Universitas Indonesia (Update 2025)",
+      "year": 2025,
+      "file_size_kb": 40.7,
+      "tier": "Tier 1 — Kebijakan Utama Disertasi",
+      "download_id": "ibme-smkk-01",
+      "pillar": "SMK3 / SMKK (Plan, Resource & Cost)"
+    },
+    {
+      "ref_id": "IBME-SMM-01",
+      "code": "IBME-SMM-01 (Rev. 2.0 / 2025)",
+      "title": "Manual Sistem Manajemen Mutu (SMM) Pemeliharaan & Perawatan Jembatan Beton Berbasis WBS & ISO 9001:2015 (Rev. 2025)",
+      "bms_phase": "Kebijakan Utama Disertasi",
+      "source": "Disertasi IBME — FT Universitas Indonesia (Update 2025)",
+      "year": 2025,
+      "file_size_kb": 3098.0,
+      "tier": "Tier 1 — Kebijakan Utama Disertasi",
+      "download_id": "ibme-smm-01",
+      "pillar": "SMM (ISO 9001:2015 & QC)"
+    },
+    {
+      "ref_id": "ACUAN-01",
+      "code": "Pedoman 01/P/BM/2022",
+      "title": "Pedoman Pemeriksaan Jembatan No. 01/P/BM/2022 (Inventarisasi, Detail S-R-K-F-P, Rutin & Khusus NDT/DT)",
+      "bms_phase": "Pemeriksaan",
+      "source": "Ditjen Bina Marga, Kementerian PUPR (0. Acuan Regulasi)",
+      "year": 2022,
+      "file_size_kb": 42241.6,
+      "tier": "Tier 2 — Acuan Regulasi Nasional"
+    },
+    {
+      "ref_id": "ACUAN-02",
+      "code": "Pedoman 005-02/P/BM/2011",
+      "title": "Pedoman Pemeliharaan Rutin Jembatan No. 005-02/P/BM/2011 (Pembersihan, Drainase 4 Bln, Radius 3 m, Cat Alkyd)",
+      "bms_phase": "Pemeliharaan Rutin",
+      "source": "Ditjen Bina Marga, Kementerian PU (0. Acuan Regulasi)",
+      "year": 2011,
+      "file_size_kb": 316.0,
+      "tier": "Tier 2 — Acuan Regulasi Nasional"
+    },
+    {
+      "ref_id": "ACUAN-03",
+      "code": "Pedoman 005-03/P/BM/2011",
+      "title": "Pedoman Pemeliharaan Berkala Jembatan No. 005-03/P/BM/2011 (Cat 4 Lapis ≥150 μm, Water Jet 35.000 kPa, Bearing)",
+      "bms_phase": "Pemeliharaan Berkala",
+      "source": "Ditjen Bina Marga, Kementerian PU (0. Acuan Regulasi)",
+      "year": 2011,
+      "file_size_kb": 244.2,
+      "tier": "Tier 2 — Acuan Regulasi Nasional"
+    },
+    {
+      "ref_id": "ACUAN-04",
+      "code": "SKh-2.10.b (Divisi 10.b)",
+      "title": "Spesifikasi Khusus Divisi 10.b — Pemeliharaan Kinerja Jembatan (Indikator Kinerja & SLA 7/14/28 Hari, Epoksi 3 kg/cm²)",
+      "bms_phase": "Pemeliharaan Rutin",
+      "source": "Ditjen Bina Marga, Kementerian PUPR (0. Acuan Regulasi)",
+      "year": 2017,
+      "file_size_kb": 426.7,
+      "tier": "Tier 2 — Acuan Regulasi Nasional"
+    },
+    {
+      "ref_id": "ACUAN-05",
+      "code": "Permen PUPR 10/2021",
+      "title": "Peraturan Menteri PUPR No. 10 Tahun 2021 tentang Pedoman Sistem Manajemen Keselamatan Konstruksi (SMKK — Sublampiran A–K)",
+      "bms_phase": "Darurat & K3/Lalin",
+      "source": "Kementerian PUPR (0. Acuan Regulasi)",
+      "year": 2021,
+      "file_size_kb": 10556.7,
+      "tier": "Tier 2 — Acuan Regulasi Nasional"
+    },
+    {
+      "ref_id": "ACUAN-06",
+      "code": "SE 16.1/SE/Db/2020",
+      "title": "Spesifikasi Umum 2018 untuk Pekerjaan Konstruksi Jalan dan Jembatan (Revisi 2)",
+      "bms_phase": "Pemeliharaan Berkala",
+      "source": "Ditjen Bina Marga, Kementerian PUPR (0. Acuan Regulasi)",
+      "year": 2020,
+      "file_size_kb": 14453.4,
+      "tier": "Tier 2 — Acuan Regulasi Nasional"
+    },
+    {
+      "ref_id": "ACUAN-07",
+      "code": "Modul 2 BPSDM 2015",
+      "title": "Diklat Pemeliharaan Jembatan II — Modul 2: Perbaikan Kerusakan Berdasarkan Bahan (Beton 201–206, Baja & Kayu)",
+      "bms_phase": "Rehabilitasi",
+      "source": "BPSDM Kementerian PUPR (0. Acuan Regulasi)",
+      "year": 2015,
+      "file_size_kb": 669.7,
+      "tier": "Tier 2 — Acuan Regulasi Nasional"
+    },
+    {
+      "ref_id": "REF-01",
+      "code": "AASHTO LRFD Bridge Design",
+      "title": "AASHTO LRFD Bridge Design Specifications",
+      "bms_phase": "Rehabilitasi",
+      "source": "AASHTO",
+      "year": 2020,
+      "file_count": 1,
+      "file_size_kb": 26725.7,
+      "extracted_folder": "01_AASHTO LRFD Bridge Design Specifications",
+      "primary_file": "AASHTO LRFD Bridge Design Specifications - 01-01-1970_AASHTO LRFD Bridge De.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-02",
+      "code": "Buku Saku 1 BMS 2021",
+      "title": "Buku Saku 1 _ Penjelasan Umum Prosedur Pemeriksaan Jembatan - Penjelasan Pedoman Pemeriksaan Jembatan 2021",
+      "bms_phase": "Pemeriksaan",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 6007.5,
+      "extracted_folder": "02_Buku Saku 1 _ Penjelasan Umum Prosedur Pemeriksaan Jembatan - Penjelas",
+      "primary_file": "Buku Saku 1 _ Penjelasan Umum Prosedur Pemeriksaan Jembatan - Penjelasan Pe.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-04",
+      "code": "Buku Saku 2 BMS 2021",
+      "title": "Buku Saku 2 _ Elemen-Elemen Jembatan - Penjelasan Pedoman Pemeriksaan Jembatan 2021",
+      "bms_phase": "Pemeriksaan",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 8646.3,
+      "extracted_folder": "04_Buku Saku 2 _ Elemen-Elemen Jembatan - Penjelasan Pedoman Pemeriksaan",
+      "primary_file": "Buku Saku 2 _ Elemen-Elemen Jembatan - Penjelasan Pedoman Pemeriksaan Jemba.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-05",
+      "code": "207.KPTS.2016",
+      "title": "Ketentuan Pengaturan Lalu Lintas di Daerah Pekerjaan",
+      "bms_phase": "Darurat & K3/Lalin",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 18888.3,
+      "extracted_folder": "05_Ketentuan Pengaturan Lalu Lintas di Daerah Pekerjaan",
+      "primary_file": "Ketentuan Pengaturan Lalu Lintas di Daerah Pekerjaan - 2016_207.KPTS.2016_K.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-06",
+      "code": "SK-42.KPTS.2011",
+      "title": "Ketentuan pengaturan Lalulintas di Daerah Pekerjaan",
+      "bms_phase": "Darurat & K3/Lalin",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 957.0,
+      "extracted_folder": "06_Ketentuan pengaturan Lalulintas di Daerah Pekerjaan",
+      "primary_file": "Ketentuan pengaturan Lalulintas di Daerah Pekerjaan - 2011_SK-42.KPTS.2011_.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-07",
+      "code": "01.SE-DIR.2015",
+      "title": "Kriteria Desain Pelebaran Perkerasan Jalan Tol",
+      "bms_phase": "Rehabilitasi",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 3451.0,
+      "extracted_folder": "07_Kriteria Desain Pelebaran Perkerasan Jalan Tol",
+      "primary_file": "Kriteria Desain Pelebaran Perkerasan Jalan Tol - 2015_01.SE-DIR.2015_Kriter.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-08",
+      "code": "01-SE-DIR-2015",
+      "title": "Kriteria Desain Perkerasan Pelebaran Jalan Tol",
+      "bms_phase": "Rehabilitasi",
+      "source": "Pedoman Internal BUJT",
+      "year": 2015,
+      "file_count": 1,
+      "file_size_kb": 3451.0,
+      "extracted_folder": "08_Kriteria Desain Perkerasan Pelebaran Jalan Tol",
+      "primary_file": "Kriteria Desain Perkerasan Pelebaran Jalan Tol-1 - 2015 -- 01-SE-DIR-2015 -.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-10",
+      "code": "SK-16.KPTS.2011",
+      "title": "Manual Inspeksi Pemeliharaan Jalan Tol",
+      "bms_phase": "Pemeriksaan",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 4661.7,
+      "extracted_folder": "10_Manual Inspeksi Pemeliharaan Jalan Tol",
+      "primary_file": "Manual Inspeksi Pemeliharaan Jalan Tol - 2011_SK-16.KPTS.2011_Manual Inspek.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-12",
+      "code": "SK-162.KPTS.2010",
+      "title": "Manual Sistem Manajemen Keselamatan Kesehatan Kerja (SMK3) serta Pedoman keselamatan dan Kesehatan Kerja Perusahaan Proyek Konstruksi",
+      "bms_phase": "Darurat & K3/Lalin",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 3406.2,
+      "extracted_folder": "12_Manual Sistem Manajemen Keselamatan Kesehatan Kerja (SMK3) serta Pedo",
+      "primary_file": "Manual Sistem Manajemen Keselamatan Kesehatan Kerja (SMK3) serta Pedoman k.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-13",
+      "code": "10SE-DIR",
+      "title": "Mekanisme Pelaporan Evaluasi dan Pengecekan Pemenuhan Standar Pelayanan Minimal Jalan Tol di Grup Pengelola Jalan Tol (BUJT)",
+      "bms_phase": "Pemeliharaan Berkala",
+      "source": "Pedoman Internal BUJT",
+      "year": 2025,
+      "file_count": 1,
+      "file_size_kb": 1971.9,
+      "extracted_folder": "13_Mekanisme Pelaporan Evaluasi dan Pengecekan Pemenuhan Standar Pelayana",
+      "primary_file": "Mekanisme Pelaporan Evaluasi dan Pengecekan Pemenuhan Standar Pelayanan Min.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-14",
+      "code": "SE Dirjen BM No. 06/SE/Db/2021",
+      "title": "Panduan Praktis Perencanaan Teknis Jembatan",
+      "bms_phase": "Rehabilitasi",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 1848.9,
+      "extracted_folder": "14_Panduan Praktis Perencanaan Teknis Jembatan",
+      "primary_file": "Panduan Praktis Perencanaan Teknis Jembatan - 2021_06.SE.Db.2021_Panduan Pr.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-15",
+      "code": "14.SE.M.2019",
+      "title": "Pedoman Bahan Konstruksi Bangunan dan Rekayasa Sipil Cara ujilendutan permukaan jalan dengan Falling Weight Deflectometer (FWD)",
+      "bms_phase": "Pemeriksaan",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 681.1,
+      "extracted_folder": "15_Pedoman Bahan Konstruksi Bangunan dan Rekayasa Sipil Cara ujilendutan",
+      "primary_file": "Pedoman Bahan Konstruksi Bangunan dan Rekayasa Sipil Cara ujilendutan permu.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-16",
+      "code": "SK131-KPTS-2026",
+      "title": "Pedoman Kontrak Manajemen Layanan Preservasi Jalan Tol",
+      "bms_phase": "Pemeliharaan Berkala",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 3391.1,
+      "extracted_folder": "16_Pedoman Kontrak Manajemen Layanan Preservasi Jalan Tol",
+      "primary_file": "Pedoman Kontrak Manajemen Layanan Preservasi Jalan Tol-1 - SK131-KPTS-2026t.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-17",
+      "code": "SK-78.KPTS.2018",
+      "title": "Pedoman Pelaksanaan Parenting Visit Bidang Pemeliharaan",
+      "bms_phase": "Tata Kelola Preservasi",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 5278.5,
+      "extracted_folder": "17_Pedoman Pelaksanaan Parenting Visit Bidang Pemeliharaan",
+      "primary_file": "Pedoman Pelaksanaan Parenting Visit Bidang Pemeliharaan - 2018_SK-78.KPTS.2.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-19",
+      "code": "SK-088.KPTS.1999",
+      "title": "Pedoman Pemeliharaan Perkerasan Pekerjaan Jalan Tol",
+      "bms_phase": "Pemeliharaan Berkala",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 3280.6,
+      "extracted_folder": "19_Pedoman Pemeliharaan Perkerasan Pekerjaan Jalan Tol",
+      "primary_file": "Pedoman Pemeliharaan Perkerasan Pekerjaan Jalan Tol - 1999_SK-088.KPTS.1999.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-21",
+      "code": "Pedoman BUJT KPTS 239 (Drainase)",
+      "title": "Pedoman Pemeriksaan Drainase Jalan di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+      "bms_phase": "Pemeriksaan",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 5936.4,
+      "extracted_folder": "21_Pedoman Pemeriksaan Drainase Jalan di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+      "primary_file": "Pedoman Pemeriksaan Drainase Jalan di Lingkungan Grup Pengelola Jalan Tol (BUJT)-1 - KPTS.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-22",
+      "code": "Pedoman BUJT No. 159/KPTS/2022",
+      "title": "Pedoman Pemeriksaan Jembatan di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+      "bms_phase": "Pemeriksaan",
+      "source": "Pedoman Internal BUJT",
+      "year": 2022,
+      "file_count": 1,
+      "file_size_kb": 11080.7,
+      "extracted_folder": "22_Pedoman Pemeriksaan Jembatan di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+      "primary_file": "Pedoman Pemeriksaan Jembatan di Lingkungan Grup Pengelola Jalan Tol (BUJT) - 2022_159.KPTS.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-24",
+      "code": "Pedoman BUJT KPTS 175/2023 (Lereng)",
+      "title": "Pedoman Pemeriksaan Lereng Jalan di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+      "bms_phase": "Pemeriksaan",
+      "source": "Pedoman Internal BUJT",
+      "year": 2023,
+      "file_count": 1,
+      "file_size_kb": 14392.7,
+      "extracted_folder": "24_Pedoman Pemeriksaan Lereng Jalan di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+      "primary_file": "2023 -1 - KTPS 175-Pedoman Pemeriksaan Lereng.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-25",
+      "code": "SK-090.KPTS.1999",
+      "title": "Pedoman Penanganan Pemeliharaan Jalan Tol",
+      "bms_phase": "Pemeliharaan Berkala",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 3571.2,
+      "extracted_folder": "25_Pedoman Penanganan Pemeliharaan Jalan Tol",
+      "primary_file": "Pedoman Penanganan Pemeliharaan Jalan Tol - 1999_SK-090.KPTS.1999_Pedoman P.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-27",
+      "code": "SK-091.KPTS.1999",
+      "title": "Pedoman pengukuran Kinerja Perkerasan Jalan Tol",
+      "bms_phase": "Pemeliharaan Berkala",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 622.5,
+      "extracted_folder": "27_Pedoman pengukuran Kinerja Perkerasan Jalan Tol",
+      "primary_file": "Pedoman pengukuran Kinerja Perkerasan Jalan Tol - 1999_SK-091.KPTS.1999_Ped.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-28",
+      "code": "SK-182.KPTS.2011",
+      "title": "Pedoman Penyusunan Harga Perkiraan Sendiri Pekerjaan Pemeliharaan Jalan Tol di Lingkungan Perusahaan",
+      "bms_phase": "Tata Kelola Preservasi",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 3026.5,
+      "extracted_folder": "28_Pedoman Penyusunan Harga Perkiraan Sendiri Pekerjaan Pemeliharaan Jala",
+      "primary_file": "Pedoman Penyusunan Harga Perkiraan Sendiri Pekerjaan Pemeliharaan Jalan Tol.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-29",
+      "code": "REF-2021",
+      "title": "Pedoman Penyusunan Harga Satuan Pekerjaan Scrapping Filling dan Rekonstruksi di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+      "bms_phase": "Rehabilitasi",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 5,
+      "file_size_kb": 20116.1,
+      "extracted_folder": "29_Pedoman Penyusunan Harga Satuan Pekerjaan Scrapping Filling dan Rekons",
+      "primary_file": "Pedoman Penyusunan Harga Satuan Pekerjaan Scrapping Filling dan Rekonstruks.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-30",
+      "code": "Permen PUPR No. 8 Tahun 2023",
+      "title": "Pedoman Penyusunan Perkiraan Biaya Pekerjaan Konstruksi Bidang Pekerjaan Umum dan Perumahan Rakyat",
+      "bms_phase": "Biaya & HPS",
+      "source": "Kementerian PUPR",
+      "year": 2023,
+      "file_count": 1,
+      "file_size_kb": 16089.9,
+      "extracted_folder": "30_Pedoman Penyusunan Perkiraan Biaya Pekerjaan Konstruksi Bidang Pekerja",
+      "primary_file": "Pedoman Penyusunan Perkiraan Biaya Pekerjaan Konstruksi Bidang Pekerjaan Um.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-31",
+      "code": "SE Menteri PUPR No. 24/SE/M/2015",
+      "title": "Pedoman Perencanaan Sistem Monitoring Kesehatan Struktur Jembatan",
+      "bms_phase": "SHMS, BIM & WIM",
+      "source": "Kementerian PUPR / Bina Marga",
+      "year": 2015,
+      "file_count": 1,
+      "file_size_kb": 1807.6,
+      "extracted_folder": "31_Pedoman Perencanaan Sistem Monitoring Kesehatan Struktur Jembatan",
+      "primary_file": "Pedoman Perencanaan Sistem Monitoring Kesehatan Struktur Jembatan - 2015_24.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-32",
+      "code": "Pd T-02-2004-B",
+      "title": "Pedoman Perkuatan Struktur Atas Jembatan Pelat Berongga dengan Metode Prategang Eksternal",
+      "bms_phase": "Rehabilitasi",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2004,
+      "file_count": 1,
+      "file_size_kb": 2083.8,
+      "extracted_folder": "32_Pedoman Perkuatan Struktur Atas Jembatan Pelat Berongga dengan Metode",
+      "primary_file": "Pedoman Perkuatan Struktur Atas Jembatan Pelat Berongga dengan Metode Prate.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-33",
+      "code": "KPTS-2026",
+      "title": "Pedoman Preservasi Perkerasan di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+      "bms_phase": "Pemeliharaan Berkala",
+      "source": "Pedoman Internal BUJT",
+      "year": 2026,
+      "file_count": 1,
+      "file_size_kb": 8874.5,
+      "extracted_folder": "33_Pedoman Preservasi Perkerasan di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+      "primary_file": "Pedoman Preservasi Perkerasan di Lingkungan Grup Pengelola Jalan Tol (BUJT)-1 - 2026--56-K.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-34",
+      "code": "122.KPTS.2022",
+      "title": "Pedoman Sistem Informasi Layanan Preservasi di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+      "bms_phase": "Pemeliharaan Berkala",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 11703.5,
+      "extracted_folder": "34_Pedoman Sistem Informasi Layanan Preservasi di Lingkungan BUJT Jalan Tol G",
+      "primary_file": "Pedoman Sistem Informasi Layanan Preservasi di Lingkungan Grup Pengelola Jalan Tol (BUJT).pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-35",
+      "code": "SE-13.SE-DIR.2016",
+      "title": "Pelaksanaan Inspeksi Jalan Tol Seluruh Cabang dan Anak Perusahaan Jalan Tol",
+      "bms_phase": "Pemeriksaan",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 409.8,
+      "extracted_folder": "35_Pelaksanaan Inspeksi Jalan Tol Seluruh Cabang dan Anak Perusahaan Jala",
+      "primary_file": "Pelaksanaan Inspeksi Jalan Tol Seluruh Cabang dan Anak Perusahaan Jalan Tol.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-36",
+      "code": "018.BM.2011",
+      "title": "Pemeliharaan Jembatan Box Girder Beton",
+      "bms_phase": "Pemeliharaan Berkala",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 3616.5,
+      "extracted_folder": "36_Pemeliharaan Jembatan Box Girder Beton",
+      "primary_file": "Pemeliharaan Jembatan Box Girder Beton - 2011_018.BM.2011_Pemeliharaan Jemb.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-38",
+      "code": "017.B.2011",
+      "title": "Pemeliharaan Jembatan Pelengkung Baja",
+      "bms_phase": "Pemeliharaan Berkala",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 2113.6,
+      "extracted_folder": "38_Pemeliharaan Jembatan Pelengkung Baja",
+      "primary_file": "Pemeliharaan Jembatan Pelengkung Baja - 2011_017.B.2011_Pemeliharaan Jembat.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-40",
+      "code": "SE-13.SE-DIR.2015",
+      "title": "Penerapan peraturan Mentri Pekerjaan Umum Republik Indonesia tentang Pelayanan Minimal Jalan Tol",
+      "bms_phase": "Pemeliharaan Berkala",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 698.5,
+      "extracted_folder": "40_Penerapan peraturan Mentri Pekerjaan Umum Republik Indonesia tentang P",
+      "primary_file": "Penerapan peraturan Mentri Pekerjaan Umum Republik Indonesia tentang Pelaya.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-42",
+      "code": "18-SE-DIR-2011",
+      "title": "Pengelolaan Sampah di Jalan Tol",
+      "bms_phase": "Pemeliharaan Rutin",
+      "source": "Pedoman Internal BUJT",
+      "year": 2011,
+      "file_count": 1,
+      "file_size_kb": 1218.1,
+      "extracted_folder": "42_Pengelolaan Sampah di Jalan Tol",
+      "primary_file": "Pengelolaan Sampah di Jalan Tol-1 - 2011 -- 18-SE-DIR-2011 - Pengelolaan Sa.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-43",
+      "code": "Pd. 15-2018-B",
+      "title": "Pengukuran Beban Kendaraan dengan Weight In Motion (WIM) Bridge",
+      "bms_phase": "SHMS, BIM & WIM",
+      "source": "Kementerian PUPR / Bina Marga",
+      "year": 2018,
+      "file_count": 1,
+      "file_size_kb": 1063.6,
+      "extracted_folder": "43_Pengukuran Beban Kendaraan dengan Weight In Motion (WIM) Bridge",
+      "primary_file": "Pengukuran Beban Kendaraan dengan Weight In Motion (WIM) Bridge - 2019_Pd.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-44",
+      "code": "SE Dirjen BM No. 13/SE/Db/2021",
+      "title": "Penyampaian Surat Edaran Direktur Jendral Bina Marga Nomor13_SE_Db_2021 tentang Manual Manajemen Proyek KPBU-AP Preservasi Jalan",
+      "bms_phase": "Tata Kelola Preservasi",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 3276.0,
+      "extracted_folder": "44_Penyampaian Surat Edaran Direktur Jendral Bina Marga Nomor13_SE_Db_202",
+      "primary_file": "2021 tentang Manual Manajemen Proyek KPBU-AP Preservasi Jalan - 2021_PR0101.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-45",
+      "code": "RSNI T-12-2004",
+      "title": "Perencanaan Struktur Beton Untuk Jembatan",
+      "bms_phase": "Rehabilitasi",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 1385.2,
+      "extracted_folder": "45_Perencanaan Struktur Beton Untuk Jembatan",
+      "primary_file": "Perencanaan Struktur Beton Untuk Jembatan - 2004_RSNI T-12-2004_Perencanaan.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-46",
+      "code": "04-SE-DIR-2015",
+      "title": "Peringatan Bahaya Angin Kencang dan Hujan Angin Pada Seluruh Ruas Jalan Tol",
+      "bms_phase": "Darurat & K3/Lalin",
+      "source": "Pedoman Internal BUJT",
+      "year": 2015,
+      "file_count": 1,
+      "file_size_kb": 93.6,
+      "extracted_folder": "46_Peringatan Bahaya Angin Kencang dan Hujan Angin Pada Seluruh Ruas Jala",
+      "primary_file": "Peringatan Bahaya Angin Kencang dan Hujan Angin Pada Seluruh Ruas Jalan Tol.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-47",
+      "code": "Pedoman BUJT KPTS 238/2024 (Rev. 159/KPTS/2022)",
+      "title": "Perubahan Atas Keputusan Direksi Nomor 159_KPTS_2024 Tentang Pedoman Pemeriksaan Jembatan di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+      "bms_phase": "Pemeriksaan",
+      "source": "Pedoman Internal BUJT",
+      "year": 2024,
+      "file_count": 1,
+      "file_size_kb": 6929.2,
+      "extracted_folder": "47_Perubahan Atas Keputusan Direksi Nomor 159_KPTS_2024 Tentang Pedoman P",
+      "primary_file": "2024 Tentang Pedoman Pemeriksaan Jembatan di Lingkungan Grup Pengelola Jalan Tol (BUJT)-1.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-48",
+      "code": "SK-105.KPTS.2015",
+      "title": "Perubahan atas keputusan Direksi Korporasi BUJT Jalan Tol Nomor_ 177_KPTS_2014 tentang standar prosedur pekerjaan Konstruksi_Rehabilitasi JalanTol",
+      "bms_phase": "Rehabilitasi",
+      "source": "Pedoman Internal BUJT",
+      "year": 2014,
+      "file_count": 1,
+      "file_size_kb": 1354.1,
+      "extracted_folder": "48_Perubahan atas keputusan Direksi Korporasi BUJT Jalan Tol Nomor_ 17",
+      "primary_file": "Rehabilitasi JalanTol - 2015_SK-105.KPTS.2015_Perubahan atas keputusan Dire.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-49",
+      "code": "SK-120.KPTS.2013",
+      "title": "Perubahan Keputusan Direksi 182_KPTS_2011 tentang Pedoman Penyusunan HPS Pekerjaan Pemeliharaan Jalan Tol di Lingkungan BUJT",
+      "bms_phase": "Biaya & HPS",
+      "source": "Pedoman Internal BUJT",
+      "year": 2011,
+      "file_count": 1,
+      "file_size_kb": 2637.1,
+      "extracted_folder": "49_Perubahan Keputusan Direksi 182_KPTS_2011 tentang Pedoman Penyusunan H",
+      "primary_file": "2011 tentang Pedoman Penyusunan HPS Pekerjaan Pemeliharaan Jalan Tol di Lin.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-50",
+      "code": "KPTS-2014",
+      "title": "Perubahan Keputusan Direksi Nomor_ 16_KPTS_2011 Tentang Manual Inspeksi Jalan Tol",
+      "bms_phase": "Pemeriksaan",
+      "source": "Pedoman Internal BUJT",
+      "year": 2014,
+      "file_count": 1,
+      "file_size_kb": 1510.3,
+      "extracted_folder": "50_Perubahan Keputusan Direksi Nomor_ 16_KPTS_2011 Tentang Manual Inspeks",
+      "primary_file": "2011 Tentang Manual Inspeksi Jalan Tol-1 - 2014 -- 151-KPTS-2014 - Perubaha.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-52",
+      "code": "UPR.03.1",
+      "title": "Petunjuk Praktis Pemeliharaan Rutin Jalan UPR.03.1 Pemeliharaan Rutin Bangunan Atas Jembatan",
+      "bms_phase": "Pemeliharaan Rutin",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 168.4,
+      "extracted_folder": "52_Petunjuk Praktis Pemeliharaan Rutin Jalan UPR.03.1 Pemeliharaan Rutin",
+      "primary_file": "Petunjuk Praktis Pemeliharaan Rutin Jalan UPR.03.1 Pemeliharaan Rutin Bangu.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-55",
+      "code": "UPR.03.3",
+      "title": "Petunjuk Praktis Pemeliharaan Rutin Jalan UPR.03.3 Bangunan Pelengkap Jembatan",
+      "bms_phase": "Pemeliharaan Rutin",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 112.4,
+      "extracted_folder": "55_Petunjuk Praktis Pemeliharaan Rutin Jalan UPR.03.3 Bangunan Pelengkap",
+      "primary_file": "Petunjuk Praktis Pemeliharaan Rutin Jalan UPR.03.3 Bangunan Pelengkap Jemba.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-56",
+      "code": "No. 020/BM/2009 (Arsip 2019)",
+      "title": "Petunjuk Teknis Rehabilitasi Jembatan",
+      "bms_phase": "Rehabilitasi",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2009,
+      "file_count": 1,
+      "file_size_kb": 710.9,
+      "extracted_folder": "56_Petunjuk Teknis Rehabilitasi Jembatan",
+      "primary_file": "Petunjuk Teknis Rehabilitasi Jembatan - 2019_020.BM.2019_Petunjuk Teknis Re.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-57",
+      "code": "SOP.UPM.DJBM-35",
+      "title": "Prosedur Pembinaan data dan Sistem Manajemen Informasi Jalan Jembatatan",
+      "bms_phase": "Inventarisasi",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 1127.9,
+      "extracted_folder": "57_Prosedur Pembinaan data dan Sistem Manajemen Informasi Jalan Jembatata",
+      "primary_file": "Prosedur Pembinaan data dan Sistem Manajemen Informasi Jalan Jembatatan - 2.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-58",
+      "code": "KPTS-2015",
+      "title": "Prosedur Penanganan Lubang Pada Jalan Tol di Lingkungan Korporasi BUJT Jalan Tol",
+      "bms_phase": "Pemeliharaan Rutin",
+      "source": "Pedoman Internal BUJT",
+      "year": 2015,
+      "file_count": 1,
+      "file_size_kb": 4995.0,
+      "extracted_folder": "58_Prosedur Penanganan Lubang Pada Jalan Tol di Lingkungan PT BUJT Jalan Tol",
+      "primary_file": "Prosedur Penanganan Lubang Pada Jalan Tol di Lingkungan PT BUJT Jalan Tol (Pers.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-59",
+      "code": "SOP.UPM.DJBM-37",
+      "title": "Prosedur Pengumpulan dan Pengelolaan data Jalan dan Jembatan Nasional dan Daerah",
+      "bms_phase": "Inventarisasi",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 1202.3,
+      "extracted_folder": "59_Prosedur Pengumpulan dan Pengelolaan data Jalan dan Jembatan Nasional",
+      "primary_file": "Prosedur Pengumpulan dan Pengelolaan data Jalan dan Jembatan Nasional dan D.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-60",
+      "code": "SE-17.SE-DIR.2011",
+      "title": "Prosedur Perubahan Desain Konstruksi",
+      "bms_phase": "Rehabilitasi",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 1271.3,
+      "extracted_folder": "60_Prosedur Perubahan Desain Konstruksi",
+      "primary_file": "Prosedur Perubahan Desain Konstruksi - 2011_SE-17.SE-DIR.2011_Prosedur Peru.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-61",
+      "code": "SOP.UPM.DJBM-73",
+      "title": "Prosedur Wewenang data Tanggung Jawab Penyiapan dan Legalitas Perencanaan Teknis Akhir (Detailed Engineering Design_DED) Jembatan",
+      "bms_phase": "Rehabilitasi",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 5324.0,
+      "extracted_folder": "61_Prosedur Wewenang data Tanggung Jawab Penyiapan dan Legalitas Perencan",
+      "primary_file": "DED) Jembatan - 2018_SOP.UPM.DJBM-73_Prosedur Wewenang data Tanggung Jawab.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-62",
+      "code": "SE-07.SE-DIR.2017",
+      "title": "Referensi Standar Analisis Harga Satuan Pekerjaan Pemeliharaan Periodik dan Rekonstruksi",
+      "bms_phase": "Pemeliharaan Berkala",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 820.0,
+      "extracted_folder": "62_Referensi Standar Analisis Harga Satuan Pekerjaan Pemeliharaan Periodi",
+      "primary_file": "Referensi Standar Analisis Harga Satuan Pekerjaan Pemeliharaan Periodik dan.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-63",
+      "code": "SK-200.KPTS.2016",
+      "title": "Sistem Manajemen Bidang Pemeliharaan Di Bawah Koordinasi Divisi Maintenance",
+      "bms_phase": "Pemeliharaan Berkala",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 14866.6,
+      "extracted_folder": "63_Sistem Manajemen Bidang Pemeliharaan Di Bawah Koordinasi Divisi Mainte",
+      "primary_file": "Sistem Manajemen Bidang Pemeliharaan Di Bawah Koordinasi Divisi Maintenance.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-66",
+      "code": "SK-104.KPTS.2021",
+      "title": "Sistem Manajemen Layanan Pemeliharaan di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+      "bms_phase": "Pemeliharaan Berkala",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 9551.1,
+      "extracted_folder": "66_Sistem Manajemen Layanan Pemeliharaan di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+      "primary_file": "Sistem Manajemen Layanan Pemeliharaan di Lingkungan Grup Pengelola Jalan Tol (BUJT) - 2022.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-67",
+      "code": "SK-41.KPTS.2008",
+      "title": "Sistem Manajemen Pemeliharaan Jalan Tol",
+      "bms_phase": "Pemeliharaan Berkala",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 3470.8,
+      "extracted_folder": "67_Sistem Manajemen Pemeliharaan Jalan Tol",
+      "primary_file": "Sistem Manajemen Pemeliharaan Jalan Tol - 2008_SK-41.KPTS.2008_Sistem Manaj.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-68",
+      "code": "PM-76.2021",
+      "title": "Sistem Manajemen Transportasi Cerdas di Bidang Lalu Lintas dan angkutan",
+      "bms_phase": "Darurat & K3/Lalin",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 5012.9,
+      "extracted_folder": "68_Sistem Manajemen Transportasi Cerdas di Bidang Lalu Lintas dan angkuta",
+      "primary_file": "Sistem Manajemen Transportasi Cerdas di Bidang Lalu Lintas dan angkutan - 2.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-70",
+      "code": "SE Dirjen BM No. 06/SE/Db/2019 (Spec Umum Rev.1)",
+      "title": "Spesifikasi Umum Bina Marga 2018 Untuk Pekerjaan Konstruksi Jalan dan Jembatan (Revisi 1)",
+      "bms_phase": "Rehabilitasi",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2019,
+      "file_count": 1,
+      "file_size_kb": 3242.5,
+      "extracted_folder": "70_Spesifikasi Umum Bina Marga 2018 Untuk Pekerjaan Konstruksi Jalan dan",
+      "primary_file": "Spesifikasi Umum Bina Marga 2018 Untuk Pekerjaan Konstruksi Jalan dan Jemba.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-71",
+      "code": "SE Dirjen BM No. 02/SE/Db/2018 (Spec Umum 2018)",
+      "title": "Spesifikasi Umum Bina Marga 2018 Untuk Pekerjaan Konstruksi Jalan dan Jembatan",
+      "bms_phase": "Rehabilitasi",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2018,
+      "file_count": 1,
+      "file_size_kb": 34951.4,
+      "extracted_folder": "71_Spesifikasi Umum Bina Marga 2018 Untuk Pekerjaan Konstruksi Jalan dan",
+      "primary_file": "Spesifikasi Umum Bina Marga 2018 Untuk Pekerjaan Konstruksi Jalan dan Jemba.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-73",
+      "code": "SOP.UPM.DJBM-126 Rev01",
+      "title": "Standar Operasional Prosedur Tata Kerja Penilikan Jalan",
+      "bms_phase": "Pemeriksaan",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 6364.9,
+      "extracted_folder": "73_Standar Operasional Prosedur Tata Kerja Penilikan Jalan",
+      "primary_file": "Standar Operasional Prosedur Tata Kerja Penilikan Jalan - 2021_SOP.UPM.DJBM.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-74",
+      "code": "SK-54.KPTS.2011",
+      "title": "Standar Penyusunan Database Pemeliharaan Periodik Perkerasan Jalan Tol",
+      "bms_phase": "Pemeliharaan Berkala",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 4257.5,
+      "extracted_folder": "74_Standar Penyusunan Database Pemeliharaan Periodik Perkerasan Jalan Tol",
+      "primary_file": "Standar Penyusunan Database Pemeliharaan Periodik Perkerasan Jalan Tol - 20.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-75",
+      "code": "12.KPTS.2013",
+      "title": "Standar Prosedur Operasional Pengendalian Pelaksanaan Proyek di Lingkungan Perusahaan",
+      "bms_phase": "Tata Kelola Preservasi",
+      "source": "Pedoman Internal BUJT",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 4834.6,
+      "extracted_folder": "75_Standar Prosedur Operasional Pengendalian Pelaksanaan Proyek di Lingku",
+      "primary_file": "Standar Prosedur Operasional Pengendalian Pelaksanaan Proyek di Lingkungan.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-76",
+      "code": "KPTS-2014",
+      "title": "Standar Prosedur Pekerjaan Konstruksi_Rehabilitasi Jalan Tol Akibat Kondisi Darurat Pengoperasian Jalan Tol di Lingkungan Korporasi BUJT Jalan Tol",
+      "bms_phase": "Rehabilitasi",
+      "source": "Pedoman Internal BUJT",
+      "year": 2014,
+      "file_count": 1,
+      "file_size_kb": 4181.5,
+      "extracted_folder": "76_Standar Prosedur Pekerjaan Konstruksi_Rehabilitasi Jalan Tol Akibat Ko",
+      "primary_file": "Rehabilitasi Jalan Tol Akibat Kondisi Darurat Pengoperasian Jalan Tol di Li.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-77",
+      "code": "SE Dirjen BM No. 11/SE/Db/2021",
+      "title": "Surat Edaran No 11_Se_Db_2021 Tentang Penerapan Building Information Modelling Pada Perencanaan Teknis, Konstruksi dan Pemeliharaan Jalan dan Jembatan di Direktorat Jenderal Bina Marga",
+      "bms_phase": "Rehabilitasi",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 5490.2,
+      "extracted_folder": "77_Surat Edaran No 11_Se_Db_2021 Tentang Penerapan Building Information M",
+      "primary_file": "2021 Tentang Penerapan Building Information Modelling Pada Perencanaan Tekn.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-78",
+      "code": "017.T.BNKT.1990",
+      "title": "Tata Cara Pelaksanaan Survai Inventarisasi Jalan dan Jembatan Kota",
+      "bms_phase": "Inventarisasi",
+      "source": "Ditjen Bina Marga / PUPR",
+      "year": 2021,
+      "file_count": 1,
+      "file_size_kb": 319.1,
+      "extracted_folder": "78_Tata Cara Pelaksanaan Survai Inventarisasi Jalan dan Jembatan Kota",
+      "primary_file": "Tata Cara Pelaksanaan Survai Inventarisasi Jalan dan Jembatan Kota - 1990_0.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-79",
+      "code": "World Bank HDM-III Vol. I",
+      "title": "The Highway Design and Maintenance Standards Model Vol. I",
+      "bms_phase": "Biaya & HPS",
+      "source": "World Bank",
+      "year": 1987,
+      "file_count": 1,
+      "file_size_kb": 13252.5,
+      "extracted_folder": "79_The Highway Design and Maintenance Standards Model Vol. I",
+      "primary_file": "The Highway Design and Maintenance Standards Model Vol. I - 12-01-1987_The.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    },
+    {
+      "ref_id": "REF-80",
+      "code": "World Bank HDM-III Vol. II",
+      "title": "The Highway Design and Maintenance Standards Model Vol. II",
+      "bms_phase": "Biaya & HPS",
+      "source": "World Bank",
+      "year": 1989,
+      "file_count": 1,
+      "file_size_kb": 13248.8,
+      "extracted_folder": "80_The Highway Design and Maintenance Standards Model Vol. II",
+      "primary_file": "The Highway Design and Maintenance Standards Model Vol. II - 05-01-1989_The.pdf",
+      "tier": "Tier 2 — Acuan Regulasi Nasional & BUJT"
+    }
+  ],
+  "dissertation_primary_policies": [
+    {
+      "id": "IBME-POL-00",
+      "pillar": "Kebijakan Induk",
+      "code": "IBME-POL-00 (Rev. 2.0 / 2025)",
+      "title": "Kebijakan Utama Disertasi IBME 2.0 — Matriks Sinkronisasi Pedoman, SOP, SMK3/SMKK & SMM Berbasis Standar BMS",
+      "bms_phase": "Kebijakan Utama Disertasi",
+      "kategori_db": "Kebijakan",
+      "source": "Disertasi IBME — Fakultas Teknik Universitas Indonesia",
+      "year": 2025,
+      "tier": "Tier 1 — Kebijakan Utama Disertasi",
+      "filename": "00_KEBIJAKAN_UTAMA_DISERTASI_IBME_REV2025.docx",
+      "download_id": "ibme-pol-00",
+      "summary": "Dokumen induk yang menyatukan 4 pilar produk disertasi (Pedoman WBS, SOP, SMK3/SMKK, SMM) dengan 70 regulasi nasional & BUJT sebagai referensi utama AI & tata kelola Web IBME 2.0.",
+      "highlights": [
+        "Arsitektur kebijakan 2 tingkat: Tier-1 Disertasi & Tier-2 70 Regulasi Nasional/BUJT",
+        "Pemisahan tegas BMS: Inventarisasi, Pemeriksaan (4 jenis), Pemeliharaan Rutin, Pemeliharaan Berkala, Rehabilitasi & Darurat",
+        "Ambang batas teknis (retak I/II/III, spalling 15 mm, ≥30 MPa, water jet 35.000 kPa, jacking 1–2 cm, scour 200 m) & SLA Divisi 10.b (7/14/28 hari)"
+      ],
+      "file_size_kb": 44.7
+    },
+    {
+      "id": "IBME-PED-01",
+      "pillar": "Pedoman WBS (Struktur Atas)",
+      "code": "IBME-PED-01 (Rev. 2.0 / 2025)",
+      "title": "Buku Pedoman Pelaksanaan Pemeliharaan & Perawatan Komponen Struktur Atas Jembatan Beton Berbasis WBS (Rev. 2025)",
+      "bms_phase": "Kebijakan Utama Disertasi",
+      "kategori_db": "Pedoman",
+      "source": "Disertasi IBME — FT Universitas Indonesia (Update 2025)",
+      "year": 2025,
+      "tier": "Tier 1 — Kebijakan Utama Disertasi",
+      "filename": "01_PEDOMAN_STR_ATAS_REV2025.docx",
+      "download_id": "ibme-ped-01",
+      "summary": "Pedoman teknis berbasis WBS untuk Jalan Pendekat, Bangunan Atas (Gelagar, Lantai, Siar Muai, Bearing) dan Perlengkapan — diperbarui dengan 01/P/BM/2022, 005-02/03/P/BM/2011, 018/BM/2011, 020/BM/2009, SKh-2.10.b, Pd T-02-2004-B, SHMS & BIM.",
+      "highlights": [
+        "Mencakup seluruh komponen WBS Struktur Atas tervalidasi pakar (208 tabel teknis)",
+        "Kriteria S-R-K-F-P (K ≥ 30% struktural — 159/KPTS/2022 & Rev. KPTS 238/2024)",
+        "Syarat mutu material: cat ≥150 μm, overlay ≤50 mm / kupas ≥100 mm, injeksi epoksi 3 kg/cm², prategang ≤45% kuat putus"
+      ],
+      "file_size_kb": 3427.0
+    },
+    {
+      "id": "IBME-PED-02",
+      "pillar": "Pedoman WBS (Struktur Bawah)",
+      "code": "IBME-PED-02 (Rev. 2.0 / 2025)",
+      "title": "Buku Pedoman Pelaksanaan Pemeliharaan & Perawatan Komponen Struktur Bawah Jembatan Beton Berbasis WBS (Rev. 2025)",
+      "bms_phase": "Kebijakan Utama Disertasi",
+      "kategori_db": "Pedoman",
+      "source": "Disertasi IBME — FT Universitas Indonesia (Update 2025)",
+      "year": 2025,
+      "tier": "Tier 1 — Kebijakan Utama Disertasi",
+      "filename": "02_PEDOMAN_STR_BAWAH_REV2025.docx",
+      "download_id": "ibme-ped-02",
+      "summary": "Pedoman teknis berbasis WBS untuk Bangunan Bawah (Fondasi, Abutment, Pilar, Balok Penahan Gempa), Oprit, Aliran Sungai & Gorong-Gorong — diperbarui dengan standar scour, batimetri 200 m, PIT/PDA & Divisi 10.b.",
+      "highlights": [
+        "Mencakup seluruh komponen WBS Struktur Bawah tervalidasi pakar (133 tabel teknis)",
+        "Penanganan gerusan (scour): survei batimetri 200 m hulu–hilir, bottom controller & rip-rap/bronjong min. 5 m di luar zona scour",
+        "Perawatan lubang sulingan tahunan, proteksi korosi tiang pancang & SLA bangunan bawah 14–28 hari"
+      ],
+      "file_size_kb": 2120.6
+    },
+    {
+      "id": "IBME-SOP-01",
+      "pillar": "SOP Proses Bisnis & 133 Komponen",
+      "code": "IBME-SOP-01 (Rev. 2.0 / 2025)",
+      "title": "SOP Proses Bisnis (10+1 Fase BMS termasuk Darurat) & Rekap 133 SOP Komponen WBS (1.330 Lembar SOP Rev. 2025)",
+      "bms_phase": "Kebijakan Utama Disertasi",
+      "kategori_db": "SOP",
+      "source": "Disertasi IBME — FT Universitas Indonesia (Update 2025)",
+      "year": 2025,
+      "tier": "Tier 1 — Kebijakan Utama Disertasi",
+      "filename": "03_SOP_PROSES_BISNIS_REV2025.xlsx",
+      "secondary_filename": "03b_REKAP_133_SOP_KOMPONEN_WBS_REV2025.xlsx",
+      "download_id": "ibme-sop-01",
+      "secondary_download_id": "ibme-sop-rekap",
+      "summary": "Alur kerja swimlane lintas peran (Deputi, Supervisor, Ketua/Anggota Tim Inspektur, Pihak Ketiga) untuk 10 aktivitas inti + Aktivitas 11 Penanganan Darurat, dilengkapi pemutakhiran Dasar Hukum pada seluruh 133 file SOP Komponen (1.330 sheet).",
+      "highlights": [
+        "Pemisahan SOP: Pemeriksaan (X.3.1), Pemeliharaan Rutin (X.3.2.1), Berkala (X.3.2.2), Rehabilitasi (X.3.3.1–4) & Darurat (X.3.4.1)",
+        "Seluruh 133 SOP Komponen (112 Str. Atas + 21 Str. Bawah) terbit Rev. 2.0 dengan Dasar Hukum & Dokumentasi SMM terbaru",
+        "Terintegrasi dengan Matriks SLA Divisi 10.b (7 / 14 / 28 hari)"
+      ],
+      "file_size_kb": 25.7
+    },
+    {
+      "id": "IBME-SMKK-01",
+      "pillar": "SMK3 / SMKK (Plan, Resource & Cost)",
+      "code": "IBME-SMKK-01 (Rev. 2.0 / 2025)",
+      "title": "Pedoman Terpadu SMK3/SMKK & Safety Plan IBPRP Jembatan Beton — Integrasi Safety Plan, Resource & 9 Komponen Safety Cost (Rev. 2025)",
+      "bms_phase": "Kebijakan Utama Disertasi",
+      "kategori_db": "SMK3",
+      "source": "Disertasi IBME — FT Universitas Indonesia (Update 2025)",
+      "year": 2025,
+      "tier": "Tier 1 — Kebijakan Utama Disertasi",
+      "filename": "04_PEDOMAN_TERPADU_SMK3_SMKK_REV2025.docx",
+      "secondary_filename": "04b_SAFETY_PLAN_IBPRP_SMKK_REV2025.xlsx",
+      "download_id": "ibme-smkk-01",
+      "secondary_download_id": "ibme-smkk-xlsx",
+      "summary": "Kebijakan keselamatan konstruksi terpadu berbasis 5 Elemen & Sublampiran A–K Permen PUPR No. 10/2021, 207/KPTS/2016 (RMLLP Jalan Tol), SK-162/KPTS/2010, dan 177/KPTS/2014 — mencakup IBPRP WBS + bahaya kritis Water Jet 35.000 kPa, Jacking, Confined Space, Prategang, Scour, UAV/TLS & SHMS.",
+      "highlights": [
+        "Menyatukan Safety Plan (IBPRP & Saspro), Safety Resource (SDM Ahli/Petugas K3 & APD) dan 9 Komponen Safety Cost",
+        "Protokol PTW wajib: Confined Space Box Girder (4-gas detector), Jacking 1–2 cm, Water Jet 35.000 kPa & UAV/SHMS",
+        "Integrasi langsung manajemen lalu lintas tol 207/KPTS/2016 & Tanggap Darurat 177/KPTS/2014"
+      ],
+      "file_size_kb": 40.7
+    },
+    {
+      "id": "IBME-SMM-01",
+      "pillar": "SMM (ISO 9001:2015 & QC)",
+      "code": "IBME-SMM-01 (Rev. 2.0 / 2025)",
+      "title": "Manual Sistem Manajemen Mutu (SMM) Pemeliharaan & Perawatan Jembatan Beton Berbasis WBS & ISO 9001:2015 (Rev. 2025)",
+      "bms_phase": "Kebijakan Utama Disertasi",
+      "kategori_db": "SMM",
+      "source": "Disertasi IBME — FT Universitas Indonesia (Update 2025)",
+      "year": 2025,
+      "tier": "Tier 1 — Kebijakan Utama Disertasi",
+      "filename": "05_MANUAL_SMM_JEMBATAN_REV2025.docx",
+      "download_id": "ibme-smm-01",
+      "summary": "Manual Mutu lengkap (Kebijakan Mutu, Sasaran Mutu, Struktur Organisasi, Bagan Alir, Prosedur Tugas/Tanggung Jawab, Instruksi Kerja, Daftar Simak/Checklist & Rekaman Mutu) yang dimutakhirkan dengan ISO 9001:2015, RMPK/Program Mutu Permen PUPR 10/2021, SLA Divisi 10.b & Audit Trail Digital IBME 2.0.",
+      "highlights": [
+        "Sinkron dengan ISO 9001:2015 Klausul 4–10 & Sublampiran E–F Permen PUPR No. 10/2021 (RMPK & Program Mutu)",
+        "Sasaran Mutu Terukur & Kriteria Keberterimaan QC: SLA 7/14/28 hari, Epoksi 3 kg/cm², Beton ≥30 MPa, Cat ≥150 μm, Torsimeter Baut Grade 8.8/10.9",
+        "Digitalisasi penuh Rekaman Mutu (10+1 aktivitas) ke dalam database Web IBME 2.0"
+      ],
+      "file_size_kb": 3098.0
+    }
+  ],
+  "div10b_sla_matrix": [
+    {
+      "komponen": "Bangunan Atas",
+      "indikator": "Lantai & bangunan atas bersih dari kotoran/tanaman liar",
+      "metode": "Inspeksi visual",
+      "sla_hari": 7,
+      "kategori": "Pemeliharaan Rutin",
+      "wbs_ids": [
+        "WBS-2-2-1"
+      ]
+    },
+    {
+      "komponen": "Bangunan Atas",
+      "indikator": "Sambungan siar muai terpasang benar & tidak tersumbat",
+      "metode": "Inspeksi visual",
+      "sla_hari": 7,
+      "kategori": "Pemeliharaan Rutin / Berkala",
+      "wbs_ids": [
+        "WBS-2-3-1"
+      ]
+    },
+    {
+      "komponen": "Bangunan Atas",
+      "indikator": "Drainase & pipa cucuran bersih (panjang 20 cm di bawah bangunan atas)",
+      "metode": "Inspeksi visual",
+      "sla_hari": 7,
+      "kategori": "Pemeliharaan Rutin",
+      "wbs_ids": [
+        "WBS-1-1-1"
+      ]
+    },
+    {
+      "komponen": "Bangunan Pelengkap",
+      "indikator": "Rambu dan marka terpasang benar & terlihat jelas",
+      "metode": "Inspeksi visual",
+      "sla_hari": 7,
+      "kategori": "Pemeliharaan Rutin",
+      "wbs_ids": [
+        "WBS-1-1-1"
+      ]
+    },
+    {
+      "komponen": "Jalan Pendekat (Oprit)",
+      "indikator": "Pipa cucuran dan drainase jalan pendekat tidak tersumbat",
+      "metode": "Inspeksi visual",
+      "sla_hari": 7,
+      "kategori": "Pemeliharaan Rutin",
+      "wbs_ids": [
+        "WBS-1-1-1"
+      ]
+    },
+    {
+      "komponen": "Bangunan Bawah",
+      "indikator": "Bangunan bawah bersih dari kotoran & tidak ada kerusakan pasangan batu",
+      "metode": "Inspeksi visual",
+      "sla_hari": 14,
+      "kategori": "Pemeliharaan Rutin / Berkala",
+      "wbs_ids": [
+        "WBS-3-1-1",
+        "WBS-1-2-1"
+      ]
+    },
+    {
+      "komponen": "Bangunan Pelengkap",
+      "indikator": "Parapet bersih dari kotoran & terlihat jelas",
+      "metode": "Inspeksi visual",
+      "sla_hari": 14,
+      "kategori": "Pemeliharaan Rutin",
+      "wbs_ids": [
+        "WBS-1-2-1"
+      ]
+    },
+    {
+      "komponen": "Bangunan Atas & Bawah",
+      "indikator": "Tidak ada retakan/pecah beton, korosi baja/tiang pancang atau galvanis terkelupas",
+      "metode": "Visual / NDT",
+      "sla_hari": 28,
+      "kategori": "Pemeliharaan Berkala / Rehabilitasi",
+      "wbs_ids": [
+        "WBS-2-1-1",
+        "WBS-2-2-1",
+        "WBS-1-2-1",
+        "WBS-3-1-1"
+      ]
+    },
+    {
+      "komponen": "Bangunan Atas",
+      "indikator": "Baut mutu tinggi (Grade 8.8 / 10.9) tidak longgar & pen tidak aus",
+      "metode": "Torsimeter",
+      "sla_hari": 28,
+      "kategori": "Pemeliharaan Berkala",
+      "wbs_ids": [
+        "WBS-2-1-1"
+      ]
+    },
+    {
+      "komponen": "Perletakan (Bearing)",
+      "indikator": "Perletakan terpasang pada posisi benar & kondisi baik",
+      "metode": "Inspeksi visual",
+      "sla_hari": 28,
+      "kategori": "Pemeliharaan Berkala / Rehabilitasi",
+      "wbs_ids": [
+        "WBS-2-4-1"
+      ]
+    },
+    {
+      "komponen": "DAS & Oprit",
+      "indikator": "DAS bebas debris, bangunan pengaman utuh, elevasi oprit rata lantai",
+      "metode": "Inspeksi visual",
+      "sla_hari": 28,
+      "kategori": "Pemeliharaan Berkala / Rehabilitasi",
+      "wbs_ids": [
+        "WBS-3-1-1"
+      ]
+    }
+  ],
+  "dissertation_smkk_by_category": {
+    "Pemeliharaan Rutin": {
+      "ibprp_code": "K3-BMS-01 / K3-BMS-02",
+      "risk_level": "Sedang (Terkendali)",
+      "hazard": "Tertabrak kendaraan di bahu/lajur tol aktif; terpeleset di aliran sungai; paparan uap pelarut cat Alkyd.",
+      "apd_wajib": [
+        "Helm safety",
+        "Rompi reflektif kelas 3",
+        "Sepatu safety",
+        "Masker respirator organik",
+        "Sarung tangan & kacamata safety",
+        "Pelampung + tali tambat (area sungai)"
+      ],
+      "rmllp": "Zona kerja mobile/semi-permanen (traffic cone, rambu peringatan awal, lampu rotary & flagman) sesuai 207/KPTS/2016 & SK-162/KPTS/2010.",
+      "safety_resource": "1 Petugas Keselamatan Konstruksi bersertifikat + Flagman; kotak P3K Tipe A/B & APAR ringan.",
+      "cost_components": "9 Komponen Biaya SMKK (Sublampiran K Permen PUPR 10/2021) skala rutin: JSA, toolbox meeting, APD/APK, BPJS, Petugas K3, P3K, Rambu lalin."
+    },
+    "Pemeliharaan Berkala": {
+      "ibprp_code": "K3-BMS-03 / K3-BMS-04 / K3-BMS-05",
+      "risk_level": "Tinggi (Wajib PTW & RKK)",
+      "hazard": "Luka tembus semprotan Water Jet 35.000 kPa (150 bar); jatuh dari perancah/under-bridge; paparan VOC epoksi/cat; suhu tinggi aspal hotmix.",
+      "apd_wajib": [
+        "Full body harness double lanyard + lifeline",
+        "APD khusus Water Jet (apron/boot tahan tekanan, face shield)",
+        "Respirator cartridge VOC",
+        "Sepatu & sarung tangan tahan panas (overlay)"
+      ],
+      "rmllp": "Penutupan lajur parsial / kerja malam dengan arrow board, water barrier, penerangan penuh & koordinasi PJR (207/KPTS/2016).",
+      "safety_resource": "Ahli K3 Muda / Petugas K3 Konstruksi, perancah ber-tag hijau / under-bridge bersertifikat SLO, emergency eyewash.",
+      "cost_components": "9 Komponen Biaya SMKK (Permen PUPR 10/2021) skala berkala: RKK/RMPK/RKPPL/RMLLP, induksi K3, APD khusus, SLO alat, Ahli K3 Muda, barrier & penerangan."
+    },
+    "Rehabilitasi": {
+      "ibprp_code": "K3-BMS-06 / K3-BMS-07 / K3-BMS-08 / K3-BMS-09",
+      "risk_level": "Sangat Tinggi / Kritis (Wajib PTW Khusus & Ahli K3 Madya)",
+      "hazard": "Kegagalan pendongkrakan (jacking) gelagar 1–2 cm; kekurangan oksigen/gas beracun Confined Space Box Girder; snap-back kabel prategang eksternal; arus sungai deras/scour.",
+      "apd_wajib": [
+        "4-Gas Detector & Blower ventilasi (Box Girder)",
+        "Blast shield & zona eksklusi stressing",
+        "Full body harness + tripod rescue",
+        "Kacamata kimia & nitril (epoksi 3 kg/cm²)",
+        "Perahu & jaket pelampung (scour)"
+      ],
+      "rmllp": "Penutupan lajur penuh/bertahap atau pengalihan arus (detour) dengan concrete barrier, VMS & pengawalan PJR/Polantas (207/KPTS/2016).",
+      "safety_resource": "Ahli K3 Konstruksi Madya/Muda, Ahli Struktur Jembatan (supervisi jacking), Tim Rescue Confined Space/Air, Pos P3K & ambulans siaga.",
+      "cost_components": "9 Komponen Biaya SMKK penuh (Sublampiran K Permen PUPR 10/2021): RKK Kritis, simulasi darurat, gas detector/blower, uji riksa jack, Ahli K3 & Struktur, VMS/barrier, SHMS dini."
+    },
+    "Penanganan Darurat": {
+      "ibprp_code": "K3-BMS-11 (Protokol Darurat 177/KPTS/2014)",
+      "risk_level": "Ekstrem / Darurat (Aktivasi Komando < 2 Jam)",
+      "hazard": "Keruntuhan progresif struktur NK 4–5 / S=1; kecelakaan lalu lintas beruntun saat penutupan mendadak; banjir/gempa susulan.",
+      "apd_wajib": [
+        "APD lengkap kelas kritis",
+        "HT komunikasi darurat",
+        "Lampu strobo/rompi kelas 3",
+        "Inspeksi awal jarak jauh (Drone UAV/TLS) sebelum personel masuk zona bahaya"
+      ],
+      "rmllp": "Aktivasi segera penutupan jembatan / pembatasan beban / detour (Tabel A.20 BMS) bersama PJR/Polantas & BPJT sesuai 177/KPTS/2014 & 207/KPTS/2016.",
+      "safety_resource": "Komandan Tanggap Darurat (Deputi Eksekusi), Ahli Struktur, Ahli K3 Konstruksi, Tim Shoring & Ambulans Siaga.",
+      "cost_components": "Anggaran Tanggap Darurat & 9 Komponen SMKK Darurat (177/KPTS/2014 & Permen PUPR 10/2021)."
+    }
+  },
+  "dissertation_smm_by_category": {
+    "Pemeliharaan Rutin": {
+      "smm_doc": "IBME-SMM-01 (Tabel 4.1.5, IK 5.1.5, Checklist 5.2.5, Rekaman 5.3.5)",
+      "iso_clauses": "ISO 9001:2015 Kl. 8.5.1 (Pengendalian Penyediaan Jasa) & SKh-2.10.b",
+      "qc_acceptance": "Lantai, drainase, pipa cucuran (panjang 20 cm di bawah bangunan atas) & siar muai 100% bersih; radius 3 m bebas vegetasi; tebal cat sederhana ≥90 μm (40+50).",
+      "sla_target": "Maks. 7 hari (lantai, drainase, siar muai, rambu) / Maks. 14 hari (parapet & bangunan bawah)",
+      "quality_record": "Checklist Pemeliharaan Rutin, Laporan Mingguan Pemenuhan Indikator Kinerja & Log Audit Web IBME 2.0."
+    },
+    "Pemeliharaan Berkala": {
+      "smm_doc": "IBME-SMM-01 (Tabel 4.1.6, IK 5.1.6, Checklist 5.2.6, Rekaman 5.3.6)",
+      "iso_clauses": "ISO 9001:2015 Kl. 8.5.1, 8.6 & Sublampiran F Permen PUPR 10/2021 (Program Mutu)",
+      "qc_acceptance": "DFT cat ulang 4 lapis ≥150 μm (curing ±3 jam / ideal 4 hari); Water Jet hingga 35.000 kPa; overlay ≤50 mm (kupas bila akumulasi ≥100 mm); torsi baut Grade 8.8/10.9 lolos torsimeter.",
+      "sla_target": "Maks. 28 hari sejak deteksi temuan kinerja (SKh-2.10.b.4 Tabel 2)",
+      "quality_record": "Laporan Uji DFT Cat, Log Kalibrasi Torsimeter, Checklist Pemeliharaan Berkala & BA Serah Terima Digital IBME 2.0."
+    },
+    "Rehabilitasi": {
+      "smm_doc": "IBME-SMM-01 (Aktivitas 7–10: Tabel 4.1.7–10, IK 5.1.7–10, Checklist 5.2.7–10, Rekaman 5.3.7–10)",
+      "iso_clauses": "ISO 9001:2015 Kl. 8.3 (DED), 8.5.6 (Pengendalian Perubahan), 8.7 & 10.2 + Sublampiran E (RMPK)",
+      "qc_acceptance": "Kupas beton 15 mm belakang tulangan; overlap ≥300 mm bila korosi ≥20%; kuat tekan mortar/beton non-shrink ≥30 MPa (curing 3–7 hari); injeksi epoksi 3 kg/cm² ±5% (packer 30 cm); jacking 1–2 cm sinkron; prategang ≤45% kuat putus.",
+      "sla_target": "Maks. 28 hari (perbaikan retak/korosi/bearing) atau sesuai jadwal DED Rehabilitasi & pengujian mutu ulang acak",
+      "quality_record": "Job Mix & Hasil Uji Kuat Tekan ≥30 MPa, Log Injeksi Epoksi, Laporan Jacking/Stressing, As-Built BIM 3D & Rekaman Mutu IBME 2.0."
+    },
+    "Penanganan Darurat": {
+      "smm_doc": "IBME-SMM-01 (Aktivitas 11 — Penanganan Darurat & Verifikasi Stabilisasi Sementara)",
+      "iso_clauses": "ISO 9001:2015 Kl. 6.1 (Risiko), 8.7 (Pengendalian Output Kritis) & 177/KPTS/2014",
+      "qc_acceptance": "Aktivasi komando < 2 jam, penetapan opsi Tabel A.20 < 4 jam, RMLLP darurat terpasang < 6 jam, stabilisasi/shoring selesai ≤ 7 hari, diikuti Pemeriksaan Khusus NDT/DT.",
+      "sla_target": "Segera (< 24 Jam pengamanan awal; ≤ 7 Hari stabilisasi sementara)",
+      "quality_record": "BA Kondisi Darurat, Log Rekayasa Lalin/Shoring, Surat Perintah Pemeriksaan Khusus & Audit Trail Web IBME 2.0."
+    }
+  }
+}

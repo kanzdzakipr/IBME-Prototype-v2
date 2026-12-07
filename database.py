@@ -5,12 +5,15 @@ from werkzeug.security import generate_password_hash
 
 DB_PATH = os.path.join(os.path.dirname(__file__), 'data', 'bridge.db')
 
+
 def get_db():
+    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
 
-def init_db():
+
+def init_db(auto_seed=True):
     conn = get_db()
     c = conn.cursor()
 
@@ -34,7 +37,20 @@ def init_db():
             lebar REAL,
             tahun_bangun INTEGER,
             tipe TEXT,
-            kondisi_global TEXT DEFAULT 'Baik'
+            kondisi_global TEXT DEFAULT 'Baik',
+            nomor_aset TEXT,
+            ruas TEXT,
+            sta_km TEXT,
+            kategori_aset TEXT,
+            tanggal_inspeksi TEXT,
+            pml_rutin INTEGER DEFAULT 0,
+            pml_khusus INTEGER DEFAULT 0,
+            rehabilitasi INTEGER DEFAULT 0,
+            penanganan_darurat INTEGER DEFAULT 0,
+            nilai_kondisi INTEGER DEFAULT 0,
+            status_bujt TEXT DEFAULT 'Draft',
+            bujt_created TEXT,
+            bujt_updated TEXT
         );
 
         CREATE TABLE IF NOT EXISTS inspeksi (
@@ -121,17 +137,34 @@ def init_db():
         );
     ''')
 
-    # Tambah kolom role jika DB lama belum punya
-    try:
-        c.execute("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'admin'")
-    except Exception:
-        pass
+    # Migrasi aman untuk kolom tambahan v2.0 jika DB lama ditemukan
+    extra_cols = [
+        ("users", "role TEXT NOT NULL DEFAULT 'admin'"),
+        ("jembatan", "nomor_aset TEXT"),
+        ("jembatan", "ruas TEXT"),
+        ("jembatan", "sta_km TEXT"),
+        ("jembatan", "kategori_aset TEXT"),
+        ("jembatan", "tanggal_inspeksi TEXT"),
+        ("jembatan", "pml_rutin INTEGER DEFAULT 0"),
+        ("jembatan", "pml_khusus INTEGER DEFAULT 0"),
+        ("jembatan", "rehabilitasi INTEGER DEFAULT 0"),
+        ("jembatan", "penanganan_darurat INTEGER DEFAULT 0"),
+        ("jembatan", "nilai_kondisi INTEGER DEFAULT 0"),
+        ("jembatan", "status_bujt TEXT DEFAULT 'Draft'"),
+        ("jembatan", "bujt_created TEXT"),
+        ("jembatan", "bujt_updated TEXT"),
+    ]
+    for tbl, coldef in extra_cols:
+        try:
+            c.execute(f"ALTER TABLE {tbl} ADD COLUMN {coldef}")
+        except Exception:
+            pass
 
     # Seed default users
     default_users = [
-        ('admin',     'admin123',    'Administrator',    'admin'),
-        ('pemeriksa', 'periksa123',  'Pemeriksa Jembatan', 'inspector'),
-        ('viewer',    'viewer123',   'Pengguna Viewer',  'viewer'),
+        ('admin',     'admin123',   'Administrator IBME',  'admin'),
+        ('pemeriksa', 'periksa123', 'Pemeriksa Jembatan',  'inspector'),
+        ('viewer',    'viewer123',  'Pengguna Viewer',     'viewer'),
     ]
     for uname, pw, nama, role in default_users:
         c.execute("SELECT id FROM users WHERE username=?", (uname,))
@@ -141,30 +174,29 @@ def init_db():
                 (uname, generate_password_hash(pw), nama, role)
             )
 
-    # Seed jembatan dari JSON
-    data_path = os.path.join(os.path.dirname(__file__), 'data', 'bridge_elements.json')
-    with open(data_path, encoding='utf-8') as f:
-        bridges = json.load(f)
-    for b in bridges:
-        c.execute("SELECT id FROM jembatan WHERE id=?", (b['id'],))
-        if not c.fetchone():
-            c.execute(
-                "INSERT INTO jembatan (id, nama, lokasi, lat, lng, panjang, lebar, tahun_bangun, tipe, kondisi_global) VALUES (?,?,?,?,?,?,?,?,?,?)",
-                (b['id'], b['nama'], b['lokasi'], b['lat'], b['lng'], b['panjang'], b['lebar'], b['tahun_bangun'], b['tipe'], b['kondisi_global'])
-            )
-
     # Seed documents dari JSON
     doc_path = os.path.join(os.path.dirname(__file__), 'data', 'documents.json')
-    with open(doc_path, encoding='utf-8') as f:
-        docs = json.load(f)
-    c.execute("SELECT COUNT(*) FROM documents")
-    if c.fetchone()[0] == 0:
-        for d in docs:
-            c.execute(
-                "INSERT INTO documents (judul, kategori, sumber, tahun, deskripsi, url, tags) VALUES (?,?,?,?,?,?,?)",
-                (d['judul'], d['kategori'], d['sumber'], d['tahun'], d['deskripsi'], d['url'], json.dumps(d['tags']))
-            )
+    if os.path.exists(doc_path):
+        with open(doc_path, encoding='utf-8') as f:
+            docs = json.load(f)
+        c.execute("SELECT COUNT(*) FROM documents")
+        if c.fetchone()[0] == 0:
+            for d in docs:
+                c.execute(
+                    "INSERT INTO documents (judul, kategori, sumber, tahun, deskripsi, url, tags) VALUES (?,?,?,?,?,?,?)",
+                    (d['judul'], d['kategori'], d['sumber'], d['tahun'], d['deskripsi'], d['url'], json.dumps(d['tags']))
+                )
 
     conn.commit()
+    has_bridges = c.execute("SELECT COUNT(*) FROM jembatan").fetchone()[0] > 0
     conn.close()
-    print("[DB] Initialized successfully.")
+
+    # Jika DB masih kosong, otomatis isi dataset demo BUJT 75 jembatan
+    if auto_seed and not has_bridges:
+        try:
+            from seed_bujt_v2 import seed_all
+            seed_all(call_init=False)
+        except Exception as exc:
+            print(f"[DB v2] Auto-seed skipped: {exc}")
+
+    print("[DB v2] Initialized successfully.")

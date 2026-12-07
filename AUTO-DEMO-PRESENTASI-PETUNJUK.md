@@ -102,7 +102,7 @@ Volume, harga, produktivitas, mobilisasi dan cadangan membentuk estimasi. Parame
 
 ### 14. Pedoman dan lingkup penilaian
 
-Pedoman Jasa Marga untuk jembatan dan lereng tersedia sebagai referensi. Metode lereng terpisah; penilaian elemen baru tidak mengubah skor inspeksi legacy.
+Pedoman BUJT Jalan Tol untuk jembatan dan lereng tersedia sebagai referensi. Metode lereng terpisah; penilaian elemen baru tidak mengubah skor inspeksi legacy.
 
 **Narasi:** Setiap aturan keputusan harus jelas sumber, versi dan lingkup penerapannya.
 

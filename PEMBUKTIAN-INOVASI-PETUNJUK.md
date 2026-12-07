@@ -89,10 +89,10 @@ Hubungan konstruk bukan indikator tervalidasi otomatis. Hasil uji proses melengk
 
 ## Pedoman yang disertakan
 
-- `docs/reference/JM-159-2022-Jembatan.pdf`: 159/KPTS/2022, Pedoman Pemeriksaan Jembatan di Lingkungan Jasa Marga Group. Tabel penilaian PDF53 (halaman tercetak31), kelas PDF54–55, rekomendasi uraian utama PDF56–57. Faktor S/R/K/F/P biner; K memakai ≥30% struktural atau ≥50% nonstruktural. Cakupan penilaian Level4/5; agregasi tingkat jembatan dan metode rutin tersendiri belum diimplementasikan.
+- Referensi Pedoman Pemeriksaan Jembatan BUJT (Keputusan Direksi 159/KPTS/2022, berkas PDF lokal dikecualikan dari repository publik demi kerahasiaan). Tabel penilaian PDF53 (halaman tercetak 31), kelas PDF54–55, rekomendasi uraian utama PDF56–57. Faktor S/R/K/F/P biner; K memakai ≥30% struktural atau ≥50% nonstruktural. Cakupan penilaian Level 4/5; agregasi tingkat jembatan dan metode rutin tersendiri belum diimplementasikan.
 - Contoh formulir PDF241 berbeda batas rekomendasi dari uraian utama 8.3.5.3. Prototype memilih uraian utama sebagai draft aturan dan mencatat perbedaan tersebut. Ini pilihan implementasi yang harus diverifikasi ahli/pengelola, bukan klaim bahwa penerbit telah menyelesaikan perbedaan dokumen.
-- `docs/reference/JM-175-2023-Lereng.pdf`: 175/KPTS/2023, Pedoman Pemeriksaan Lereng Jalan di Lingkungan Jasa Marga Group. PDF92 (tercetak64), bagian9.3 memakai R=0,9H+C. Lereng bukan metode NK jembatan. Klasifikasi lereng otomatis belum tersedia karena batas kategori pada tabel perlu diklarifikasi; referensi disediakan sebagai konteks aset sekitar.
-- SHA-256 kedua salinan disimpan di `data/evidence-library.json` dan diverifikasi terhadap berkas sumber. PDF disalin tanpa perubahan. Sumber ini profil Jasa Marga Group, bukan dinyatakan sebagai pedoman PU dengan nomor lain.
+- Referensi Pedoman Pemeriksaan Lereng Jalan BUJT (Keputusan Direksi 175/KPTS/2023, berkas PDF lokal dikecualikan dari repository publik). PDF92 (tercetak 64), bagian 9.3 memakai R=0,9H+C. Lereng bukan metode NK jembatan. Klasifikasi lereng otomatis belum tersedia karena batas kategori pada tabel perlu diklarifikasi; referensi disediakan sebagai konteks aset sekitar.
+- SHA-256 berkas referensi dicatat di `data/evidence-library.json` untuk ketertelusuran audit. Sumber ini merupakan profil operasional BUJT jalan tol teranonimisasi, bukan dinyatakan sebagai pedoman PU dengan nomor lain.
 - SOP pengguna memberi pola kegiatan, tetapi padanan `1.2.1.1 Gelagar Utama` dengan `WBS-2-1-1` harus dikonfirmasi. Durasi 1/1/4/1 hari pada formulir merupakan contoh yang dapat diubah, bukan kutipan durasi SOP atau bukti produktivitas empiris.
 
 ## Demonstrasi revisi

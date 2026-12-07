@@ -4,7 +4,7 @@
 {% block page_sub %}Perencanaan jalur terbang UAV untuk inspeksi jembatan{% endblock %}
 
 {% block head %}
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';" />
 <style>
   #droneMap { height: 440px; border-radius: 12px; background: #1e293b; z-index: 0; }
   .drone-layout { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }
@@ -167,7 +167,7 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';document.head.appendChild(s);"></script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
 </script>
@@ -178,14 +178,24 @@ let routeLine = null;
 let bridgeRect = null;
 
 function initMap(lat, lng) {
+  if (typeof L === 'undefined') return;
   if (map) {
     map.setView([lat, lng], 16);
     return;
   }
   map = L.map('droneMap', { zoomControl: true }).setView([lat, lng], 16);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '© OpenStreetMap contributors', maxZoom: 20
-  }).addTo(map);
+  const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri World Imagery', maxZoom: 19
+  });
+  const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors', maxZoom: 19
+  });
+  const voyager = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 19, subdomains: 'abcd'
+  });
+  sat.addTo(map);
+  L.control.layers({ 'Satelit (Esri)': sat, 'Peta Jalan (Carto)': voyager, 'OpenStreetMap': osm }).addTo(map);
+  setTimeout(() => map && map.invalidateSize(), 250);
 }
 
 function clearLayers() {

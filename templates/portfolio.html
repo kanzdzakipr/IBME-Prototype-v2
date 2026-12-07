@@ -1,0 +1,435 @@
+{% extends 'base.html' %}
+{% block title %}Portofolio Aset BUJT (75 Jembatan){% endblock %}
+{% block page_title %}Portofolio & Matriks Inspeksi BUJT{% endblock %}
+{% block page_sub %}Rekapitulasi 75 jembatan Koridor Tol Alpha (teranonimisasi) lengkap dengan rekomendasi pemeliharaan & drawer detail WBS{% endblock %}
+
+{% block topbar_actions %}
+<a href="{{ url_for('bms.index') }}" class="topbar-btn">
+  <i class="fa-solid fa-layer-group"></i> Workspace BMS & AI
+</a>
+<a href="{{ url_for('portfolio.export_portfolio') }}" class="topbar-btn primary">
+  <i class="fa-solid fa-file-excel"></i> Ekspor Excel (75 Aset)
+</a>
+{% endblock %}
+
+{% block head %}
+<style>
+  .filter-toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    padding: 14px 18px; background: #fff; border-bottom: 1px solid var(--line);
+  }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .f-pill {
+    padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line2);
+    background: #fff; color: var(--text2); font-size: 11.5px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: all 0.15s;
+  }
+  .f-pill:hover { border-color: var(--blue2); color: var(--blue2); }
+  .f-pill.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .f-pill.active.red { background: var(--red); border-color: var(--red); }
+  .f-pill.active.orange { background: var(--orange); border-color: var(--orange); }
+
+  .yn-yes { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .yn-rutin { background: #dbeafe; color: #1d4ed8; }
+  .yn-khusus { background: #ede9fe; color: #6d28d9; }
+  .yn-rehab { background: #fef3c7; color: #b45309; }
+  .yn-darurat { background: #fee2e2; color: #b91c1c; }
+  .yn-no { color: #cbd5e1; font-size: 11px; font-weight: 600; }
+
+  .port-row { cursor: pointer; }
+  .port-row.row-darurat td:first-child { box-shadow: inset 3px 0 0 #dc2626; }
+  .port-row.row-rehab td:first-child { box-shadow: inset 3px 0 0 #d97706; }
+
+  .pager {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 18px; border-top: 1px solid var(--line); background: #f8fafc;
+    flex-wrap: wrap; gap: 10px;
+  }
+
+  /* SLIDE-OVER ASSET DRAWER */
+  .drawer-backdrop {
+    position: fixed; inset: 0; background: rgba(11, 25, 44, 0.45);
+    backdrop-filter: blur(2px); z-index: 300; display: none;
+  }
+  .drawer-backdrop.open { display: block; }
+  .asset-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(540px, 94vw);
+    background: #fff; z-index: 310; box-shadow: -12px 0 40px rgba(11, 25, 44, 0.22);
+    transform: translateX(105%); transition: transform 0.24s ease;
+    display: flex; flex-direction: column;
+  }
+  .asset-drawer.open { transform: translateX(0); }
+  .drawer-hdr {
+    padding: 18px 22px; background: var(--navy); color: #fff;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  }
+  .drawer-body { flex: 1; overflow-y: auto; padding: 20px 22px; display: flex; flex-direction: column; gap: 18px; }
+  .drawer-close {
+    background: rgba(255,255,255,0.1); border: 0; color: #fff;
+    width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 18px;
+  }
+  .drawer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .d-spec { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .d-spec label { display: block; font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .d-spec strong { font-size: 13px; color: var(--text); }
+
+  .wbs-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12px; }
+  .wbs-track { flex: 1; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .wbs-fill { height: 100%; border-radius: 99px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- SUMMARY STRIP -->
+<div class="grid g6 section-gap">
+  <div class="kpi-card" style="--kpi-accent:#2563eb;cursor:pointer;" onclick="setQuickFilter('all')">
+    <div class="kpi-label">Total Aset</div>
+    <div class="kpi-value">{{ summary.total }}</div>
+    <div class="kpi-sub">Koridor Tol Alpha</div>
+  </div>
+  <div class="kpi-card" style="--kpi-accent:#dc2626;cursor:pointer;" onclick="setQuickFilter('darurat')">
+    <div class="kpi-label">Darurat</div>
+    <div class="kpi-value" style="color:var(--red);">{{ summary.darurat }}</div>
+    <div class="kpi-sub">Penanganan segera</div>
+  </div>
+  <div class="kpi-card" style="--kpi-accent:#d97706;cursor:pointer;" onclick="setQuickFilter('rehab')">
+    <div class="kpi-label">Rehabilitasi</div>
+    <div class="kpi-value" style="color:var(--orange);">{{ summary.rehab }}</div>
+    <div class="kpi-sub">Penggantian / rehab</div>
+  </div>
+  <div class="kpi-card" style="--kpi-accent:#7c3aed;cursor:pointer;" onclick="setQuickFilter('khusus')">
+    <div class="kpi-label">Pml Khusus</div>
+    <div class="kpi-value" style="color:var(--purple);">{{ summary.khusus }}</div>
+    <div class="kpi-sub">Investigasi khusus</div>
+  </div>
+  <div class="kpi-card" style="--kpi-accent:#0ea5e9;cursor:pointer;" onclick="setQuickFilter('rutin')">
+    <div class="kpi-label">Pml Rutin</div>
+    <div class="kpi-value" style="color:#0284c7;">{{ summary.rutin }}</div>
+    <div class="kpi-sub">Rutin / periodik</div>
+  </div>
+  <div class="kpi-card" style="--kpi-accent:#b91c1c;cursor:pointer;" onclick="setQuickFilter('nk3')">
+    <div class="kpi-label">Nilai Kondisi 3</div>
+    <div class="kpi-value" style="color:#b91c1c;">{{ summary.nk3 }}</div>
+    <div class="kpi-sub">{{ summary.nk2 }} aset di NK 2</div>
+  </div>
+</div>
+
+<!-- MAIN MATRIX CARD -->
+<div class="card">
+  <div class="filter-toolbar">
+    <div style="flex:1;min-width:220px;position:relative;">
+      <i class="fa-solid fa-magnifying-glass" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:12px;"></i>
+      <input id="searchInput" type="search" class="form-control" style="padding-left:34px;" placeholder="Cari nama jembatan, ID aset (BUJT-A01), atau STA KM..." oninput="applyFilters()">
+    </div>
+    <select id="catSelect" class="form-control" style="width:170px;" onchange="applyFilters()">
+      <option value="">Semua Kategori</option>
+      {% for cat in categories %}
+      <option value="{{ cat }}">{{ cat }}</option>
+      {% endfor %}
+    </select>
+    <select id="nkSelect" class="form-control" style="width:130px;" onchange="applyFilters()">
+      <option value="">Semua NK</option>
+      <option value="3">NK 3 (Berat)</option>
+      <option value="2">NK 2 (Sedang)</option>
+    </select>
+    <select id="perPageSel" class="form-control" style="width:120px;" onchange="applyFilters()">
+      <option value="15">15 / hal</option>
+      <option value="25" selected>25 / hal</option>
+      <option value="75">Semua (75)</option>
+    </select>
+  </div>
+
+  <div class="filter-toolbar" style="background:#f8fafc;padding:10px 18px;">
+    <div class="pill-group" id="quickPills">
+      <button type="button" class="f-pill active" data-f="all" onclick="setQuickFilter('all')">Semua (75)</button>
+      <button type="button" class="f-pill red" data-f="darurat" onclick="setQuickFilter('darurat')"><i class="fa-solid fa-truck-medical"></i> Penanganan Darurat ({{ summary.darurat }})</button>
+      <button type="button" class="f-pill orange" data-f="rehab" onclick="setQuickFilter('rehab')"><i class="fa-solid fa-helmet-safety"></i> Rehabilitasi ({{ summary.rehab }})</button>
+      <button type="button" class="f-pill" data-f="khusus" onclick="setQuickFilter('khusus')">Pml Khusus ({{ summary.khusus }})</button>
+      <button type="button" class="f-pill" data-f="rutin" onclick="setQuickFilter('rutin')">Pml Rutin ({{ summary.rutin }})</button>
+      <button type="button" class="f-pill orange" data-f="nk3" onclick="setQuickFilter('nk3')">NK 3 ({{ summary.nk3 }})</button>
+    </div>
+    <span id="matchCounter" style="margin-left:auto;font-size:11.5px;font-weight:700;color:var(--muted);">75 aset ditemukan</span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>ID & Nama Jembatan (Anonim)</th>
+          <th>Kategori</th>
+          <th>STA / KM</th>
+          <th>Tgl Inspeksi</th>
+          <th style="text-align:center;">Pml Rutin</th>
+          <th style="text-align:center;">Pml Khusus</th>
+          <th style="text-align:center;">Rehab / Ganti</th>
+          <th style="text-align:center;">Darurat</th>
+          <th style="text-align:center;">NK</th>
+          <th>Status</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="portfolioBody"></tbody>
+    </table>
+  </div>
+
+  <div class="pager">
+    <div id="pagerInfo" style="font-size:12px;color:var(--muted);">Menampilkan 1–25 dari 75</div>
+    <div style="display:flex;gap:6px;" id="pagerBtns"></div>
+  </div>
+</div>
+
+<!-- SLIDE-OVER DETAIL DRAWER -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+<aside class="asset-drawer" id="assetDrawer" aria-hidden="true">
+  <div class="drawer-hdr">
+    <div>
+      <div id="drId" class="font-mono" style="font-size:11px;color:#7dd3fc;font-weight:700;">BUJT-A01</div>
+      <h3 id="drName" style="font-size:17px;font-weight:800;margin-top:2px;">Memuat...</h3>
+      <div id="drSub" style="font-size:11.5px;color:#94a3b8;margin-top:2px;"></div>
+    </div>
+    <button type="button" class="drawer-close" onclick="closeDrawer()" aria-label="Tutup">&times;</button>
+  </div>
+  <div class="drawer-body" id="drawerContent">
+    <div style="text-align:center;color:var(--muted);padding:40px;">Memuat detail aset...</div>
+  </div>
+</aside>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const BRIDGES = {{ bridges | tojson }};
+const USER_ROLE = "{{ session.role }}";
+let quickFilter = 'all';
+let currentPage = 1;
+let filteredList = [...BRIDGES];
+
+function setQuickFilter(f) {
+  quickFilter = f;
+  currentPage = 1;
+  document.querySelectorAll('#quickPills .f-pill').forEach(b => b.classList.toggle('active', b.dataset.f === f));
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const cat = document.getElementById('catSelect').value;
+  const nk = document.getElementById('nkSelect').value;
+
+  filteredList = BRIDGES.filter(b => {
+    if (q && !(b.nama.toLowerCase().includes(q) || b.id.toLowerCase().includes(q) || (b.sta_km||'').toLowerCase().includes(q) || (b.nomor_aset||'').toLowerCase().includes(q))) return false;
+    if (cat && b.kategori_aset !== cat) return false;
+    if (nk && String(b.nilai_kondisi) !== nk) return false;
+    if (quickFilter === 'darurat' && !b.penanganan_darurat) return false;
+    if (quickFilter === 'rehab' && !b.rehabilitasi) return false;
+    if (quickFilter === 'khusus' && !b.pml_khusus) return false;
+    if (quickFilter === 'rutin' && !b.pml_rutin) return false;
+    if (quickFilter === 'nk3' && (b.nilai_kondisi || 0) < 3) return false;
+    return true;
+  });
+
+  document.getElementById('matchCounter').textContent = `${filteredList.length} aset ditemukan`;
+  renderTable();
+}
+
+function renderTable() {
+  const perPage = parseInt(document.getElementById('perPageSel').value, 10) || 25;
+  const totalPages = Math.max(1, Math.ceil(filteredList.length / perPage));
+  if (currentPage > totalPages) currentPage = totalPages;
+
+  const start = (currentPage - 1) * perPage;
+  const slice = filteredList.slice(start, start + perPage);
+  const tbody = document.getElementById('portfolioBody');
+
+  if (!slice.length) {
+    tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;padding:36px;color:var(--muted);">Tidak ada jembatan yang sesuai dengan filter.</td></tr>';
+  } else {
+    tbody.innerHTML = slice.map((b, idx) => {
+      const rowCls = b.penanganan_darurat ? 'port-row row-darurat' : b.rehabilitasi ? 'port-row row-rehab' : 'port-row';
+      const stCls = b.status_bujt === 'Terverifikasi' ? 'badge-green' : b.status_bujt === 'Review' ? 'badge-blue' : 'badge-gray';
+      return `
+      <tr class="${rowCls}" onclick="openDrawer('${b.id}')">
+        <td class="font-mono" style="color:var(--muted);font-size:11px;">${start + idx + 1}</td>
+        <td>
+          <div style="font-weight:700;color:var(--text);">${b.nama}</div>
+          <div style="font-size:10.5px;color:var(--muted);"><span class="font-mono" style="color:var(--blue2);">${b.id}</span> · ${b.nomor_aset || '-'} · ${b.ruas || ''}</div>
+        </td>
+        <td><span class="kpi-badge badge-gray" style="font-size:10.5px;">${b.kategori_aset || '-'}</span></td>
+        <td class="font-mono" style="font-size:11.5px;white-space:nowrap;">${b.sta_km || '-'}</td>
+        <td class="font-mono" style="font-size:11px;color:var(--muted);white-space:nowrap;">${b.tanggal_inspeksi || '-'}</td>
+        <td style="text-align:center;">${b.pml_rutin ? '<span class="yn-yes yn-rutin">Ya</span>' : '<span class="yn-no">—</span>'}</td>
+        <td style="text-align:center;">${b.pml_khusus ? '<span class="yn-yes yn-khusus">Ya</span>' : '<span class="yn-no">—</span>'}</td>
+        <td style="text-align:center;">${b.rehabilitasi ? '<span class="yn-yes yn-rehab">Ya</span>' : '<span class="yn-no">—</span>'}</td>
+        <td style="text-align:center;">${b.penanganan_darurat ? '<span class="yn-yes yn-darurat"><i class="fa-solid fa-bolt"></i> Ya</span>' : '<span class="yn-no">—</span>'}</td>
+        <td style="text-align:center;">
+          <span class="kpi-badge ${(b.nilai_kondisi||0)>=3?'badge-red':'badge-orange'}">${b.nilai_kondisi}</span>
+        </td>
+        <td><span class="kpi-badge ${stCls}" id="st-${b.id}">${b.status_bujt || 'Draft'}</span></td>
+        <td onclick="event.stopPropagation()">
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px;" onclick="openDrawer('${b.id}')" title="Detail WBS"><i class="fa-solid fa-eye"></i></button>
+            <a href="/bim?jid=${b.id}" class="btn btn-outline btn-sm" style="padding:4px 8px;" title="Buka BIM 3D"><i class="fa-solid fa-cubes"></i></a>
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  document.getElementById('pagerInfo').textContent = filteredList.length
+    ? `Menampilkan ${start + 1}–${Math.min(start + perPage, filteredList.length)} dari ${filteredList.length} aset`
+    : '0 aset';
+
+  const pb = document.getElementById('pagerBtns');
+  let html = '';
+  for (let p = 1; p <= totalPages; p++) {
+    html += `<button type="button" class="btn ${p===currentPage?'btn-primary':'btn-outline'} btn-sm" onclick="goPage(${p})">${p}</button>`;
+  }
+  pb.innerHTML = html;
+}
+
+function goPage(p) { currentPage = p; renderTable(); }
+
+async function openDrawer(jid) {
+  document.getElementById('drawerBackdrop').classList.add('open');
+  document.getElementById('assetDrawer').classList.add('open');
+  document.getElementById('drawerContent').innerHTML = '<div style="text-align:center;color:var(--muted);padding:40px;"><i class="fa-solid fa-spinner fa-spin"></i> Memuat detail aset...</div>';
+
+  try {
+    const [res, aiRes] = await Promise.all([
+      fetch(`/api/portfolio/${jid}`),
+      fetch(`/api/bms/recommend/${jid}`).catch(() => null),
+    ]);
+    const d = await res.json();
+    const aiRec = (aiRes && aiRes.ok) ? await aiRes.json() : null;
+    const b = d.bridge;
+    document.getElementById('drId').textContent = `${b.id} · ${b.nomor_aset || ''} · ${b.ruas || ''}`;
+    document.getElementById('drName').textContent = b.nama;
+    document.getElementById('drSub').textContent = `${b.tipe || ''} · ${b.lokasi || ''}`;
+
+    const nkColor = nk => nk >= 3 ? '#dc2626' : nk === 2 ? '#d97706' : nk === 1 ? '#0ea5e9' : '#16a34a';
+    const wbsHtml = (d.elemen || []).map(el => `
+      <div class="wbs-bar-row">
+        <div style="width:165px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${el.nama}">${el.nama}</div>
+        <div class="wbs-track"><div class="wbs-fill" style="width:${Math.max(12, (1 - el.nk/4)*100)}%;background:${nkColor(el.nk)};"></div></div>
+        <span class="kpi-badge" style="background:${nkColor(el.nk)}22;color:${nkColor(el.nk)};font-size:10px;">NK ${el.nk}</span>
+      </div>`).join('');
+
+    const statusEditor = (USER_ROLE === 'admin' || USER_ROLE === 'inspector') ? `
+      <div style="display:flex;align-items:center;gap:8px;padding:12px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;">
+        <span style="font-size:11.5px;font-weight:700;color:var(--text2);">Status Verifikasi BUJT:</span>
+        <select id="drStatusSel" class="form-control" style="width:150px;padding:5px 9px;font-size:12px;">
+          <option value="Draft" ${b.status_bujt==='Draft'?'selected':''}>Draft</option>
+          <option value="Review" ${b.status_bujt==='Review'?'selected':''}>Review</option>
+          <option value="Terverifikasi" ${b.status_bujt==='Terverifikasi'?'selected':''}>Terverifikasi</option>
+        </select>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveAssetStatus('${b.id}')">Simpan</button>
+      </div>` : '';
+
+    const risksHtml = (d.risks || []).slice(0, 4).map(r => `
+      <div style="padding:9px 11px;border:1px solid var(--line);border-radius:9px;margin-bottom:7px;font-size:12px;">
+        <div style="display:flex;justify-content:space-between;font-weight:700;">
+          <span>${r.elemen} — ${r.jenis_kerusakan}</span>
+          <span class="kpi-badge ${r.prioritas==='P1'?'badge-red':r.prioritas==='P2'?'badge-orange':'badge-blue'}" style="font-size:10px;">${r.prioritas} · ${Math.round(r.risk_score)}</span>
+        </div>
+        <div style="color:var(--muted);font-size:11px;margin-top:3px;">${r.penanganan}</div>
+      </div>`).join('') || '<div style="font-size:12px;color:var(--muted);">Belum ada catatan risiko terbuka.</div>';
+
+    const aiBmsHtml = aiRec ? `
+      <div style="padding:13px 14px;border-radius:11px;background:linear-gradient(135deg,#f8fafc,#eff6ff);border:1px solid #bfdbfe;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+          <span style="font-size:11px;font-weight:800;color:#0a4287;text-transform:uppercase;letter-spacing:.05em;"><i class="fa-solid fa-brain"></i> AI Rekomendasi Standar BMS</span>
+          <span class="kpi-badge ${aiRec.handling_primary==='Rehabilitasi'?'badge-orange':aiRec.handling_primary==='Pemeliharaan Berkala'?'badge-purple':'badge-blue'}" style="font-size:10.5px;">${aiRec.handling_primary}${aiRec.is_darurat?' + DARURAT':''}</span>
+        </div>
+        <div style="font-size:11.5px;color:var(--text2);line-height:1.45;margin-bottom:8px;">
+          <strong>Elemen Kritis:</strong> [${aiRec.critical_element.bms_code}] ${aiRec.critical_element.nama} (${aiRec.critical_element.damage_name})<br>
+          <strong>SOP Utama:</strong> ${(aiRec.repair_sop && aiRec.repair_sop[0]) ? aiRec.repair_sop[0] : '-'}
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;">
+          ${(aiRec.citations || []).slice(0, 3).map(c => `<span class="kpi-badge badge-gray" style="font-size:9.5px;background:#fff;">${c.code}</span>`).join('')}
+        </div>
+        <a href="/bms?tab=ai&jid=${b.id}" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;font-size:11.5px;">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Buka SOP Lengkap & Sitasi Regulasi di BMS
+        </a>
+      </div>` : '';
+
+    document.getElementById('drawerContent').innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <a href="/bms?tab=ai&jid=${b.id}" class="btn btn-primary btn-sm"><i class="fa-solid fa-brain"></i> AI BMS</a>
+        <a href="/bim?jid=${b.id}" class="btn btn-navy btn-sm"><i class="fa-solid fa-cubes"></i> Buka BIM 3D</a>
+        <a href="/drone-route?jid=${b.id}" class="btn btn-outline btn-sm"><i class="fa-solid fa-helicopter"></i> Rute Drone</a>
+        <a href="/laser-scanner?jid=${b.id}" class="btn btn-outline btn-sm"><i class="fa-solid fa-satellite-dish"></i> Scan TLS</a>
+        <a href="/api/laporan/${b.id}/export" class="btn btn-success btn-sm"><i class="fa-solid fa-file-excel"></i> Excel Aset</a>
+      </div>
+
+      ${aiBmsHtml}
+
+      ${statusEditor}
+
+      <div class="drawer-grid">
+        <div class="d-spec"><label>Kategori & STA</label><strong>${b.kategori_aset || '-'} · ${b.sta_km || '-'}</strong></div>
+        <div class="d-spec"><label>Nilai Kondisi (NK)</label><strong style="color:${nkColor(b.nilai_kondisi||0)};">NK ${b.nilai_kondisi} (${b.kondisi_global})</strong></div>
+        <div class="d-spec"><label>Dimensi (P × L)</label><strong>${b.panjang} m × ${b.lebar} m</strong></div>
+        <div class="d-spec"><label>Tahun Bangun</label><strong>${b.tahun_bangun}</strong></div>
+        <div class="d-spec"><label>Inspeksi Terakhir</label><strong>${b.tanggal_inspeksi || '-'}</strong></div>
+        <div class="d-spec"><label>Update Matriks</label><strong>${b.bujt_updated || '-'}</strong></div>
+      </div>
+
+      <div>
+        <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;">Rekomendasi Matriks BUJT</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="kpi-badge ${b.pml_rutin?'badge-blue':'badge-gray'}">Pml Rutin: ${b.pml_rutin?'Ya':'Tidak'}</span>
+          <span class="kpi-badge ${b.pml_khusus?'badge-purple':'badge-gray'}">Pml Khusus: ${b.pml_khusus?'Ya':'Tidak'}</span>
+          <span class="kpi-badge ${b.rehabilitasi?'badge-orange':'badge-gray'}">Rehabilitasi: ${b.rehabilitasi?'Ya':'Tidak'}</span>
+          <span class="kpi-badge ${b.penanganan_darurat?'badge-red':'badge-gray'}">Darurat: ${b.penanganan_darurat?'Ya':'Tidak'}</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;">Kesehatan Elemen WBS</div>
+        ${wbsHtml}
+      </div>
+
+      <div>
+        <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;">Risiko & Rekomendasi AI (${(d.risks||[]).length})</div>
+        ${risksHtml}
+      </div>
+    `;
+  } catch (e) {
+    document.getElementById('drawerContent').innerHTML = '<div style="color:var(--red);padding:20px;">Gagal memuat detail aset.</div>';
+  }
+}
+
+async function saveAssetStatus(jid) {
+  const val = document.getElementById('drStatusSel').value;
+  try {
+    const res = await fetch(`/api/portfolio/${jid}/status`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status_bujt: val })
+    });
+    const out = await res.json();
+    if (!res.ok) throw new Error(out.error || 'Gagal menyimpan');
+    const item = BRIDGES.find(x => x.id === jid);
+    if (item) item.status_bujt = val;
+    renderTable();
+    showToast(`Status ${jid} diperbarui ke ${val}`, 'success');
+  } catch (e) {
+    showToast(e.message, 'error');
+  }
+}
+
+function closeDrawer() {
+  document.getElementById('drawerBackdrop').classList.remove('open');
+  document.getElementById('assetDrawer').classList.remove('open');
+}
+
+// Auto-read ?filter= from Dashboard KPI clicks
+const urlParams = new URLSearchParams(window.location.search);
+const initF = urlParams.get('filter');
+if (initF && ['darurat','rehab','khusus','rutin','nk3'].includes(initF)) {
+  setQuickFilter(initF);
+} else {
+  applyFilters();
+}
+</script>
+{% endblock %}

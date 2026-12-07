@@ -14,9 +14,10 @@
     <button id="btnModeThree" onclick="switchViewerMode('threejs')" class="mode-btn"><i class="fa-solid fa-cube"></i> 3D Viewer</button>
   </div>
   <button id="btnSetToken" onclick="showTokenModal()" style="display:none;padding:5px 12px;background:#1e40af;color:white;border:none;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;"><i class="fa-solid fa-key"></i> Token APS</button>
-  <select id="jembatanSelector" class="form-control" style="width:200px;padding:7px 12px;font-size:13px;" onchange="switchBridge(this.value)">
+  <select id="jembatanSelector" class="form-control" style="width:270px;padding:7px 12px;font-size:12.5px;" onchange="switchBridge(this.value)">
+    {% set req_jid = request.args.get('jid', '') %}
     {% for j in jembatan_list %}
-    <option value="{{ j.id }}" {% if loop.first %}selected{% endif %}>{{ j.nama }}</option>
+    <option value="{{ j.id }}" {% if (req_jid and j.id == req_jid) or (not req_jid and loop.first) %}selected{% endif %}>{{ j.id }} · {{ j.nama }} [{{ j.kategori_aset or 'Jembatan' }}]</option>
     {% endfor %}
   </select>
 </div>
@@ -112,6 +113,20 @@
     padding: 3px 8px; border-radius: 5px; font-size: 10px; font-weight: 700;
     pointer-events: none; display: none; z-index: 50; border: 1px solid rgba(37,99,235,.3);
   }
+  .bim-model-hud {
+    position: absolute; left: 14px; bottom: 14px; z-index: 100;
+    background: rgba(7,24,47,.9); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.14); border-radius: 10px;
+    padding: 9px 12px; max-width: 540px; color: #e2e8f0;
+  }
+  .bim-arch-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+  .bim-arch-chip {
+    border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06);
+    color: #cbd5e1; border-radius: 999px; padding: 3px 8px; font-size: 10px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: all .14s;
+  }
+  .bim-arch-chip:hover { background: rgba(59,130,246,.3); color: #fff; border-color: #60a5fa; }
+  .bim-arch-chip.active { background: #2563eb; color: #fff; border-color: #60a5fa; }
 
   @media (max-width: 1024px) {
     .bim-layout { grid-template-columns: 1fr; }
@@ -226,6 +241,22 @@
     <div id="threeViewerCt">
       <canvas id="threeCanvas" style="width:100%;height:100%;display:block;"></canvas>
       <div class="three-label" id="threeLabel"></div>
+      <div class="bim-model-hud" id="bimModelHud">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="bimArchBadge" style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:#2563eb;color:#fff;">Model BIM 3D</span>
+          <span id="bimArchDims" style="font-size:11px;font-weight:700;color:#93c5fd;">Memuat tipe struktur...</span>
+        </div>
+        <div id="bimArchDesc" style="font-size:10.5px;color:#cbd5e1;margin-top:3px;line-height:1.35;"></div>
+        <div class="bim-arch-chips" id="bimArchChips" title="Klik untuk langsung lompat ke contoh jembatan tiap tipe BIM 3D">
+          <button type="button" class="bim-arch-chip" data-arch="overpass" onclick="jumpToArchetype('overpass')">Overpass PC-I</button>
+          <button type="button" class="bim-arch-chip" data-arch="interchange" onclick="jumpToArchetype('interchange')">Box Girder</button>
+          <button type="button" class="bim-arch-chip" data-arch="jpo" onclick="jumpToArchetype('jpo')">JPO Truss</button>
+          <button type="button" class="bim-arch-chip" data-arch="sungai" onclick="jumpToArchetype('sungai')">Sungai Cutwater</button>
+          <button type="button" class="bim-arch-chip" data-arch="local_road" onclick="jumpToArchetype('local_road')">Local T-Beam</button>
+          <button type="button" class="bim-arch-chip" data-arch="box_culvert" onclick="jumpToArchetype('box_culvert')">Box Culvert</button>
+          <button type="button" class="bim-arch-chip" data-arch="flyover" onclick="jumpToArchetype('flyover')">Flyover Rel KA</button>
+        </div>
+      </div>
     </div>
 
     <!-- View Mode Toolbar -->
@@ -844,24 +875,47 @@ function stopForgeDrone() {
 }
 
 // ── THREE.JS VIEWER ──
+function getActiveBridgeMeta() {
+  return BRIDGES_DATA.find(b => b.id === currentBridgeId) || BRIDGES_DATA[0] || null;
+}
+
+function jumpToArchetype(archKey) {
+  const sampleMap = {
+    overpass: 'BUJT-A01',
+    interchange: 'BUJT-A13',
+    jpo: 'BUJT-A05',
+    sungai: 'BUJT-A10',
+    local_road: 'BUJT-A02',
+    box_culvert: 'BUJT-A35',
+    flyover: 'BUJT-A33',
+  };
+  let targetId = sampleMap[archKey];
+  if (!BRIDGES_DATA.some(b => b.id === targetId)) {
+    const first = BRIDGES_DATA.find(b => window.ThreeViewer && window.ThreeViewer.detectArchetype && window.ThreeViewer.detectArchetype(b) === archKey);
+    if (first) targetId = first.id;
+  }
+  if (!targetId) return;
+  const sel = document.getElementById('jembatanSelector');
+  if (sel) sel.value = targetId;
+  switchBridge(targetId);
+}
+
 function startThreeViewer() {
   viewerMode = 'threejs';
   updateModeButtons();
   document.getElementById('forgeViewerCt').style.display = 'none';
   document.getElementById('threeViewerCt').style.display = 'block';
   showLoading(false);
-  setStatus('3D Viewer Aktif', '#22c55e');
+  setStatus('3D Viewer Aktif (7 Model BIM)', '#22c55e');
 
-  // ThreeViewer module dipanggil setelah module script siap
   const _canvas = document.getElementById('threeCanvas');
+  const _bridgeMeta = getActiveBridgeMeta();
   if (window._threeViewerReady) {
-    // Beri satu frame agar layout recalculate setelah display:block
     requestAnimationFrame(() =>
-      window.ThreeViewer.init(_canvas, kondisiData, onThreeElementSelected)
+      window.ThreeViewer.init(_canvas, kondisiData, onThreeElementSelected, _bridgeMeta)
     );
   } else {
-    // Simpan args, module script akan ambil setelah selesai load
-    window._pendingThreeStart = { canvas: _canvas, kondisiData, cb: onThreeElementSelected };
+    window._pendingThreeStart = { canvas: _canvas, kondisiData, cb: onThreeElementSelected, bridgeMeta: _bridgeMeta };
   }
 }
 
@@ -1116,20 +1170,25 @@ function selectFromWBS(wbs_id) {
   }
 }
 
-function switchBridge(jid) {
+async function switchBridge(jid) {
   currentBridgeId = jid;
-  loadKondisi(jid);
+  await loadKondisi(jid);
   // Reset point cloud state
   _pcActive = false;
   const pcBtn = document.getElementById('btnPC');
   if (pcBtn) pcBtn.classList.remove('active');
   document.getElementById('viewerLegend').style.display = 'none';
-  // Re-apply current view mode after data reload
-  if (window.ThreeViewer && viewerMode === 'threejs' && viewMode !== 'default') {
-    setTimeout(() => {
+
+  // Bangun ulang model BIM 3D sesuai tipe/geometri jembatan yang baru dipilih!
+  const bridgeMeta = getActiveBridgeMeta();
+  if (window.ThreeViewer && viewerMode === 'threejs') {
+    if (window.ThreeViewer.loadBridge) {
+      window.ThreeViewer.loadBridge(bridgeMeta, kondisiData);
+    }
+    if (viewMode !== 'default') {
       const btn = document.querySelector('.view-btn.active');
       if (btn) setViewMode(viewMode, btn);
-    }, 300);
+    }
   }
 }
 
@@ -1285,10 +1344,11 @@ function togglePC(btn) {
 window.addEventListener('load', initPage);
 </script>
 
-<!-- Three.js Bridge Viewer Module -->
+<!-- Three.js Bridge Viewer Module (Multi-Archetype Parametric BIM) -->
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { buildParametricBridge, detectArchetype, ARCHETYPE_META } from '/static/js/bim-bridge-models.js';
 
 const NK_HEX = {0:0x22c55e, 1:0x0ea5e9, 2:0xf59e0b, 3:0xef4444, 4:0x7f1d1d};
 const NK_ALPHA = {0:1.0, 1:1.0, 2:1.0, 3:1.0, 4:1.0};
@@ -1302,6 +1362,7 @@ const DEFAULT_COLORS = {
 };
 
 let scene, camera, renderer, controls, raycaster, mouse;
+let bridgeRoot = null;    // Group menampung seluruh mesh jembatan aktif agar mudah diganti
 let elementGroups = {};   // wbs_id → [Mesh, ...]
 let selectedWbs = null;
 let onSelectCb = null;
@@ -1315,184 +1376,107 @@ let pointCloudVisible = false;
 let droneGroup = null;
 let droneRotors = [];
 let droneBeacon = null;
-const DRONE_RANGE = 34;        // meter - jarak jelajah sepanjang bentang jembatan
-const ORBIT_RADIUS_Z = 9;      // meter - radius memutar arah lebar (menjangkau keluar railing)
-const ORBIT_Y_CENTER = 9.5;    // meter - pusat vertikal lintasan memutar
-const ORBIT_RADIUS_Y = 8;      // meter - amplitudo turun (bawah gelagar) s/d naik (atas railing)
-
-function hexToVec3(hex) {
-  return new THREE.Color(hex);
-}
+let DRONE_RANGE = 34;        // disesuaikan dinamis mengikuti bentang jembatan aktif
+let ORBIT_RADIUS_Z = 9;
+let ORBIT_Y_CENTER = 9.5;
+let ORBIT_RADIUS_Y = 8;
 
 function makeMat(color, roughness=0.8, metalness=0) {
   return new THREE.MeshStandardMaterial({color: new THREE.Color(color), roughness, metalness});
 }
 
-function addMesh(geo, mat, pos, wbs_id) {
-  const m = new THREE.Mesh(geo, mat);
+function addWbsMesh(geo, mat, pos, wbs_id, rot=null) {
+  const meshMat = mat.clone();
+  const m = new THREE.Mesh(geo, meshMat);
   m.position.set(...pos);
+  if (rot) m.rotation.set(...rot);
   m.castShadow = true;
   m.receiveShadow = true;
   m.userData.wbs_id = wbs_id;
+  m.userData.origColor = meshMat.color ? meshMat.color.clone() : new THREE.Color(DEFAULT_COLORS[wbs_id] || 0x888888);
+  m.userData.origOpacity = typeof meshMat.opacity === 'number' ? meshMat.opacity : 1.0;
+  m.userData.origTransparent = !!meshMat.transparent;
   if (wbs_id) {
     if (!elementGroups[wbs_id]) elementGroups[wbs_id] = [];
     elementGroups[wbs_id].push(m);
   }
-  scene.add(m);
+  (bridgeRoot || scene).add(m);
   return m;
 }
 
-function buildBridge() {
-  // Y-level reference (ground at Y=0)
-  const Y = {
-    pile_bot: -4.5, pile_top: 0,
-    pc_bot: 0, pc_top: 1.5,
-    pier_bot: 1.5, pier_top: 8.0,
-    bear_bot: 8.0, bear_top: 8.3,
-    gird_bot: 8.3, gird_top: 9.8,
-    slab_bot: 9.8, slab_top: 10.05,
-    asph_top: 10.13,
-    trot_top: 10.2,
-    rail_top: 11.2,
-  };
+function addEnvObj(obj) {
+  (bridgeRoot || scene).add(obj);
+  return obj;
+}
 
-  const box = (w,h,d) => new THREE.BoxGeometry(w,h,d);
-  const cyl = (r,h,s=12) => new THREE.CylinderGeometry(r, r*1.1, h, s);
+function disposeGroup(group) {
+  if (!group) return;
+  group.traverse(obj => {
+    if (obj.geometry) obj.geometry.dispose();
+    if (obj.material) {
+      if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+      else obj.material.dispose();
+    }
+  });
+}
 
-  // ── WBS-1-1-1 FONDASI TIANG ──
-  const pileH = Y.pile_top - Y.pile_bot;
-  [[-30,-3],[-30,3],[0,-3],[0,3],[30,-3],[30,3]].forEach(([px,pz]) => {
-    addMesh(cyl(0.4,pileH), makeMat(DEFAULT_COLORS['WBS-1-1-1'],0.9),
-      [px, Y.pile_bot+pileH/2, pz], 'WBS-1-1-1');
+function updateArchetypeHud(bridgeMeta, res) {
+  const badge = document.getElementById('bimArchBadge');
+  const dims = document.getElementById('bimArchDims');
+  const desc = document.getElementById('bimArchDesc');
+  if (badge) {
+    badge.textContent = res.meta.label;
+    badge.style.background = res.meta.accent;
+  }
+  if (dims) {
+    const p = bridgeMeta?.panjang || '-';
+    const l = bridgeMeta?.lebar || '-';
+    dims.textContent = `${bridgeMeta?.id || ''} · ${p}m × ${l}m · ${res.spanCount} Bentang/Sel`;
+  }
+  if (desc) {
+    desc.textContent = res.meta.structureDesc;
+  }
+  document.querySelectorAll('#bimArchChips .bim-arch-chip').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.arch === res.archetype);
+  });
+}
+
+function loadBridge(bridgeMeta, kondisiData) {
+  if (!scene) return;
+  // Bersihkan model & point cloud lama
+  if (bridgeRoot) {
+    scene.remove(bridgeRoot);
+    disposeGroup(bridgeRoot);
+  }
+  if (pointCloudMesh) {
+    scene.remove(pointCloudMesh);
+    if (pointCloudMesh.geometry) pointCloudMesh.geometry.dispose();
+    if (pointCloudMesh.material) pointCloudMesh.material.dispose();
+    pointCloudMesh = null;
+    pointCloudVisible = false;
+  }
+  elementGroups = {};
+  selectedWbs = null;
+  bridgeRoot = new THREE.Group();
+  scene.add(bridgeRoot);
+
+  const res = buildParametricBridge(THREE, bridgeMeta, {
+    addWbsMesh, addEnvObj, makeMat, DEFAULT_COLORS
   });
 
-  // ── WBS-1-1-2 PILECAP ──
-  const pcH = Y.pc_top - Y.pc_bot;
-  [[-30,4,8],[0,2.5,6],[30,4,8]].forEach(([px,pw,pd]) => {
-    addMesh(box(pw,pcH,pd), makeMat(DEFAULT_COLORS['WBS-1-1-2'],0.85),
-      [px, Y.pc_bot+pcH/2, 0], 'WBS-1-1-2');
-  });
+  // Sesuaikan lintasan drone & posisi kamera dengan dimensi jembatan
+  DRONE_RANGE = res.droneBounds.rangeX;
+  ORBIT_RADIUS_Z = res.droneBounds.radiusZ;
+  ORBIT_Y_CENTER = res.droneBounds.centerY;
+  ORBIT_RADIUS_Y = res.droneBounds.radiusY;
 
-  // ── WBS-1-2-1 PIER & ABUTMENT ──
-  const pierH = Y.pier_top - Y.pier_bot;
-  // Middle pier - column
-  addMesh(box(2,pierH,2.5), makeMat(DEFAULT_COLORS['WBS-1-2-1'],0.75),
-    [0, Y.pier_bot+pierH/2, 0], 'WBS-1-2-1');
-  // Abutments
-  [[-30,2],[30,2]].forEach(([px,_]) => {
-    addMesh(box(2,pierH,10.5), makeMat(DEFAULT_COLORS['WBS-1-2-1'],0.75),
-      [px, Y.pier_bot+pierH/2, 0], 'WBS-1-2-1');
-  });
-  // Pier cap beam
-  addMesh(box(3,0.8,9), makeMat(0xCFD8DC,0.7),
-    [0, Y.pier_top-0.4, 0], 'WBS-1-2-1');
-
-  // ── WBS-1-3-2 WING WALL ──
-  const wwH = 4;
-  [[-33,-5.2],[33,-5.2],[-33,5.2],[33,5.2]].forEach(([px,pz]) => {
-    addMesh(box(6,wwH,0.5), makeMat(DEFAULT_COLORS['WBS-1-3-2'],0.8),
-      [px, Y.pier_bot+wwH/2, pz], 'WBS-1-3-2');
-  });
-  // Return walls
-  [[-33.5,-3.5],[33.5,-3.5],[-33.5,3.5],[33.5,3.5]].forEach(([px,pz]) => {
-    addMesh(box(1.5,wwH,3.5), makeMat(DEFAULT_COLORS['WBS-1-3-2'],0.8),
-      [px, Y.pier_bot+wwH/2, pz], 'WBS-1-3-2');
-  });
-
-  // ── WBS-2-4-1 ELASTOMER/BEARING ──
-  const bearH = Y.bear_top - Y.bear_bot;
-  [[-30,-4],[30,-4],[-30,4],[30,4],[0,-4],[0,4]].forEach(([px,pz]) => {
-    addMesh(box(0.8,bearH,0.8), makeMat(DEFAULT_COLORS['WBS-2-4-1'],0.4,0.2),
-      [px, Y.bear_bot+bearH/2, pz], 'WBS-2-4-1');
-  });
-
-  // ── WBS-2-1-1 GELAGAR UTAMA (I-beam simplified) ──
-  const girdH = Y.gird_top - Y.gird_bot;
-  [-4.2, 4.2].forEach(pz => {
-    // Left span
-    addMesh(box(30,girdH,0.6), makeMat(DEFAULT_COLORS['WBS-2-1-1'],0.55,0.3),
-      [-15, Y.gird_bot+girdH/2, pz], 'WBS-2-1-1');
-    // Right span
-    addMesh(box(30,girdH,0.6), makeMat(DEFAULT_COLORS['WBS-2-1-1'],0.55,0.3),
-      [15, Y.gird_bot+girdH/2, pz], 'WBS-2-1-1');
-    // Flanges (top+bottom)
-    [Y.gird_bot+0.05, Y.gird_top-0.05].forEach(fy => {
-      addMesh(box(60,0.1,1.2), makeMat(DEFAULT_COLORS['WBS-2-1-1'],0.55,0.3),
-        [0, fy, pz], 'WBS-2-1-1');
-    });
-  });
-
-  // ── WBS-2-1-2 DIAFRAGMA ──
-  for (let x = -25; x <= 25; x += 5) {
-    addMesh(box(0.35,girdH-0.2,9), makeMat(DEFAULT_COLORS['WBS-2-1-2'],0.7),
-      [x, Y.gird_bot+girdH/2, 0], 'WBS-2-1-2');
+  if (camera && controls) {
+    camera.position.set(...res.camPos);
+    controls.target.set(...res.camTarget);
+    controls.update();
   }
 
-  // ── WBS-2-2-1 STRUKTUR LANTAI ──
-  const slabH = Y.slab_top - Y.slab_bot;
-  addMesh(box(60,slabH,10), makeMat(DEFAULT_COLORS['WBS-2-2-1'],0.85),
-    [0, Y.slab_bot+slabH/2, 0], 'WBS-2-2-1');
-
-  // ── WBS-2-2-2 LAPIS PERMUKAAN ──
-  const asphH = Y.asph_top - Y.slab_top;
-  addMesh(box(59,asphH,8), makeMat(DEFAULT_COLORS['WBS-2-2-2'],0.98),
-    [0, Y.slab_top+asphH/2, 0], 'WBS-2-2-2');
-
-  // ── WBS-2-2-3 TROTOAR & KERB ──
-  const trotH = Y.trot_top - Y.slab_top;
-  [-4.5,4.5].forEach(pz => {
-    addMesh(box(60,trotH,1), makeMat(DEFAULT_COLORS['WBS-2-2-3'],0.9),
-      [0, Y.slab_top+trotH/2, pz], 'WBS-2-2-3');
-    // Kerb bump
-    addMesh(box(60,0.12,0.15), makeMat(0x9E9E9E,0.85),
-      [0, Y.trot_top+0.06, pz+(pz>0?-0.425:0.425)], 'WBS-2-2-3');
-  });
-
-  // ── WBS-2-3-1 SIAR MUAI ──
-  [-30,0,30].forEach(px => {
-    addMesh(box(0.25,0.18,10), makeMat(DEFAULT_COLORS['WBS-2-3-1'],0.4),
-      [px, Y.slab_top+0.09, 0], 'WBS-2-3-1');
-  });
-
-  // ── WBS-3-1-1 RAILING ──
-  const railY = Y.trot_top;
-  const postH = 1.0;
-  [-5,5].forEach(pz => {
-    // Posts every 2m
-    for (let x = -30; x <= 30; x += 2) {
-      addMesh(box(0.1,postH,0.1), makeMat(DEFAULT_COLORS['WBS-3-1-1'],0.4,0.5),
-        [x, railY+postH/2, pz], 'WBS-3-1-1');
-    }
-    // Rails
-    [railY+0.35, railY+0.85].forEach(ry => {
-      addMesh(box(60,0.07,0.07), makeMat(DEFAULT_COLORS['WBS-3-1-1'],0.4,0.5),
-        [0, ry, pz], 'WBS-3-1-1');
-    });
-  });
-
-  // Ground
-  const gndMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(200,120),
-    new THREE.MeshStandardMaterial({color:0xd4dde0, roughness:0.95})
-  );
-  gndMesh.rotation.x = -Math.PI/2;
-  gndMesh.position.y = -0.01;
-  gndMesh.receiveShadow = true;
-  scene.add(gndMesh);
-
-  // Water/river under bridge (decorative)
-  const river = new THREE.Mesh(
-    new THREE.PlaneGeometry(200,30),
-    new THREE.MeshStandardMaterial({color:0x96b7c6, roughness:0.1, metalness:0.3, opacity:0.85, transparent:true})
-  );
-  river.rotation.x = -Math.PI/2;
-  river.position.set(0, 0.01, 0);
-  scene.add(river);
-
-  // Grid
-  const grid = new THREE.GridHelper(200,40,0xa8bac4,0xc4d0d6);
-  grid.position.y = 0.02;
-  scene.add(grid);
+  updateArchetypeHud(bridgeMeta, res);
 }
 
 // ── DRONE - UAV inspeksi bolak-balik di sepanjang jembatan ──
@@ -1555,11 +1539,12 @@ function updateDrone(t) {
   if (droneBeacon) droneBeacon.material.emissiveIntensity = 0.4 + Math.sin(t * 6) * 0.6;
 }
 
-function init(canvas, kondisiData, selectCb) {
+function init(canvas, kondisiData, selectCb, bridgeMeta=null) {
   if (animId) { cancelAnimationFrame(animId); animId = null; }
   currentCanvas = canvas;
   onSelectCb = selectCb;
   elementGroups = {};
+  bridgeRoot = null;
   paused = false;
   pointCloudMesh = null;
   pointCloudVisible = false;
@@ -1570,7 +1555,7 @@ function init(canvas, kondisiData, selectCb) {
 
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0xe8eef1);
-  scene.fog = new THREE.Fog(0xe8eef1, 80, 200);
+  scene.fog = new THREE.Fog(0xe8eef1, 120, 320);
 
   // Lighting
   const ambient = new THREE.AmbientLight(0xffffff, 0.75);
@@ -1578,19 +1563,19 @@ function init(canvas, kondisiData, selectCb) {
   const hemi = new THREE.HemisphereLight(0xffffff, 0x839197, 0.8);
   scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffffff, 1.4);
-  sun.position.set(30, 60, 40);
+  sun.position.set(45, 75, 50);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048,2048);
-  sun.shadow.camera.far = 200;
-  sun.shadow.camera.left = -80; sun.shadow.camera.right = 80;
-  sun.shadow.camera.top = 60; sun.shadow.camera.bottom = -20;
+  sun.shadow.camera.far = 260;
+  sun.shadow.camera.left = -110; sun.shadow.camera.right = 110;
+  sun.shadow.camera.top = 90; sun.shadow.camera.bottom = -40;
   scene.add(sun);
-  const fill = new THREE.DirectionalLight(0x4488aa, 0.3);
-  fill.position.set(-20, 20, -30);
+  const fill = new THREE.DirectionalLight(0x4488aa, 0.35);
+  fill.position.set(-30, 25, -40);
   scene.add(fill);
 
   // Camera
-  camera = new THREE.PerspectiveCamera(50, W/H, 0.1, 500);
+  camera = new THREE.PerspectiveCamera(50, W/H, 0.1, 700);
   camera.position.set(55, 35, 55);
   camera.lookAt(0, 5, 0);
 
@@ -1608,23 +1593,20 @@ function init(canvas, kondisiData, selectCb) {
   controls.enableDamping = true;
   controls.dampingFactor = 0.07;
   controls.minDistance = 10;
-  controls.maxDistance = 150;
-  controls.maxPolarAngle = Math.PI / 2.1;
+  controls.maxDistance = 240;
+  controls.maxPolarAngle = Math.PI / 2.08;
   controls.target.set(0, 5, 0);
 
   // Raycaster
   raycaster = new THREE.Raycaster();
   mouse = new THREE.Vector2();
 
-  // Build bridge geometry
-  buildBridge();
+  // Build bridge geometry matching selected bridge archetype!
+  loadBridge(bridgeMeta, kondisiData);
 
   // Drone inspeksi - terbang bolak-balik di sepanjang bentang jembatan
   droneGroup = createDrone();
   scene.add(droneGroup);
-
-  // Apply kondisi colors if available
-  if (kondisiData && kondisiData.length) applyNK(kondisiData, false);
 
   // Events - track mousedown position to distinguish click vs drag
   canvas.addEventListener('mousedown', onCanvasMouseDown);
@@ -1740,7 +1722,13 @@ function applyNK(kondisiData, heatmap) {
       if (m.material) {
         m.material = m.material.clone();
         m.material.color = color;
-        if (heatmap) { m.material.opacity = 0.75; m.material.transparent = true; }
+        if (heatmap) {
+          m.material.opacity = Math.min(0.75, m.userData.origOpacity ?? 0.75);
+          m.material.transparent = true;
+        } else if (m.userData.origTransparent) {
+          m.material.opacity = Math.max(0.45, m.userData.origOpacity ?? 0.5);
+          m.material.transparent = true;
+        }
       }
     });
   });
@@ -1748,13 +1736,13 @@ function applyNK(kondisiData, heatmap) {
 
 function resetColors() {
   Object.entries(elementGroups).forEach(([wbs_id, meshes]) => {
-    const c = new THREE.Color(DEFAULT_COLORS[wbs_id] || 0x888888);
+    const fallbackColor = new THREE.Color(DEFAULT_COLORS[wbs_id] || 0x888888);
     meshes.forEach(m => {
       if (m.material) {
         m.material = m.material.clone();
-        m.material.color = c;
-        m.material.opacity = 1.0;
-        m.material.transparent = false;
+        m.material.color = m.userData.origColor ? m.userData.origColor.clone() : fallbackColor.clone();
+        m.material.opacity = m.userData.origOpacity ?? 1.0;
+        m.material.transparent = !!m.userData.origTransparent;
         m.material.emissive = new THREE.Color(0x000000);
         m.material.wireframe = false;
       }
@@ -1881,7 +1869,7 @@ function onResize() {
 }
 
 // Export to window
-window.ThreeViewer = { init, applyNK, resetColors, setWireframe, setGhost, selectByWbs, isolate, pause: pauseViewer, togglePointCloud };
+window.ThreeViewer = { init, loadBridge, detectArchetype, ARCHETYPE_META, applyNK, resetColors, setWireframe, setGhost, selectByWbs, isolate, pause: pauseViewer, togglePointCloud };
 window._threeViewerReady = true;
 window._wbsGroups = {
   'Bangunan Bawah':[
@@ -1906,7 +1894,7 @@ window._wbsGroups = {
 if (window._pendingThreeStart) {
   const p = window._pendingThreeStart;
   window._pendingThreeStart = null;
-  requestAnimationFrame(() => init(p.canvas, p.kondisiData || [], p.cb || null));
+  requestAnimationFrame(() => init(p.canvas, p.kondisiData || [], p.cb || null, p.bridgeMeta || null));
 }
 </script>
 {% endblock %}

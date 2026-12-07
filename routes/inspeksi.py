@@ -192,6 +192,18 @@ def save_inspection(data, db=None):
         nk, risk_score, risk_level, kondisi, penanganan_text
     )
 
+    bms_rec = None
+    try:
+        from bms_ai_engine import recommend_custom
+        bms_rec = recommend_custom({
+            'wbs_id': data.get('wbs_id') or 'WBS-2-1-1',
+            'damage_type': jenis_kerusakan,
+            'nk': nk,
+            'is_emergency': nk >= 4 or (data.get('tipe_inspeksi') == 'Darurat'),
+        })
+    except Exception:
+        bms_rec = None
+
     return {
         'success': True,
         'inspeksi_id': inspeksi_id,
@@ -202,6 +214,7 @@ def save_inspection(data, db=None):
         'penanganan': penanganan_text,
         'prioritas': penanganan_code,
         'reasoning': reasoning,
+        'bms_recommendation': bms_rec,
     }
 
 

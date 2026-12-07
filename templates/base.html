@@ -3,492 +3,288 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>{% block title %}Bridge E-Maintenance{% endblock %} | IBME</title>
-  <link rel="icon" type="image/svg+xml" href="{{ url_for('static',filename='brand/favicon.svg') }}">
+  <title>{% block title %}IBME 2.0{% endblock %} | Intelligent Bridge Maintenance Ecosystem</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='brand/favicon.svg') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
-    :root {
-      --navy: #07182f;
-      --navy2: #0d2548;
-      --navy3: #112d5e;
-      --blue: #1d4ed8;
-      --blue2: #2563eb;
-      --cyan: #0ea5e9;
-      --green: #16a34a;
-      --green2: #22c55e;
-      --orange: #d97706;
-      --orange2: #f59e0b;
-      --red: #dc2626;
-      --red2: #ef4444;
-      --purple: #7c3aed;
-      --bg: #f1f5f9;
-      --bg2: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --text2: #334155;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --line2: #cbd5e1;
-      --shadow: 0 1px 3px rgba(0,0,0,.08), 0 8px 24px rgba(15,23,42,.06);
-      --shadow-lg: 0 4px 6px rgba(0,0,0,.05), 0 20px 40px rgba(15,23,42,.10);
-      --sidebar-w: 260px;
-      --topbar-h: 60px;
-      --radius: 14px;
-      --radius-sm: 8px;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { font-size: 14px; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-
-    /* ── SIDEBAR ── */
-    .sidebar {
-      position: fixed; inset: 0 auto 0 0;
-      width: var(--sidebar-w);
-      background: var(--navy);
-      display: flex; flex-direction: column;
-      z-index: 100; overflow-y: auto;
-      transition: transform .3s ease;
-    }
-    .sidebar-brand {
-      padding: 20px 18px 16px;
-      border-bottom: 1px solid rgba(255,255,255,.08);
-      display: flex; align-items: center; gap: 12px;
-    }
-    .brand-icon {
-      width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
-      background: linear-gradient(135deg, var(--blue2), var(--cyan));
-      display: grid; place-items: center;
-      font-weight: 800; font-size: 13px; color: white; letter-spacing: -.5px;
-    }
-    .brand-text h1 { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.2; }
-    .brand-text span { font-size: 11px; color: #7da4cc; }
-
-    .sidebar-section { padding: 16px 12px 4px; }
-    .sidebar-section-label {
-      font-size: 10px; font-weight: 700; color: #4d7aaa;
-      text-transform: uppercase; letter-spacing: .08em;
-      padding: 0 8px; margin-bottom: 6px;
-    }
-    .nav-item {
-      display: flex; align-items: center; gap: 10px;
-      padding: 9px 10px; border-radius: 9px; margin-bottom: 2px;
-      color: #9abcd6; text-decoration: none;
-      font-size: 13px; font-weight: 500;
-      transition: all .15s ease; cursor: pointer;
-    }
-    .nav-item:hover { background: rgba(255,255,255,.07); color: #fff; }
-    .nav-item.active { background: rgba(37,99,235,.3); color: #93c5fd; font-weight: 600; }
-    .nav-item .nav-icon { font-size: 13px; width: 20px; text-align: center; flex-shrink: 0; color: #4d7aaa; }
-    .nav-item:hover .nav-icon, .nav-item.active .nav-icon { color: #93c5fd; }
-    .nav-item .nav-badge {
-      margin-left: auto; font-size: 10px; font-weight: 700;
-      background: var(--red2); color: white;
-      padding: 2px 6px; border-radius: 999px; min-width: 18px; text-align: center;
-    }
-
-    .sidebar-footer {
-      margin-top: auto; padding: 14px 12px;
-      border-top: 1px solid rgba(255,255,255,.08);
-    }
-    .user-info {
-      display: flex; align-items: center; gap: 10px;
-      padding: 8px 10px; border-radius: 9px;
-      background: rgba(255,255,255,.05);
-    }
-    .user-avatar {
-      width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
-      background: linear-gradient(135deg, var(--purple), var(--blue2));
-      display: grid; place-items: center;
-      font-size: 12px; font-weight: 700; color: white;
-    }
-    .user-detail span { display: block; font-size: 12px; font-weight: 600; color: #fff; }
-    .user-detail small { font-size: 11px; color: #7da4cc; }
-    .logout-btn {
-      margin-left: auto; color: #4d7aaa; text-decoration: none;
-      font-size: 16px; padding: 4px; border-radius: 6px;
-      transition: color .15s;
-    }
-    .logout-btn:hover { color: var(--red2); }
-
-    /* ── MAIN CONTENT ── */
-    .main-wrap { margin-left: var(--sidebar-w); min-height: 100vh; }
-    .topbar {
-      height: var(--topbar-h);
-      background: var(--card);
-      border-bottom: 1px solid var(--line);
-      display: flex; align-items: center; gap: 14px;
-      padding: 0 24px; position: sticky; top: 0; z-index: 50;
-      overflow: hidden;
-    }
-    .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 12px; flex-shrink: 0; min-width: 0; overflow: hidden; }
-    .topbar-btn {
-      border: 1px solid var(--line); background: var(--card);
-      border-radius: var(--radius-sm); padding: 7px 14px;
-      font-size: 12px; font-weight: 600; color: var(--text2);
-      cursor: pointer; display: flex; align-items: center; gap: 6px;
-      transition: all .15s ease; text-decoration: none;
-    }
-    .topbar-btn:hover { border-color: var(--blue2); color: var(--blue2); }
-    .topbar-btn.primary {
-      background: var(--blue2); border-color: var(--blue2); color: white;
-    }
-    .topbar-btn.primary:hover { background: var(--blue); }
-
-    .page-content { padding: 24px; overflow-x: hidden; }
-
-    /* ── CARDS ── */
-    .card {
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: var(--radius); box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .card-header {
-      padding: 16px 20px; border-bottom: 1px solid var(--line);
-      display: flex; align-items: center; gap: 10px;
-    }
-    .card-header h3 { font-size: 14px; font-weight: 700; color: var(--text); }
-    .card-header .card-icon { font-size: 13px; color: var(--blue2); width: 18px; text-align: center; flex-shrink: 0; }
-    .card-body { padding: 20px; }
-    .card-header-action { margin-left: auto; }
-
-    /* ── GRID ── */
-    .grid { display: grid; gap: 16px; }
-    .g2 { grid-template-columns: repeat(2, 1fr); }
-    .g3 { grid-template-columns: repeat(3, 1fr); }
-    .g4 { grid-template-columns: repeat(4, 1fr); }
-    .g-auto { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-    .col-span-2 { grid-column: span 2; }
-    .col-span-3 { grid-column: span 3; }
-
-    /* ── KPI CARD ── */
-    .kpi-card {
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: var(--radius); box-shadow: var(--shadow);
-      padding: 18px 20px;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .kpi-card .kpi-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-    .kpi-card .kpi-value { font-size: 30px; font-weight: 800; color: var(--text); line-height: 1; }
-    .kpi-card .kpi-sub { font-size: 11px; color: var(--muted); }
-    .kpi-card .kpi-icon { font-size: 24px; }
-    .kpi-row { display: flex; align-items: flex-end; justify-content: space-between; }
-    .kpi-badge {
-      display: inline-flex; align-items: center; gap: 4px;
-      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
-    }
-    .badge-blue { background: #dbeafe; color: #1d4ed8; }
-    .badge-green { background: #dcfce7; color: #15803d; }
-    .badge-orange { background: #fef3c7; color: #b45309; }
-    .badge-red { background: #fee2e2; color: #b91c1c; }
-    .badge-purple { background: #ede9fe; color: #6d28d9; }
-    .badge-gray { background: #f1f5f9; color: #475569; }
-
-    /* ── TABLE ── */
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; }
-    thead th {
-      background: #f8fafc; border-bottom: 1px solid var(--line);
-      padding: 10px 14px; text-align: left;
-      font-size: 11px; font-weight: 700; color: var(--muted);
-      text-transform: uppercase; letter-spacing: .05em;
-      white-space: nowrap;
-    }
-    tbody td {
-      padding: 11px 14px; border-bottom: 1px solid var(--line);
-      font-size: 13px; color: var(--text2);
-    }
-    tbody tr:last-child td { border-bottom: 0; }
-    tbody tr:hover td { background: #f8fafc; }
-
-    /* ── FORMS ── */
-    .form-group { display: flex; flex-direction: column; gap: 5px; }
-    .form-label {
-      font-size: 11px; font-weight: 700; color: var(--text2);
-      text-transform: uppercase; letter-spacing: .05em;
-    }
-    .form-control {
-      border: 1px solid var(--line2); border-radius: var(--radius-sm);
-      padding: 9px 12px; font-size: 13px; color: var(--text);
-      background: white; width: 100%; font-family: inherit;
-      transition: border-color .15s, box-shadow .15s;
-      outline: none;
-    }
-    .form-control:focus { border-color: var(--blue2); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
-    textarea.form-control { resize: vertical; min-height: 80px; }
-    select.form-control { cursor: pointer; }
-
-    /* ── BUTTONS ── */
-    .btn {
-      border: none; border-radius: var(--radius-sm);
-      padding: 9px 18px; font-size: 13px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
-      transition: all .15s ease; font-family: inherit; text-decoration: none;
-    }
-    .btn-primary { background: var(--blue2); color: white; }
-    .btn-primary:hover { background: var(--blue); }
-    .btn-success { background: var(--green); color: white; }
-    .btn-success:hover { background: #15803d; }
-    .btn-warning { background: var(--orange); color: white; }
-    .btn-warning:hover { background: #b45309; }
-    .btn-danger { background: var(--red); color: white; }
-    .btn-danger:hover { background: #b91c1c; }
-    .btn-outline {
-      background: white; border: 1px solid var(--line2);
-      color: var(--text2);
-    }
-    .btn-outline:hover { border-color: var(--blue2); color: var(--blue2); }
-    .btn-sm { padding: 6px 12px; font-size: 12px; }
-    .btn-lg { padding: 12px 24px; font-size: 15px; }
-    .btn-block { width: 100%; justify-content: center; }
-
-    /* ── STATUS BADGES ── */
-    .status-baik { color: var(--green); font-weight: 700; }
-    .status-sedang { color: var(--orange); font-weight: 700; }
-    .status-buruk, .status-kritis { color: var(--red); font-weight: 700; }
-    .status-ringan { color: #0369a1; font-weight: 700; }
-
-    .condition-dot {
-      width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 5px;
-    }
-    .dot-baik { background: var(--green2); }
-    .dot-sedang { background: var(--orange2); }
-    .dot-buruk, .dot-kritis { background: var(--red2); }
-    .dot-ringan { background: var(--cyan); }
-
-    /* ── MISC ── */
-    .section-gap { margin-bottom: 20px; }
-    .flex { display: flex; }
-    .items-center { align-items: center; }
-    .justify-between { justify-content: space-between; }
-    .gap-2 { gap: 8px; }
-    .gap-3 { gap: 12px; }
-    .gap-4 { gap: 16px; }
-    .mt-1 { margin-top: 4px; }
-    .mt-2 { margin-top: 8px; }
-    .mt-3 { margin-top: 12px; }
-    .mt-4 { margin-top: 16px; }
-    .mb-4 { margin-bottom: 16px; }
-    .text-muted { color: var(--muted); }
-    .text-sm { font-size: 12px; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
-    .w-full { width: 100%; }
-
-    /* ── TOPBAR TITLE ── */
-    .topbar-left { flex: 1; min-width: 0; overflow: hidden; }
-    .topbar-title { font-size: 15px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .topbar-sub { font-size: 12px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* ── MOBILE SIDEBAR TOGGLE ── */
-    .sidebar-toggle {
-      display: none; border: none; background: none;
-      font-size: 16px; cursor: pointer; padding: 6px; color: var(--text2);
-    }
-    .sidebar-overlay {
-      display: none; position: fixed; inset: 0;
-      background: rgba(0,0,0,.5); z-index: 99;
-    }
-
-    /* ── TOAST ── */
-    #toast-container {
-      position: fixed; bottom: 24px; right: 24px; z-index: 9999;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .toast {
-      background: var(--navy); color: white;
-      border-radius: var(--radius-sm); padding: 12px 18px;
-      font-size: 13px; font-weight: 500; min-width: 240px;
-      box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 10px;
-      animation: slideIn .2s ease;
-    }
-    .toast.success { border-left: 3px solid var(--green2); }
-    .toast.error { border-left: 3px solid var(--red2); }
-    .toast.info { border-left: 3px solid var(--cyan); }
-    @keyframes slideIn { from { transform: translateX(40px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-
-    /* ── DASHBOARD LAYOUT HELPERS ── */
-    .dash-r2 { display:grid; grid-template-columns:280px 1fr 300px; gap:16px; }
-    .dash-r3 { display:grid; grid-template-columns:360px 1fr; gap:16px; }
-    .dash-r3b { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-    .dash-r4 { display:grid; grid-template-columns:1.4fr 1fr; gap:16px; }
-
-    @media (max-width: 1024px) {
-      .sidebar { transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); }
-      .sidebar-overlay.show { display: block; }
-      .sidebar-toggle { display: flex; }
-      .main-wrap { margin-left: 0; }
-      .dash-r2 { grid-template-columns: 1fr 1fr; }
-      .dash-r3 { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 768px) {
-      .g4 { grid-template-columns: repeat(2, 1fr); }
-      .g3 { grid-template-columns: 1fr; }
-      .g2 { grid-template-columns: 1fr; }
-      .page-content { padding: 16px; }
-      .col-span-2, .col-span-3 { grid-column: span 1; }
-      .dash-r2, .dash-r3, .dash-r3b, .dash-r4 { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 480px) {
-      .g4 { grid-template-columns: 1fr; }
-      .topbar { padding: 0 12px; }
-      .topbar-sub { display: none; }
-      .topbar-right { gap: 6px; }
-      .topbar-right .form-control { font-size: 11px; padding: 5px 7px; max-width: 100px; }
-      .topbar-btn { padding: 6px 10px; font-size: 11px; }
-    }
-
-  </style>
-  <link rel="stylesheet" href="{{ url_for('static',filename='presentation-tour.css') }}">
-{% block head %}{% endblock %}
-<link rel="stylesheet" href="{{url_for('static',filename='workspace.css')}}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='ibme-v2.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='presentation-tour.css') }}">
+  {% block head %}{% endblock %}
 </head>
-<body class="ibme-workspace {{ 'ibme-bim-page ibme-hide-dock' if request.path=='/bim' }} {{ 'ibme-embedded' if request.args.get('embed')=='1' }}" data-workspace-page="{{'bim' if request.path=='/bim' else 'module'}}">
+<body class="ibme-v2 {{ 'ibme-bim-page' if request.path == '/bim' }} {{ 'ibme-embedded' if request.args.get('embed') == '1' }}">
+
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 
-<aside class="sidebar" id="sidebar" aria-hidden="true">
-  <div class="sidebar-brand">
-    <div class="brand-icon">AI</div>
-    <div class="brand-text">
-      <h1>BrIMMS AI</h1>
-      <span>Bridge E-Maintenance</span>
+{% if request.args.get('embed') != '1' %}
+<aside class="v2-sidebar" id="v2Sidebar" aria-label="Navigasi IBME 2.0">
+  <a class="v2-sidebar-brand" href="{{ url_for('dashboard.index') }}">
+    <div class="v2-brand-logo">
+      <img src="{{ url_for('static', filename='brand/ibme-mark.svg') }}" alt="IBME">
+    </div>
+    <div class="v2-brand-meta">
+      <div class="v2-brand-title">IBME <span class="v2-version-pill">v2.0</span></div>
+      <span class="v2-brand-sub">Bridge Maintenance AI</span>
+    </div>
+  </a>
+
+  <div class="v2-sidebar-scroll">
+    <div class="v2-nav-group">
+      <div class="v2-nav-label">Command Center</div>
+      <a href="{{ url_for('dashboard.index') }}" class="v2-nav-item {% if request.endpoint == 'dashboard.index' %}active{% endif %}">
+        <i class="fa-solid fa-gauge-high"></i><span>Dashboard Eksekutif</span>
+      </a>
+      <a href="{{ url_for('bms.index') }}" class="v2-nav-item {% if request.endpoint == 'bms.index' %}active{% endif %}">
+        <i class="fa-solid fa-layer-group"></i><span>Standar BMS & AI</span>
+        <span class="v2-nav-pill" style="background:#0ea5e9;color:#fff;">BMS</span>
+      </a>
+      <a href="{{ url_for('portfolio.index') }}" class="v2-nav-item {% if request.endpoint == 'portfolio.index' %}active{% endif %}">
+        <i class="fa-solid fa-road-bridge"></i><span>Portofolio BUJT</span>
+        <span class="v2-nav-pill">75</span>
+      </a>
+    </div>
+
+    <div class="v2-nav-group">
+      <div class="v2-nav-label">Lapangan & Digital Twin</div>
+      {% if session.role in ('admin', 'inspector') %}
+      <a href="{{ url_for('inspeksi.index') }}" class="v2-nav-item {% if request.endpoint == 'inspeksi.index' %}active{% endif %}">
+        <i class="fa-solid fa-clipboard-check"></i><span>Inspeksi & Form</span>
+      </a>
+      {% endif %}
+      <a href="{{ url_for('bim.index') }}" class="v2-nav-item {% if request.endpoint == 'bim.index' %}active{% endif %}">
+        <i class="fa-solid fa-cubes"></i><span>BIM & 3D Viewer</span>
+      </a>
+      <a href="{{ url_for('pages.drone_route') }}" class="v2-nav-item {% if request.endpoint == 'pages.drone_route' %}active{% endif %}">
+        <i class="fa-solid fa-helicopter"></i><span>Drone Route UAV</span>
+      </a>
+      <a href="{{ url_for('pages.laser_scanner') }}" class="v2-nav-item {% if request.endpoint == 'pages.laser_scanner' %}active{% endif %}">
+        <i class="fa-solid fa-satellite-dish"></i><span>Laser Scanner TLS</span>
+      </a>
+    </div>
+
+    <div class="v2-nav-group">
+      <div class="v2-nav-label">AI & Manajemen Risiko</div>
+      <a href="{{ url_for('pages.ai_decision') }}" class="v2-nav-item {% if request.endpoint == 'pages.ai_decision' %}active{% endif %}">
+        <i class="fa-solid fa-brain"></i><span>AI Decision Support</span>
+      </a>
+      <a href="{{ url_for('pages.risk_register') }}" class="v2-nav-item {% if request.endpoint == 'pages.risk_register' %}active{% endif %}">
+        <i class="fa-solid fa-triangle-exclamation"></i><span>Risk Register</span>
+      </a>
+      <a href="/evidence-lab" class="v2-nav-item {% if request.path == '/evidence-lab' %}active{% endif %}">
+        <i class="fa-solid fa-microscope"></i><span>Bukti & Penilaian</span>
+      </a>
+    </div>
+
+    <div class="v2-nav-group">
+      <div class="v2-nav-label">Laboratorium Riset S3</div>
+      <a href="{{ url_for('agent_office.index') }}" class="v2-nav-item {% if request.endpoint == 'agent_office.index' %}active{% endif %}">
+        <i class="fa-solid fa-people-group"></i><span>Agent Office Lab</span>
+      </a>
+      <a href="{{ url_for('year_simulation.index') }}" class="v2-nav-item {% if request.endpoint == 'year_simulation.index' %}active{% endif %}">
+        <i class="fa-solid fa-calendar-days"></i><span>Simulasi 12 Bulan</span>
+      </a>
+      <a href="/innovation-evaluation" class="v2-nav-item {% if request.path == '/innovation-evaluation' %}active{% endif %}">
+        <i class="fa-solid fa-flask"></i><span>Pembuktian Inovasi</span>
+      </a>
+    </div>
+
+    <div class="v2-nav-group">
+      <div class="v2-nav-label">Dokumen & Laporan</div>
+      <a href="{{ url_for('db_module.index') }}" class="v2-nav-item {% if request.endpoint == 'db_module.index' %}active{% endif %}">
+        <i class="fa-solid fa-database"></i><span>Database & WBS</span>
+      </a>
+      <a href="{{ url_for('pages.laporan') }}" class="v2-nav-item {% if request.endpoint == 'pages.laporan' %}active{% endif %}">
+        <i class="fa-solid fa-file-excel"></i><span>Laporan & Ekspor</span>
+      </a>
+      <a href="{{ url_for('prototype_guide.index') }}" class="v2-nav-item {% if request.endpoint == 'prototype_guide.index' %}active{% endif %}">
+        <i class="fa-solid fa-diagram-project"></i><span>Alur & Demonstrasi</span>
+      </a>
+      <a href="/testing-guide" class="v2-nav-item {% if request.path == '/testing-guide' %}active{% endif %}">
+        <i class="fa-solid fa-list-check"></i><span>Panduan Uji Sistem</span>
+      </a>
+      {% if session.role == 'admin' %}
+      <a href="{{ url_for('settings.settings') }}" class="v2-nav-item {% if request.endpoint == 'settings.settings' %}active{% endif %}">
+        <i class="fa-solid fa-gear"></i><span>Pengaturan Sistem</span>
+      </a>
+      {% endif %}
     </div>
   </div>
 
-  <div class="sidebar-section">
-    <div class="sidebar-section-label">Utama</div>
-    <a href="{{ url_for('dashboard.index') }}" class="nav-item {% if request.endpoint == 'dashboard.index' %}active{% endif %}">
-      <i class="fa-solid fa-gauge-high nav-icon"></i> Dashboard
-    </a>
-  </div>
-
-  <div class="sidebar-section">
-    <div class="sidebar-section-label">Manajemen Data</div>
-    <a href="{{ url_for('db_module.index') }}" class="nav-item {% if request.endpoint == 'db_module.index' %}active{% endif %}">
-      <i class="fa-solid fa-database nav-icon"></i> Database & Dokumen
-    </a>
-    {% if session.role in ('admin', 'inspector') %}
-    <a href="{{ url_for('inspeksi.index') }}" class="nav-item {% if request.endpoint == 'inspeksi.index' %}active{% endif %}">
-      <i class="fa-solid fa-clipboard-list nav-icon"></i> Inspeksi & Form
-    </a>
-    {% endif %}
-  </div>
-
-  <div class="sidebar-section">
-    <div class="sidebar-section-label">Visualisasi</div>
-    <a href="{{ url_for('bim.index') }}" class="nav-item {% if request.endpoint == 'bim.index' %}active{% endif %}">
-      <i class="fa-solid fa-cubes nav-icon"></i> BIM & 3D Viewer
-    </a>
-    <a href="{{ url_for('pages.drone_route') }}" class="nav-item {% if request.endpoint == 'pages.drone_route' %}active{% endif %}">
-      <i class="fa-solid fa-helicopter nav-icon"></i> Drone Route
-    </a>
-    <a href="{{ url_for('pages.laser_scanner') }}" class="nav-item {% if request.endpoint == 'pages.laser_scanner' %}active{% endif %}">
-      <i class="fa-solid fa-bullseye nav-icon"></i> Laser Scanner
-    </a>
-  </div>
-
-  <div class="sidebar-section">
-    <div class="sidebar-section-label">AI & Laporan</div>
-<a class="nav-item" href="/evidence-lab">Bukti & Penilaian</a>
-<a class="nav-item" href="/innovation-evaluation">Pembuktian Inovasi</a>
-<a class="nav-item {% if request.endpoint == 'testing_guide.index' %}active{% endif %}" href="/testing-guide">Panduan & Uji Sistem</a>
-    <a href="{{ url_for('prototype_guide.index') }}" class="nav-item {% if request.endpoint == 'prototype_guide.index' %}active{% endif %}"><i class="fa-solid fa-diagram-project nav-icon"></i> Alur & Demonstrasi</a>
-    <a href="{{ url_for('agent_office.index') }}" class="nav-item {% if request.endpoint == 'agent_office.index' %}active{% endif %}">
-      <i class="fa-solid fa-people-group nav-icon"></i> Agent Office Lab
-    </a>
-    <a href="{{ url_for('year_simulation.index') }}" class="nav-item {% if request.endpoint == 'year_simulation.index' %}active{% endif %}"><i class="fa-solid fa-calendar-days nav-icon"></i> Simulasi 12 Bulan</a>
-      <a href="{{ url_for('pages.ai_decision') }}" class="nav-item {% if request.endpoint == 'pages.ai_decision' %}active{% endif %}">
-      <i class="fa-solid fa-brain nav-icon"></i> AI Decision Support
-    </a>
-    <a href="{{ url_for('pages.risk_register') }}" class="nav-item {% if request.endpoint == 'pages.risk_register' %}active{% endif %}">
-      <i class="fa-solid fa-triangle-exclamation nav-icon"></i> Risk Register
-    </a>
-    <a href="{{ url_for('pages.laporan') }}" class="nav-item {% if request.endpoint == 'pages.laporan' %}active{% endif %}">
-      <i class="fa-solid fa-file-lines nav-icon"></i> Laporan
-    </a>
-  </div>
-
-  <div class="sidebar-footer">
-    {% if session.role == 'admin' %}
-    <a href="{{ url_for('settings.settings') }}"
-      class="nav-item {% if request.endpoint == 'settings.settings' %}active{% endif %}"
-      style="margin-bottom:8px;">
-      <i class="fa-solid fa-gear nav-icon"></i> Settings
-    </a>
-    {% endif %}
-    <div class="user-info">
-      <div class="user-avatar">{{ session.nama[0] if session.nama else 'A' }}</div>
-      <div class="user-detail">
-        <span>{{ session.nama }}</span>
-        <small style="display:flex;align-items:center;gap:4px;">
-          {% if session.role == 'admin' %}<i class="fa-solid fa-shield" style="color:#60a5fa;font-size:9px;"></i> Admin
-          {% elif session.role == 'inspector' %}<i class="fa-solid fa-clipboard-check" style="color:#34d399;font-size:9px;"></i> Pemeriksa
-          {% else %}<i class="fa-solid fa-eye" style="color:#a78bfa;font-size:9px;"></i> Viewer
+  <div class="v2-sidebar-footer">
+    <div class="v2-user-card">
+      <div class="v2-user-avatar">{{ session.nama[0] if session.nama else 'A' }}</div>
+      <div class="v2-user-meta">
+        <strong>{{ session.nama }}</strong>
+        <small>
+          {% if session.role == 'admin' %}<i class="fa-solid fa-shield" style="color:#60a5fa;"></i> Admin
+          {% elif session.role == 'inspector' %}<i class="fa-solid fa-clipboard-check" style="color:#34d399;"></i> Pemeriksa
+          {% else %}<i class="fa-solid fa-eye" style="color:#c4b5fd;"></i> Viewer
           {% endif %}
         </small>
       </div>
-      <a href="{{ url_for('auth.logout') }}" class="logout-btn" title="Logout">
-        <i class="fa-solid fa-right-from-bracket" style="font-size:13px;"></i>
+      <a href="{{ url_for('auth.logout') }}" class="v2-logout-link" title="Keluar">
+        <i class="fa-solid fa-right-from-bracket"></i>
       </a>
     </div>
   </div>
 </aside>
+{% endif %}
 
 <div class="main-wrap" id="workspaceMain">
-{% if request.args.get('embed')!='1' %}
-<div id="workspaceChrome">
-{% include "workspace_shell.html" %}
-{% endif %}
-  <div class="topbar">
-    <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+  {% if request.args.get('embed') != '1' %}
+  <header class="topbar">
+    <button type="button" class="v2-rail-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Tampilkan / Ciutkan Navigasi" aria-label="Toggle navigasi">
+      <i class="fa-solid fa-bars"></i>
+    </button>
     <div class="topbar-left">
-      <div class="topbar-title">{% block page_title %}Dashboard{% endblock %}</div>
-      <div class="topbar-sub">{% block page_sub %}Sistem Pemeliharaan Jembatan Beton{% endblock %}</div>
+      <div class="topbar-title">{% block page_title %}Dashboard Eksekutif{% endblock %}</div>
+      <div class="topbar-sub">{% block page_sub %}Intelligent Bridge Maintenance Ecosystem v2.0{% endblock %}</div>
     </div>
     <div class="topbar-right">
-      {% if request.args.get('embed')!='1' %}
-      <button type="button" class="btn btn-primary btn-sm" id="ibmeTourStart" data-role="{{ session.role }}" aria-label="Mulai auto demo presentasi">▶ Auto Demo</button>
-      {% endif %}
+      <a href="{{ url_for('portfolio.index') }}" class="v2-corridor-chip" title="Dataset Demo BUJT Teranonimisasi">
+        <span class="pulse"></span> Koridor Tol Alpha · 75 Aset
+      </a>
+      <button type="button" class="v2-search-trigger" id="workspaceSearchOpen" onclick="openV2Search()">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span>Cari modul...</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="topbar-btn" id="ibmeTourStart" data-role="{{ session.role }}" aria-label="Mulai auto demo presentasi">
+        <i class="fa-solid fa-play" style="font-size:10px;color:var(--blue2);"></i> Auto Demo
+      </button>
       {% block topbar_actions %}{% endblock %}
     </div>
-  </div>
+  </header>
+  {% endif %}
 
-{% if request.args.get('embed')!='1' %}
-</div>
-{% endif %}
   <main class="page-content" id="workspaceContent">
     {% block content %}{% endblock %}
   </main>
+
+  {% if request.args.get('embed') != '1' %}
+  <footer class="workspace-footer">
+    <span><strong>IBME 2.0</strong> — Intelligent Bridge Maintenance Ecosystem · Dataset Demo BUJT Teranonimisasi</span>
+    <span><a href="{{ url_for('portfolio.index') }}">Portofolio 75 Aset</a> · <a href="/testing-guide">Panduan Uji</a> · <a href="/prototype-guide">Alur Demo</a></span>
+  </footer>
+  {% endif %}
 </div>
 
-{% if request.args.get('embed')!='1' %}
-<footer class="workspace-footer"><span>IBME / Intelligent Bridge Maintenance Ecosystem</span><span><a href="/testing-guide">Panduan pengujian</a> · <a href="/prototype-guide">Alur & demonstrasi</a></span></footer>
-<dialog id="workspaceSearchDialog" aria-labelledby="workspaceSearchTitle"><header><strong id="workspaceSearchTitle">Cari fitur IBME</strong><button type="button" data-workspace-search-close aria-label="Tutup pencarian">×</button></header><label for="workspaceSearchInput" class="sr-only" style="position:absolute;left:-9999px">Nama fitur atau modul</label><input id="workspaceSearchInput" type="search" placeholder="Contoh: GPS, biaya, penilaian, agen…" autocomplete="off"><ul id="workspaceSearchResults"></ul></dialog>
+{% if request.args.get('embed') != '1' %}
+<dialog id="workspaceSearchDialog" aria-labelledby="workspaceSearchTitle">
+  <header>
+    <strong id="workspaceSearchTitle"><i class="fa-solid fa-compass" style="color:var(--blue2);margin-right:6px;"></i>Navigasi Cepat IBME 2.0</strong>
+    <button type="button" onclick="closeV2Search()" aria-label="Tutup">&times;</button>
+  </header>
+  <input id="workspaceSearchInput" type="search" placeholder="Ketik modul: portofolio, BIM, drone, risiko, simulasi, laporan..." autocomplete="off">
+  <ul id="workspaceSearchResults"></ul>
+</dialog>
 {% endif %}
+
 <div id="toast-container"></div>
 
 <script>
+const V2_CATALOG = [
+  { title: 'Dashboard Eksekutif', hint: 'KPI 75 jembatan, peta koridor, radar 6D & AI priority', url: '/dashboard' },
+  { title: 'Standar BMS: Inventarisasi', hint: 'Inventarisasi 75 jembatan sesuai Form I-1..I-4 BMS 2021', url: '/bms?tab=inventarisasi' },
+  { title: 'Standar BMS: Pemeriksaan / Inspeksi', hint: 'Pemeriksaan Inventarisasi, Rutin, Detail (S-R-K-F-P) & Khusus NDT', url: '/bms?tab=inspeksi' },
+  { title: 'Penanganan: Pemeliharaan Rutin', hint: 'Preventif, drainase 4-bulanan, vegetasi 3m & patching ringan (UPR.03.1)', url: '/bms?tab=penanganan&sub=rutin' },
+  { title: 'Penanganan: Pemeliharaan Berkala', hint: 'Periodik NK 2: overlay ≤50mm, cat 150µm, bearing & siar muai (018/BM/2011)', url: '/bms?tab=penanganan&sub=berkala' },
+  { title: 'Penanganan: Rehabilitasi (Terpisah)', hint: 'Rehabilitasi struktural berat, CFRP, injeksi epoksi & darurat (020/BM/2009)', url: '/bms?tab=penanganan&sub=rehabilitasi' },
+  { title: 'Kebijakan Utama Disertasi (Tier-1 Rev. 2025)', hint: 'Pedoman WBS, SOP 133 Komponen, SMK3/SMKK, SMM ISO 9001:2015 & SLA Divisi 10.b', url: '/bms?tab=disertasi' },
+  { title: 'AI Rekomendasi BMS & 76 Kebijakan/Regulasi', hint: 'Simulasi S-R-K-F-P, kriteria retak I-III & sitasi Disertasi + Bina Marga/PUPR', url: '/bms?tab=ai' },
+  { title: 'Portofolio BUJT (75 Aset)', hint: 'Matriks inspeksi BUJT teranonimisasi, filter darurat & ekspor Excel', url: '/portfolio' },
+  { title: 'Inspeksi & Form Digital', hint: 'Input inspeksi lapangan, kalkulasi NK & log pemeliharaan', url: '/inspeksi' },
+  { title: 'BIM & 3D Viewer', hint: 'Digital Twin 3D, WBS heatmap & Autodesk APS', url: '/bim' },
+  { title: 'Drone Route Planning (UAV)', hint: 'Peta waypoint UAV, GSD & estimasi terbang', url: '/drone-route' },
+  { title: 'Laser Scanner (TLS)', hint: 'Simulasi point cloud LiDAR & deviasi elemen', url: '/laser-scanner' },
+  { title: 'AI Decision Support', hint: 'Matriks prioritas, metode perbaikan & estimasi biaya', url: '/ai-decision' },
+  { title: 'Risk Register', hint: 'Daftar risiko S×P×I, prioritas P1–P3 & tindak lanjut', url: '/risk-register' },
+  { title: 'Bukti & Penilaian (Evidence Lab)', hint: 'Assessment S–R–K–F–P, review & paket kerja', url: '/evidence-lab' },
+  { title: 'Agent Office Lab', hint: 'Simulasi kolaborasi multi-agen & persetujuan pemeriksa', url: '/agent-office' },
+  { title: 'Simulasi 12 Bulan', hint: 'Skenario anggaran, tim & proyeksi kondisi tahunan', url: '/year-simulation' },
+  { title: 'Pembuktian Inovasi', hint: 'Evaluasi berpasangan workflow manual vs IBME', url: '/innovation-evaluation' },
+  { title: 'Database & WBS', hint: 'Knowledge base, regulasi, SOP & pohon WBS', url: '/database' },
+  { title: 'Laporan & Ekspor Excel', hint: 'Laporan cetak & export workbook .xlsx', url: '/laporan' },
+  { title: 'Alur & Demonstrasi', hint: 'Flowchart sistem & panduan demo disertasi', url: '/prototype-guide' },
+  { title: 'Panduan & Uji Sistem', hint: 'Checklist pengujian fungsi IBME', url: '/testing-guide' },
+];
+
 function toggleSidebar() {
-  document.getElementById('sidebar').classList.toggle('open');
-  document.getElementById('sidebarOverlay').classList.toggle('show');
+  const sb = document.getElementById('v2Sidebar');
+  const ov = document.getElementById('sidebarOverlay');
+  if (!sb) return;
+  if (window.innerWidth <= 1024) {
+    sb.classList.toggle('open');
+    ov.classList.toggle('show');
+  } else {
+    document.body.classList.toggle('sidebar-collapsed');
+    localStorage.setItem('ibme_v2_collapsed', document.body.classList.contains('sidebar-collapsed') ? '1' : '0');
+  }
 }
+
 function closeSidebar() {
-  document.getElementById('sidebar').classList.remove('open');
-  document.getElementById('sidebarOverlay').classList.remove('show');
+  const sb = document.getElementById('v2Sidebar');
+  const ov = document.getElementById('sidebarOverlay');
+  if (sb) sb.classList.remove('open');
+  if (ov) ov.classList.remove('show');
 }
-function showToast(msg, type='info') {
+
+function openV2Search() {
+  const dlg = document.getElementById('workspaceSearchDialog');
+  const inp = document.getElementById('workspaceSearchInput');
+  if (!dlg) return;
+  dlg.showModal();
+  inp.value = '';
+  renderV2Search('');
+  setTimeout(() => inp.focus(), 40);
+}
+
+function closeV2Search() {
+  const dlg = document.getElementById('workspaceSearchDialog');
+  if (dlg && dlg.open) dlg.close();
+}
+
+function renderV2Search(q) {
+  const ul = document.getElementById('workspaceSearchResults');
+  if (!ul) return;
+  const term = q.trim().toLowerCase();
+  const hits = V2_CATALOG.filter(i => !term || i.title.toLowerCase().includes(term) || i.hint.toLowerCase().includes(term));
+  if (!hits.length) {
+    ul.innerHTML = '<li class="workspace-search-empty">Tidak ada modul yang cocok.</li>';
+    return;
+  }
+  ul.innerHTML = hits.map(i => `
+    <li><a href="${i.url}">
+      <div><strong>${i.title}</strong><div style="font-size:11px;color:var(--muted);">${i.hint}</div></div>
+      <i class="fa-solid fa-arrow-right" style="font-size:11px;color:var(--muted);"></i>
+    </a></li>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.innerWidth > 1024 && localStorage.getItem('ibme_v2_collapsed') === '1') {
+    document.body.classList.add('sidebar-collapsed');
+  }
+  const inp = document.getElementById('workspaceSearchInput');
+  if (inp) inp.addEventListener('input', e => renderV2Search(e.target.value));
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openV2Search();
+    }
+  });
+});
+
+function showToast(msg, type = 'info') {
   const tc = document.getElementById('toast-container');
   const t = document.createElement('div');
   t.className = `toast ${type}`;
-  t.textContent = msg;
+  const icon = type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info';
+  t.innerHTML = `<i class="fa-solid ${icon}"></i><span>${msg}</span>`;
   tc.appendChild(t);
   setTimeout(() => t.remove(), 3500);
 }
 </script>
 {% block scripts %}{% endblock %}
-<script src="{{ url_for('static',filename='presentation-tour.js') }}"></script>
-<script src="{{url_for('static',filename='workspace.js')}}"></script>
-{% if request.path=='/bim' %}<script src="{{url_for('static',filename='bim-workspace.js')}}"></script>{% endif %}
+<script src="{{ url_for('static', filename='presentation-tour.js') }}"></script>
 </body>
 </html>

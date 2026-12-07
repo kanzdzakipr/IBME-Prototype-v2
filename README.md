@@ -1,205 +1,91 @@
-# BrIMMS AI - Bridge E-Maintenance System
+# IBME — Intelligent Bridge Maintenance Ecosystem (v2.0)
 
-Sistem manajemen pemeliharaan jembatan berbasis AI untuk disertasi S3.
-Stack: Python/Flask · SQLite · Three.js · Autodesk Forge Viewer · Leaflet.js
+Prototipe web disertasi untuk **Preservasi Jembatan Jalan Tol Berbasis BIM 6D, BMS 2025, & Kecerdasan Buatan** — mengelola **75 aset jembatan teranonimisasi** pada koridor virtual **Koridor Tol Alpha (`BUJT-A01` – `BUJT-A75`)**.
 
 ---
 
-## Instalasi Cepat
+## Struktur Versi Repository
 
-### 1. Clone & Install
+| Branch / Tag | Isi | Keterangan |
+| :--- | :--- | :--- |
+| **`main`** (Tag `v2.0`) | **IBME Prototype v2.0** | Versi aktif & siap deploy (75 aset, 7 model BIM 3D, BMS 2025 + AI Engine, peta tanpa API key) |
+| **`v1-baseline`** (Tag `v1.0`) | **IBME Prototype v1.0** | Baseline awal disertasi sebelum pembaruan antarmuka & skala koridor (arsip pembanding) |
+
+---
+
+## Fitur Utama IBME 2.0
+
+1. **Multi-Model 3D BIM Parametrik (`/bim`)**
+   - **7 arketipe model 3D BIM** yang otomatis terbentuk sesuai `kategori_aset`, `tipe`, dan dimensi (`panjang × lebar`) jembatan:
+     1. *Overpass PC-I Girder* (28 aset) — 5 gelagar prategang, pilar portal, pagar anti-lempar, melintasi tol 2×3 lajur
+     2. *Interchange Twin Box Girder* (13 aset) — 4 bentang viaduk, pilar *hammerhead* tinggi, median + PJU ganda
+     3. *JPO Warren Truss* (7 aset) — rangka baja 14 panel, kanopi lengkung semi-transparan, tangga akses
+     4. *Jembatan Sungai Cutwater* (8 aset) — 3 bentang lebar, pilar pemecah arus segitiga, badan sungai & rip-rap
+     5. *Local Road T-Beam* (16 aset) — 2 bentang balok T beton bertulang, railing pipa baja
+     6. *Twin-Cell Box Culvert* (2 aset) — gorong-gorong 2 sel dengan jalan tol melintas di atasnya
+     7. *Flyover Rel Kereta Api* (1 aset) — 4 bentang PC-U girder melintasi jalur rel ganda + catenary LAA
+   - Seluruh 12 elemen WBS (`WBS-1-1-1` s.d. `WBS-3-1-1`) interaktif dengan mode **Normal**, **Wireframe**, **BIM Kondisi (NK 0–4)**, **Heatmap**, **X-Ray**, **TLS LiDAR Point Cloud**, dan simulasi **Drone UAV**.
+   - Dilengkapi *Quick-Switcher* 7 tipe model BIM di sudut kiri bawah viewer.
+
+2. **Workspace Standar BMS 2025 & AI Rekomendasi (`/bms`)**
+   - Alur resmi *Bridge Management System* (BMS): **Inventarisasi**, **Inspeksi (Inventarisasi / Rutin / Detail S-R-K-F-P / Khusus NDT)**, **Pemeliharaan Rutin**, **Pemeliharaan Berkala**, **Rehabilitasi & Tindakan Darurat**, serta tab **Kebijakan Utama Disertasi (Rev. 2025)**.
+   - **AI Rekomendasi (`bms_ai_engine.py`)** berbasis 70 referensi kebijakan nasional & standar BUJT teranonimisasi + Tier-1 Pedoman/SOP/SMK3/SMM Disertasi (Rev. 2.0), mendukung simulasi penilaian S-R-K-F-P dan kriteria retak I/II/III.
+
+3. **Dashboard Eksekutif & Peta Koridor Tanpa API Key (`/dashboard`, `/drone-route`)**
+   - 6 kartu KPI live, Radar Kesehatan 6 Dimensi (dibandingkan rata-rata 75 aset), Watchlist Prioritas, dan AI Priority Action Plan.
+   - Peta Leaflet interaktif dengan **4 basemap gratis tanpa API key** (*Carto Voyager*, *OpenStreetMap*, *Esri World Imagery Satellite*, *Carto Dark*) + *auto-failover* & fallback offline SVG.
+
+4. **Portofolio 75 Aset BUJT (`/portfolio`) & Modul Pendukung**
+   - Matriks inspeksi 75 aset dengan filter cepat, *Slide-Over Asset Detail Drawer*, status verifikasi, dan ekspor Excel (`/api/portfolio/export`).
+   - Dilengkapi modul **Risk Register (`/risk-register`)**, **Simulasi Multi-Tahun (`/year-simulation`)**, **Evidence Lab (`/evidence-lab`)**, **Laser Scanner TLS (`/laser-scanner`)**, **Agent Office (`/agent-office`)**, dan **Database Regulasi + SMK3/SMM (`/database`)**.
+
+---
+
+## Cara Menjalankan Secara Lokal
+
+### Prasyarat
+- Python 3.10+ (disarankan 3.11)
+
+### Instalasi & Menjalankan
 ```bash
-git clone <repo-url>
-cd bridge-maintenance
+git clone https://github.com/<USERNAME>/<NAMA-REPO>.git
+cd <NAMA-REPO>
+
+python -m venv venv
+# Windows (PowerShell):
+.\venv\Scripts\Activate.ps1
+# macOS / Linux:
+# source venv/bin/activate
+
 pip install -r requirements.txt
-```
-
-### 2. Environment Variables
-```bash
-cp .env.example .env
-```
-Edit `.env`:
-```
-SECRET_KEY=ganti_dengan_string_acak_panjang
-FLASK_DEBUG=0
-
-# Opsional - untuk Autodesk Forge Viewer otomatis
-FORGE_CLIENT_ID=your_client_id
-FORGE_CLIENT_SECRET=your_client_secret
-```
-
-### 3. Jalankan (Development)
-```bash
 python app.py
-# atau
-start.bat
 ```
-Akses: **http://localhost:5000**
 
-### 4. Jalankan (Production)
+Aplikasi berjalan di **http://127.0.0.1:5050** (database SQLite `data/bridge.db` beserta 75 aset jembatan, 112 inspeksi, 112 risk register, dan 25 paket pemeliharaan akan **terbentuk dan terisi otomatis** saat pertama kali dijalankan).
+
+### Menjalankan dengan Docker
 ```bash
-gunicorn -w 4 -b 0.0.0.0:5000 app:app
+docker build -t ibme-v2 .
+docker run -p 5000:5000 -e SECRET_KEY="ganti-dengan-kunci-rahasia-anda" ibme-v2
 ```
 
----
-
-## Akun Default
-
-| Username | Password | Role | Akses |
-|----------|----------|------|-------|
-| `admin` | `admin123` | Admin | Penuh - termasuk manajemen user & settings |
-| `pemeriksa` | `periksa123` | Inspector | Input inspeksi + semua halaman view |
-| `viewer` | `viewer123` | Viewer | View-only, tanpa form inspeksi |
-
-> **Penting:** Ganti password default setelah pertama login via Settings → Password.
+### Deploy Online (Render / Railway)
+Repository ini sudah siap di-deploy langsung menggunakan `Dockerfile` atau perintah start:
+- **Build Command:** `pip install -r requirements.txt`
+- **Start Command:** `gunicorn -w 2 -b 0.0.0.0:$PORT --timeout 120 app:app`
+- **Environment Variable:** `SECRET_KEY` (isi string acak yang kuat)
 
 ---
 
-## Modul Aplikasi
+## Akun Demo (Tersedia Tombol Isi Cepat 1-Klik di Halaman Login)
 
-| URL | Modul | Deskripsi |
-|-----|-------|-----------|
-| `/dashboard` | Dashboard KPI | Peta jembatan, statistik kondisi, radar chart 6D, AI priority action |
-| `/database` | Database & Dokumen | Knowledge base, dokumen teknis, pencarian |
-| `/inspeksi` | Inspeksi & Form | Form inspeksi digital, log inspeksi, tab pemeliharaan |
-| `/bim` | BIM & 3D Viewer | Autodesk Forge Viewer + Three.js fallback, WBS binding, TLS simulation |
-| `/drone-route` | Drone Route Planning | Leaflet map, waypoint otomatis, GSD kalkulasi |
-| `/laser-scanner` | Laser Scanner TLS | Simulasi scan, animasi point cloud, tabel deviasi |
-| `/ai-decision` | AI Decision Support | Matriks prioritas 2×2, radar chart, top-10 risiko |
-| `/risk-register` | Risk Register | Tabel risiko, filter, update status, detail S/P/I |
-| `/laporan` | Laporan | Print-ready report, export Excel (.xlsx) |
-| `/settings` | Settings (Admin) | Manajemen user, ganti password, production checklist |
+| Peran | Username | Password |
+| :--- | :--- | :--- |
+| Administrator | `admin` | `admin123` |
+| Pemeriksa / Inspector | `pemeriksa` | `periksa123` |
+| Viewer | `viewer` | `viewer123` |
 
 ---
 
-## Arsitektur Data Flow
-
-```
-Form Inspeksi
-    │
-    ▼
-Kalkulasi NK (Nilai Kondisi 0-4)
-    │
-    ├── Risk Register (auto-insert, sort by risk_score)
-    │       └── AI Priority Action Plan (dashboard)
-    │
-    ├── kondisi_global jembatan (update otomatis)
-    │
-    └── Radar Chart 6 Dimensi (dashboard real-time)
-            └── BIM Color Override (NK → warna elemen)
-```
-
----
-
-## Struktur Folder
-
-```
-bridge-maintenance/
-├── app.py                  # Entry point Flask
-├── database.py             # Schema SQLite + seed data
-├── extensions.py           # Flask-Limiter
-├── requirements.txt
-├── .env.example
-├── start.bat               # One-click run (Windows)
-├── seed_demo.py            # Seed data demo realistis
-├── aps_upload.py           # Helper upload RVT ke APS
-├── data/
-│   ├── bridge.db           # SQLite database
-│   └── bridge_elements.json
-├── routes/
-│   ├── auth.py             # Login/logout
-│   ├── dashboard.py        # Dashboard + login_required + role_required
-│   ├── inspeksi.py         # Form inspeksi + risk register API
-│   ├── bim.py              # BIM viewer page
-│   ├── forge.py            # Autodesk Forge OAuth + token API
-│   ├── pages.py            # Risk register, AI decision, laporan, drone, laser
-│   ├── settings.py         # Settings + user management
-│   ├── database_module.py  # Database & dokumen
-│   └── pemeliharaan.py     # Log pemeliharaan
-├── templates/              # Jinja2 HTML templates
-└── static/
-    └── uploads/            # Foto kerusakan (auto-created)
-```
-
----
-
-## Role & Hak Akses
-
-| Fitur | Admin | Inspector | Viewer |
-|-------|:-----:|:---------:|:------:|
-| Dashboard, BIM, Laporan, AI | ✅ | ✅ | ✅ |
-| Input Inspeksi & Pemeliharaan | ✅ | ✅ | ❌ |
-| Settings & Manajemen User | ✅ | ❌ | ❌ |
-
----
-
-## BIM Viewer - Autodesk Forge
-
-**Mode otomatis** (butuh APS credentials di .env):
-```
-FORGE_CLIENT_ID=...
-FORGE_CLIENT_SECRET=...
-```
-
-**Mode manual** (untuk demo):
-1. Buka model di Autodesk Viewer (viewer.autodesk.com)
-2. Gunakan bookmarklet "BrIMMS Token" → token otomatis disalin
-3. Paste di BIM Viewer → "Muat Autodesk BIM"
-
-Atau klik **"Buka BIM Viewer"** untuk buka model di tab baru tanpa token.
-
----
-
-## API Endpoints Utama
-
-| Method | Endpoint | Deskripsi |
-|--------|----------|-----------|
-| GET | `/api/dashboard/radar` | Data radar chart 6 dimensi |
-| GET | `/api/dashboard/charts` | Trend inspeksi, distribusi risk, distribusi NK |
-| POST | `/api/inspeksi` | Submit inspeksi baru |
-| GET | `/api/inspeksi/list` | List inspeksi per jembatan |
-| GET | `/api/bim/{jid}/kondisi` | Kondisi WBS per elemen |
-| GET | `/api/laporan/{jid}` | Data laporan jembatan |
-| GET | `/api/laporan/{jid}/export` | Export Excel (.xlsx) |
-| POST | `/api/drone-route/generate` | Generate waypoints drone |
-| GET | `/api/laser-scanner/{jid}/scan` | Simulasi TLS scan |
-| GET | `/api/forge/token` | Get APS access token |
-
----
-
-## Deployment VPS (Ubuntu/Debian)
-
-```bash
-# 1. Setup
-sudo apt update && sudo apt install python3-pip nginx -y
-pip install -r requirements.txt
-cp .env.example .env && nano .env   # set SECRET_KEY
-
-# 2. Gunicorn sebagai service
-gunicorn -w 4 -b 127.0.0.1:5000 app:app --daemon
-
-# 3. Nginx reverse proxy
-# /etc/nginx/sites-available/brimms:
-#   server {
-#     listen 80;
-#     server_name yourdomain.com;
-#     location / { proxy_pass http://127.0.0.1:5000; }
-#     location /static { alias /path/to/bridge-maintenance/static; }
-#   }
-
-# 4. SSL (opsional)
-sudo certbot --nginx -d yourdomain.com
-```
-
-**Deploy dengan Docker (VPS Hostinger dkk.):** lihat `PETUNJUK-DEPLOY-HOSTINGER-VPS.txt` -
-tinggal `docker compose up -d --build`, sudah termasuk gunicorn di dalam image.
-
----
-
-## Tech Stack
-
-- **Backend**: Python 3.x · Flask · SQLite · Gunicorn
-- **Frontend**: Vanilla JS · Chart.js · Leaflet.js · Three.js · Font Awesome
-- **BIM**: Autodesk Platform Services (APS/Forge) Viewer SDK v7
-- **Auth**: Werkzeug password hashing · Flask-Session · Flask-Limiter
-- **Export**: openpyxl (Excel)
+## Catatan Kerahasiaan & Anonimisasi
+Seluruh data jembatan dalam repository ini telah **dianonimisasi** menjadi koridor virtual (*Koridor Tol Alpha*). Dokumen referensi PDF internal (`docs/reference/`) dan variabel rahasia (`.env`) dikecualikan melalui `.gitignore`.

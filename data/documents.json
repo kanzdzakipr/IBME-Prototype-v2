@@ -1,102 +1,1024 @@
 [
   {
-    "id": 1,
-    "judul": "Kebijakan Pemeliharaan Jalan dan Jembatan",
+    "judul": "[UTAMA DISERTASI · IBME-POL-00] Kebijakan Utama Disertasi IBME 2.0 — Matriks Sinkronisasi Pedoman, SOP, SMK3/SMKK & SMM Berbasis Standar BMS",
     "kategori": "Kebijakan",
-    "sumber": "Kementerian PUPR",
+    "sumber": "Disertasi IBME — Fakultas Teknik Universitas Indonesia",
+    "tahun": 2025,
+    "deskripsi": "Dokumen induk yang menyatukan 4 pilar produk disertasi (Pedoman WBS, SOP, SMK3/SMKK, SMM) dengan 70 regulasi nasional & BUJT sebagai referensi utama AI & tata kelola Web IBME 2.0.",
+    "url": "/bms/policy-doc/ibme-pol-00/download",
+    "tags": [
+      "Tier-1 Disertasi",
+      "Kebijakan Induk",
+      "Rev. 2025",
+      "IBME 2.0"
+    ]
+  },
+  {
+    "judul": "[UTAMA DISERTASI · IBME-PED-01] Buku Pedoman Pelaksanaan Pemeliharaan & Perawatan Komponen Struktur Atas Jembatan Beton Berbasis WBS (Rev. 2025)",
+    "kategori": "Pedoman",
+    "sumber": "Disertasi IBME — FT Universitas Indonesia (Update 2025)",
+    "tahun": 2025,
+    "deskripsi": "Pedoman teknis berbasis WBS untuk Jalan Pendekat, Bangunan Atas (Gelagar, Lantai, Siar Muai, Bearing) dan Perlengkapan — diperbarui dengan 01/P/BM/2022, 005-02/03/P/BM/2011, 018/BM/2011, 020/BM/2009, SKh-2.10.b, Pd T-02-2004-B, SHMS & BIM.",
+    "url": "/bms/policy-doc/ibme-ped-01/download",
+    "tags": [
+      "Tier-1 Disertasi",
+      "Pedoman WBS (Struktur Atas)",
+      "Rev. 2025",
+      "IBME 2.0"
+    ]
+  },
+  {
+    "judul": "[UTAMA DISERTASI · IBME-PED-02] Buku Pedoman Pelaksanaan Pemeliharaan & Perawatan Komponen Struktur Bawah Jembatan Beton Berbasis WBS (Rev. 2025)",
+    "kategori": "Pedoman",
+    "sumber": "Disertasi IBME — FT Universitas Indonesia (Update 2025)",
+    "tahun": 2025,
+    "deskripsi": "Pedoman teknis berbasis WBS untuk Bangunan Bawah (Fondasi, Abutment, Pilar, Balok Penahan Gempa), Oprit, Aliran Sungai & Gorong-Gorong — diperbarui dengan standar scour, batimetri 200 m, PIT/PDA & Divisi 10.b.",
+    "url": "/bms/policy-doc/ibme-ped-02/download",
+    "tags": [
+      "Tier-1 Disertasi",
+      "Pedoman WBS (Struktur Bawah)",
+      "Rev. 2025",
+      "IBME 2.0"
+    ]
+  },
+  {
+    "judul": "[UTAMA DISERTASI · IBME-SOP-01] SOP Proses Bisnis (10+1 Fase BMS termasuk Darurat) & Rekap 133 SOP Komponen WBS (1.330 Lembar SOP Rev. 2025)",
+    "kategori": "SOP",
+    "sumber": "Disertasi IBME — FT Universitas Indonesia (Update 2025)",
+    "tahun": 2025,
+    "deskripsi": "Alur kerja swimlane lintas peran (Deputi, Supervisor, Ketua/Anggota Tim Inspektur, Pihak Ketiga) untuk 10 aktivitas inti + Aktivitas 11 Penanganan Darurat, dilengkapi pemutakhiran Dasar Hukum pada seluruh 133 file SOP Komponen (1.330 sheet).",
+    "url": "/bms/policy-doc/ibme-sop-01/download",
+    "tags": [
+      "Tier-1 Disertasi",
+      "SOP Proses Bisnis & 133 Komponen",
+      "Rev. 2025",
+      "IBME 2.0"
+    ]
+  },
+  {
+    "judul": "[UTAMA DISERTASI · LAMPIRAN IBME-SOP-01] Rekapitulasi 133 SOP Komponen Jembatan Berbasis WBS (1.330 Sheet Rev. 2025)",
+    "kategori": "SOP",
+    "sumber": "Disertasi IBME — FT Universitas Indonesia (Update 2025)",
+    "tahun": 2025,
+    "deskripsi": "Lampiran kerja Excel (Rev. 2.0 / 2025) yang terintegrasi penuh dengan IBME-SOP-01 dan aplikasi Web IBME 2.0.",
+    "url": "/bms/policy-doc/ibme-sop-rekap/download",
+    "tags": [
+      "Tier-1 Disertasi",
+      "SOP Proses Bisnis & 133 Komponen",
+      "Excel Kerja",
+      "Rev. 2025"
+    ]
+  },
+  {
+    "judul": "[UTAMA DISERTASI · IBME-SMKK-01] Pedoman Terpadu SMK3/SMKK & Safety Plan IBPRP Jembatan Beton — Integrasi Safety Plan, Resource & 9 Komponen Safety Cost (Rev. 2025)",
+    "kategori": "SMK3",
+    "sumber": "Disertasi IBME — FT Universitas Indonesia (Update 2025)",
+    "tahun": 2025,
+    "deskripsi": "Kebijakan keselamatan konstruksi terpadu berbasis 5 Elemen & Sublampiran A–K Permen PUPR No. 10/2021, 207/KPTS/2016 (RMLLP Jalan Tol), SK-162/KPTS/2010, dan 177/KPTS/2014 — mencakup IBPRP WBS + bahaya kritis Water Jet 35.000 kPa, Jacking, Confined Space, Prategang, Scour, UAV/TLS & SHMS.",
+    "url": "/bms/policy-doc/ibme-smkk-01/download",
+    "tags": [
+      "Tier-1 Disertasi",
+      "SMK3 / SMKK (Plan, Resource & Cost)",
+      "Rev. 2025",
+      "IBME 2.0"
+    ]
+  },
+  {
+    "judul": "[UTAMA DISERTASI · LAMPIRAN IBME-SMKK-01] Produk Safety Plan IBPRP, Saspro, IBPRP BMS 2025 & Matriks Resource-Cost SMKK (Rev. 2025)",
+    "kategori": "SMK3",
+    "sumber": "Disertasi IBME — FT Universitas Indonesia (Update 2025)",
+    "tahun": 2025,
+    "deskripsi": "Lampiran kerja Excel (Rev. 2.0 / 2025) yang terintegrasi penuh dengan IBME-SMKK-01 dan aplikasi Web IBME 2.0.",
+    "url": "/bms/policy-doc/ibme-smkk-xlsx/download",
+    "tags": [
+      "Tier-1 Disertasi",
+      "SMK3 / SMKK (Plan, Resource & Cost)",
+      "Excel Kerja",
+      "Rev. 2025"
+    ]
+  },
+  {
+    "judul": "[UTAMA DISERTASI · IBME-SMM-01] Manual Sistem Manajemen Mutu (SMM) Pemeliharaan & Perawatan Jembatan Beton Berbasis WBS & ISO 9001:2015 (Rev. 2025)",
+    "kategori": "SMM",
+    "sumber": "Disertasi IBME — FT Universitas Indonesia (Update 2025)",
+    "tahun": 2025,
+    "deskripsi": "Manual Mutu lengkap (Kebijakan Mutu, Sasaran Mutu, Struktur Organisasi, Bagan Alir, Prosedur Tugas/Tanggung Jawab, Instruksi Kerja, Daftar Simak/Checklist & Rekaman Mutu) yang dimutakhirkan dengan ISO 9001:2015, RMPK/Program Mutu Permen PUPR 10/2021, SLA Divisi 10.b & Audit Trail Digital IBME 2.0.",
+    "url": "/bms/policy-doc/ibme-smm-01/download",
+    "tags": [
+      "Tier-1 Disertasi",
+      "SMM (ISO 9001:2015 & QC)",
+      "Rev. 2025",
+      "IBME 2.0"
+    ]
+  },
+  {
+    "judul": "[Pedoman 01/P/BM/2022] Pedoman Pemeriksaan Jembatan No. 01/P/BM/2022 (Inventarisasi, Detail S-R-K-F-P, Rutin & Khusus NDT/DT)",
+    "kategori": "Pedoman",
+    "sumber": "Ditjen Bina Marga, Kementerian PUPR (0. Acuan Regulasi)",
     "tahun": 2022,
-    "deskripsi": "Kebijakan nasional terkait pemeliharaan infrastruktur jalan dan jembatan di Indonesia.",
-    "url": "https://59509f9c-85d0-471c-93ae-1d19a460c198.filesusr.com/ugd/61560a_916a5309af894f39a527df90c1a6c471.pdf",
-    "tags": ["kebijakan", "pemeliharaan", "PUPR"]
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional · Fase BMS: Pemeriksaan (42241.6 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeriksaan",
+      "Tier 2 — Acuan Regulasi Nasional",
+      "Pedoman 01/P/BM/2022"
+    ]
   },
   {
-    "id": 2,
-    "judul": "Kebijakan Manajemen Aset Infrastruktur",
-    "kategori": "Kebijakan",
-    "sumber": "Kementerian PUPR",
+    "judul": "[Pedoman 005-02/P/BM/2011] Pedoman Pemeliharaan Rutin Jembatan No. 005-02/P/BM/2011 (Pembersihan, Drainase 4 Bln, Radius 3 m, Cat Alkyd)",
+    "kategori": "Pedoman",
+    "sumber": "Ditjen Bina Marga, Kementerian PU (0. Acuan Regulasi)",
+    "tahun": 2011,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional · Fase BMS: Pemeliharaan Rutin (316.0 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Rutin",
+      "Tier 2 — Acuan Regulasi Nasional",
+      "Pedoman 005-02/P/BM/2011"
+    ]
+  },
+  {
+    "judul": "[Pedoman 005-03/P/BM/2011] Pedoman Pemeliharaan Berkala Jembatan No. 005-03/P/BM/2011 (Cat 4 Lapis ≥150 μm, Water Jet 35.000 kPa, Bearing)",
+    "kategori": "Pedoman",
+    "sumber": "Ditjen Bina Marga, Kementerian PU (0. Acuan Regulasi)",
+    "tahun": 2011,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional · Fase BMS: Pemeliharaan Berkala (244.2 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Berkala",
+      "Tier 2 — Acuan Regulasi Nasional",
+      "Pedoman 005-03/P/BM/2011"
+    ]
+  },
+  {
+    "judul": "[SKh-2.10.b (Divisi 10.b)] Spesifikasi Khusus Divisi 10.b — Pemeliharaan Kinerja Jembatan (Indikator Kinerja & SLA 7/14/28 Hari, Epoksi 3 kg/cm²)",
+    "kategori": "SMM",
+    "sumber": "Ditjen Bina Marga, Kementerian PUPR (0. Acuan Regulasi)",
+    "tahun": 2017,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional · Fase BMS: Pemeliharaan Rutin (426.7 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Rutin",
+      "Tier 2 — Acuan Regulasi Nasional",
+      "SKh-2.10.b (Divisi 10.b)"
+    ]
+  },
+  {
+    "judul": "[Permen PUPR 10/2021] Peraturan Menteri PUPR No. 10 Tahun 2021 tentang Pedoman Sistem Manajemen Keselamatan Konstruksi (SMKK — Sublampiran A–K)",
+    "kategori": "SMK3",
+    "sumber": "Kementerian PUPR (0. Acuan Regulasi)",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional · Fase BMS: Darurat & K3/Lalin (10556.7 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Darurat & K3/Lalin",
+      "Tier 2 — Acuan Regulasi Nasional",
+      "Permen PUPR 10/2021"
+    ]
+  },
+  {
+    "judul": "[SE 16.1/SE/Db/2020] Spesifikasi Umum 2018 untuk Pekerjaan Konstruksi Jalan dan Jembatan (Revisi 2)",
+    "kategori": "Pedoman",
+    "sumber": "Ditjen Bina Marga, Kementerian PUPR (0. Acuan Regulasi)",
     "tahun": 2020,
-    "deskripsi": "Panduan manajemen aset infrastruktur berbasis siklus hidup.",
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional · Fase BMS: Pemeliharaan Berkala (14453.4 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
     "url": "#",
-    "tags": ["aset", "manajemen", "infrastruktur"]
+    "tags": [
+      "Pemeliharaan Berkala",
+      "Tier 2 — Acuan Regulasi Nasional",
+      "SE 16.1/SE/Db/2020"
+    ]
   },
   {
-    "id": 3,
-    "judul": "ISO 55001: Asset Management System",
+    "judul": "[Modul 2 BPSDM 2015] Diklat Pemeliharaan Jembatan II — Modul 2: Perbaikan Kerusakan Berdasarkan Bahan (Beton 201–206, Baja & Kayu)",
     "kategori": "Pedoman",
-    "sumber": "ISO",
-    "tahun": 2014,
-    "deskripsi": "Standar internasional sistem manajemen aset.",
+    "sumber": "BPSDM Kementerian PUPR (0. Acuan Regulasi)",
+    "tahun": 2015,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional · Fase BMS: Rehabilitasi (669.7 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
     "url": "#",
-    "tags": ["ISO", "aset", "standar"]
+    "tags": [
+      "Rehabilitasi",
+      "Tier 2 — Acuan Regulasi Nasional",
+      "Modul 2 BPSDM 2015"
+    ]
   },
   {
-    "id": 4,
-    "judul": "Pedoman Teknis Pemeliharaan Jembatan",
+    "judul": "[AASHTO LRFD Bridge Design] AASHTO LRFD Bridge Design Specifications",
     "kategori": "Pedoman",
-    "sumber": "Bina Marga",
+    "sumber": "AASHTO",
+    "tahun": 2020,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Rehabilitasi (26725.7 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Rehabilitasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "AASHTO LRFD Bridge Design"
+    ]
+  },
+  {
+    "judul": "[Buku Saku 1 BMS 2021] Buku Saku 1 _ Penjelasan Umum Prosedur Pemeriksaan Jembatan - Penjelasan Pedoman Pemeriksaan Jembatan 2021",
+    "kategori": "SOP",
+    "sumber": "Ditjen Bina Marga / PUPR",
     "tahun": 2021,
-    "deskripsi": "Pedoman teknis pelaksanaan pemeliharaan jembatan beton nasional.",
-    "url": "https://862930fa-b53e-44d9-baaf-f4dacd707060.filesusr.com/ugd/609905_778d14d255394b8fbf6b8570e4862ccf.pdf",
-    "tags": ["pedoman", "teknis", "jembatan"]
-  },
-  {
-    "id": 5,
-    "judul": "SOP Pemeliharaan Jembatan Beton",
-    "kategori": "SOP",
-    "sumber": "BrIMMS",
-    "tahun": 2024,
-    "deskripsi": "Prosedur penyelenggaraan pemeliharaan dan perawatan jembatan beton. Mencakup tugas dan tanggung jawab organisasi proyek.",
-    "url": "https://59509f9c-85d0-471c-93ae-1d19a460c198.filesusr.com/ugd/61560a_916a5309af894f39a527df90c1a6c471.pdf",
-    "tags": ["SOP", "prosedur", "pemeliharaan"]
-  },
-  {
-    "id": 6,
-    "judul": "Instruksi Kerja Pemeliharaan Jembatan",
-    "kategori": "SOP",
-    "sumber": "BrIMMS",
-    "tahun": 2024,
-    "deskripsi": "Instruksi kerja sistematis berdasarkan prosedur yang telah ditetapkan untuk pemeliharaan jembatan.",
-    "url": "https://59509f9c-85d0-471c-93ae-1d19a460c198.filesusr.com/ugd/61560a_c3f0739877af45289a7f070746dbbcdd.pdf",
-    "tags": ["instruksi", "kerja", "prosedur"]
-  },
-  {
-    "id": 7,
-    "judul": "Data Kerusakan Jembatan (PUPR 2021)",
-    "kategori": "Pedoman",
-    "sumber": "PUPR",
-    "tahun": 2021,
-    "deskripsi": "Data referensi kerusakan jembatan nasional dan kriteria penanganan berdasarkan Nilai Kondisi (NK 0-4).",
-    "url": "https://59509f9c-85d0-471c-93ae-1d19a460c198.filesusr.com/ugd/61560a_a6c250f7dd684e009df9d9c43eebb037.pdf",
-    "tags": ["kerusakan", "data", "kondisi", "NK"]
-  },
-  {
-    "id": 8,
-    "judul": "Checklist Inspeksi Jembatan",
-    "kategori": "SOP",
-    "sumber": "BrIMMS",
-    "tahun": 2024,
-    "deskripsi": "Dokumen checklist lengkap untuk seluruh kegiatan inspeksi jembatan beton.",
-    "url": "https://59509f9c-85d0-471c-93ae-1d19a460c198.filesusr.com/ugd/61560a_aec3b961ce9449008a276f10e5478999.pdf",
-    "tags": ["checklist", "inspeksi", "form"]
-  },
-  {
-    "id": 9,
-    "judul": "Manual Mutu Sistem Pemeliharaan Jembatan",
-    "kategori": "Pedoman",
-    "sumber": "BrIMMS",
-    "tahun": 2024,
-    "deskripsi": "Manual mutu yang mencakup kebijakan, sasaran, SOP, instruksi kerja, dan rekaman mutu sistem pemeliharaan.",
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeriksaan (6007.5 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
     "url": "#",
-    "tags": ["mutu", "manual", "SMM"]
+    "tags": [
+      "Pemeriksaan",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "Buku Saku 1 BMS 2021"
+    ]
   },
   {
-    "id": 10,
-    "judul": "Panduan BIM untuk Pemeliharaan Infrastruktur",
+    "judul": "[Buku Saku 2 BMS 2021] Buku Saku 2 _ Elemen-Elemen Jembatan - Penjelasan Pedoman Pemeriksaan Jembatan 2021",
+    "kategori": "Pedoman",
+    "sumber": "Ditjen Bina Marga / PUPR",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeriksaan (8646.3 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeriksaan",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "Buku Saku 2 BMS 2021"
+    ]
+  },
+  {
+    "judul": "[207.KPTS.2016] Ketentuan Pengaturan Lalu Lintas di Daerah Pekerjaan",
+    "kategori": "SMK3",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Darurat & K3/Lalin (18888.3 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Darurat & K3/Lalin",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "207.KPTS.2016"
+    ]
+  },
+  {
+    "judul": "[SK-42.KPTS.2011] Ketentuan pengaturan Lalulintas di Daerah Pekerjaan",
+    "kategori": "SMK3",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Darurat & K3/Lalin (957.0 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Darurat & K3/Lalin",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SK-42.KPTS.2011"
+    ]
+  },
+  {
+    "judul": "[01.SE-DIR.2015] Kriteria Desain Pelebaran Perkerasan Jalan Tol",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Rehabilitasi (3451.0 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Rehabilitasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "01.SE-DIR.2015"
+    ]
+  },
+  {
+    "judul": "[01-SE-DIR-2015] Kriteria Desain Perkerasan Pelebaran Jalan Tol",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2015,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Rehabilitasi (3451.0 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Rehabilitasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "01-SE-DIR-2015"
+    ]
+  },
+  {
+    "judul": "[SK-16.KPTS.2011] Manual Inspeksi Pemeliharaan Jalan Tol",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeriksaan (4661.7 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeriksaan",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SK-16.KPTS.2011"
+    ]
+  },
+  {
+    "judul": "[SK-162.KPTS.2010] Manual Sistem Manajemen Keselamatan Kesehatan Kerja (SMK3) serta Pedoman keselamatan dan Kesehatan Kerja Perusahaan Proyek Konstruksi",
+    "kategori": "SMK3",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Darurat & K3/Lalin (3406.2 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Darurat & K3/Lalin",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SK-162.KPTS.2010"
+    ]
+  },
+  {
+    "judul": "[10SE-DIR] Mekanisme Pelaporan Evaluasi dan Pengecekan Pemenuhan Standar Pelayanan Minimal Jalan Tol di Grup Pengelola Jalan Tol (BUJT)",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2025,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Berkala (1971.9 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Berkala",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "10SE-DIR"
+    ]
+  },
+  {
+    "judul": "[SE Dirjen BM No. 06/SE/Db/2021] Panduan Praktis Perencanaan Teknis Jembatan",
+    "kategori": "Pedoman",
+    "sumber": "Ditjen Bina Marga / PUPR",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Rehabilitasi (1848.9 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Rehabilitasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SE Dirjen BM No. 06/SE/Db/2021"
+    ]
+  },
+  {
+    "judul": "[14.SE.M.2019] Pedoman Bahan Konstruksi Bangunan dan Rekayasa Sipil Cara ujilendutan permukaan jalan dengan Falling Weight Deflectometer (FWD)",
+    "kategori": "Pedoman",
+    "sumber": "Ditjen Bina Marga / PUPR",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeriksaan (681.1 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeriksaan",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "14.SE.M.2019"
+    ]
+  },
+  {
+    "judul": "[SK131-KPTS-2026] Pedoman Kontrak Manajemen Layanan Preservasi Jalan Tol",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Berkala (3391.1 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Berkala",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SK131-KPTS-2026"
+    ]
+  },
+  {
+    "judul": "[SK-78.KPTS.2018] Pedoman Pelaksanaan Parenting Visit Bidang Pemeliharaan",
+    "kategori": "Kebijakan",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Tata Kelola Preservasi (5278.5 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Tata Kelola Preservasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SK-78.KPTS.2018"
+    ]
+  },
+  {
+    "judul": "[SK-088.KPTS.1999] Pedoman Pemeliharaan Perkerasan Pekerjaan Jalan Tol",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Berkala (3280.6 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Berkala",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SK-088.KPTS.1999"
+    ]
+  },
+  {
+    "judul": "[Pedoman BUJT KPTS 239 (Drainase)] Pedoman Pemeriksaan Drainase Jalan di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeriksaan (5936.4 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeriksaan",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "Pedoman BUJT KPTS 239 (Drainase)"
+    ]
+  },
+  {
+    "judul": "[Pedoman BUJT No. 159/KPTS/2022] Pedoman Pemeriksaan Jembatan di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2022,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeriksaan (11080.7 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeriksaan",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "Pedoman BUJT No. 159/KPTS/2022"
+    ]
+  },
+  {
+    "judul": "[Pedoman BUJT KPTS 175/2023 (Lereng)] Pedoman Pemeriksaan Lereng Jalan di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2023,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeriksaan (14392.7 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeriksaan",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "Pedoman BUJT KPTS 175/2023 (Lereng)"
+    ]
+  },
+  {
+    "judul": "[SK-090.KPTS.1999] Pedoman Penanganan Pemeliharaan Jalan Tol",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Berkala (3571.2 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Berkala",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SK-090.KPTS.1999"
+    ]
+  },
+  {
+    "judul": "[SK-091.KPTS.1999] Pedoman pengukuran Kinerja Perkerasan Jalan Tol",
+    "kategori": "SMM",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Berkala (622.5 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Berkala",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SK-091.KPTS.1999"
+    ]
+  },
+  {
+    "judul": "[SK-182.KPTS.2011] Pedoman Penyusunan Harga Perkiraan Sendiri Pekerjaan Pemeliharaan Jalan Tol di Lingkungan Perusahaan",
+    "kategori": "Kebijakan",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Tata Kelola Preservasi (3026.5 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Tata Kelola Preservasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SK-182.KPTS.2011"
+    ]
+  },
+  {
+    "judul": "[REF-2021] Pedoman Penyusunan Harga Satuan Pekerjaan Scrapping Filling dan Rekonstruksi di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Rehabilitasi (20116.1 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Rehabilitasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "REF-2021"
+    ]
+  },
+  {
+    "judul": "[Permen PUPR No. 8 Tahun 2023] Pedoman Penyusunan Perkiraan Biaya Pekerjaan Konstruksi Bidang Pekerjaan Umum dan Perumahan Rakyat",
     "kategori": "Lainnya",
     "sumber": "Kementerian PUPR",
     "tahun": 2023,
-    "deskripsi": "Panduan implementasi Building Information Modeling (BIM) untuk kegiatan pemeliharaan infrastruktur jembatan.",
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Biaya & HPS (16089.9 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
     "url": "#",
-    "tags": ["BIM", "digital", "teknologi"]
+    "tags": [
+      "Biaya & HPS",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "Permen PUPR No. 8 Tahun 2023"
+    ]
+  },
+  {
+    "judul": "[SE Menteri PUPR No. 24/SE/M/2015] Pedoman Perencanaan Sistem Monitoring Kesehatan Struktur Jembatan",
+    "kategori": "Kebijakan",
+    "sumber": "Kementerian PUPR / Bina Marga",
+    "tahun": 2015,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: SHMS, BIM & WIM (1807.6 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "SHMS, BIM & WIM",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SE Menteri PUPR No. 24/SE/M/2015"
+    ]
+  },
+  {
+    "judul": "[Pd T-02-2004-B] Pedoman Perkuatan Struktur Atas Jembatan Pelat Berongga dengan Metode Prategang Eksternal",
+    "kategori": "Pedoman",
+    "sumber": "Ditjen Bina Marga / PUPR",
+    "tahun": 2004,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Rehabilitasi (2083.8 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Rehabilitasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "Pd T-02-2004-B"
+    ]
+  },
+  {
+    "judul": "[KPTS-2026] Pedoman Preservasi Perkerasan di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2026,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Berkala (8874.5 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Berkala",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "KPTS-2026"
+    ]
+  },
+  {
+    "judul": "[122.KPTS.2022] Pedoman Sistem Informasi Layanan Preservasi di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Berkala (11703.5 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Berkala",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "122.KPTS.2022"
+    ]
+  },
+  {
+    "judul": "[SE-13.SE-DIR.2016] Pelaksanaan Inspeksi Jalan Tol Seluruh Cabang dan Anak Perusahaan Jalan Tol",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeriksaan (409.8 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeriksaan",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SE-13.SE-DIR.2016"
+    ]
+  },
+  {
+    "judul": "[018.BM.2011] Pemeliharaan Jembatan Box Girder Beton",
+    "kategori": "Pedoman",
+    "sumber": "Ditjen Bina Marga / PUPR",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Berkala (3616.5 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Berkala",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "018.BM.2011"
+    ]
+  },
+  {
+    "judul": "[017.B.2011] Pemeliharaan Jembatan Pelengkung Baja",
+    "kategori": "Pedoman",
+    "sumber": "Ditjen Bina Marga / PUPR",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Berkala (2113.6 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Berkala",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "017.B.2011"
+    ]
+  },
+  {
+    "judul": "[SE-13.SE-DIR.2015] Penerapan peraturan Mentri Pekerjaan Umum Republik Indonesia tentang Pelayanan Minimal Jalan Tol",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Berkala (698.5 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Berkala",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SE-13.SE-DIR.2015"
+    ]
+  },
+  {
+    "judul": "[18-SE-DIR-2011] Pengelolaan Sampah di Jalan Tol",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2011,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Rutin (1218.1 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Rutin",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "18-SE-DIR-2011"
+    ]
+  },
+  {
+    "judul": "[Pd. 15-2018-B] Pengukuran Beban Kendaraan dengan Weight In Motion (WIM) Bridge",
+    "kategori": "Kebijakan",
+    "sumber": "Kementerian PUPR / Bina Marga",
+    "tahun": 2018,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: SHMS, BIM & WIM (1063.6 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "SHMS, BIM & WIM",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "Pd. 15-2018-B"
+    ]
+  },
+  {
+    "judul": "[SE Dirjen BM No. 13/SE/Db/2021] Penyampaian Surat Edaran Direktur Jendral Bina Marga Nomor13_SE_Db_2021 tentang Manual Manajemen Proyek KPBU-AP Preservasi Jalan",
+    "kategori": "Kebijakan",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Tata Kelola Preservasi (3276.0 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Tata Kelola Preservasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SE Dirjen BM No. 13/SE/Db/2021"
+    ]
+  },
+  {
+    "judul": "[RSNI T-12-2004] Perencanaan Struktur Beton Untuk Jembatan",
+    "kategori": "Pedoman",
+    "sumber": "Ditjen Bina Marga / PUPR",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Rehabilitasi (1385.2 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Rehabilitasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "RSNI T-12-2004"
+    ]
+  },
+  {
+    "judul": "[04-SE-DIR-2015] Peringatan Bahaya Angin Kencang dan Hujan Angin Pada Seluruh Ruas Jalan Tol",
+    "kategori": "SMK3",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2015,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Darurat & K3/Lalin (93.6 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Darurat & K3/Lalin",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "04-SE-DIR-2015"
+    ]
+  },
+  {
+    "judul": "[Pedoman BUJT KPTS 238/2024 (Rev. 159/KPTS/2022)] Perubahan Atas Keputusan Direksi Nomor 159_KPTS_2024 Tentang Pedoman Pemeriksaan Jembatan di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2024,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeriksaan (6929.2 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeriksaan",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "Pedoman BUJT KPTS 238/2024 (Rev. 159/KPTS/2022)"
+    ]
+  },
+  {
+    "judul": "[SK-105.KPTS.2015] Perubahan atas keputusan Direksi Korporasi BUJT Jalan Tol Nomor_ 177_KPTS_2014 tentang standar prosedur pekerjaan Konstruksi_Rehabilitasi JalanTol",
+    "kategori": "SOP",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2014,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Rehabilitasi (1354.1 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Rehabilitasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SK-105.KPTS.2015"
+    ]
+  },
+  {
+    "judul": "[SK-120.KPTS.2013] Perubahan Keputusan Direksi 182_KPTS_2011 tentang Pedoman Penyusunan HPS Pekerjaan Pemeliharaan Jalan Tol di Lingkungan BUJT",
+    "kategori": "Lainnya",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2011,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Biaya & HPS (2637.1 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Biaya & HPS",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SK-120.KPTS.2013"
+    ]
+  },
+  {
+    "judul": "[KPTS-2014] Perubahan Keputusan Direksi Nomor_ 16_KPTS_2011 Tentang Manual Inspeksi Jalan Tol",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2014,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeriksaan (1510.3 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeriksaan",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "KPTS-2014"
+    ]
+  },
+  {
+    "judul": "[UPR.03.1] Petunjuk Praktis Pemeliharaan Rutin Jalan UPR.03.1 Pemeliharaan Rutin Bangunan Atas Jembatan",
+    "kategori": "Pedoman",
+    "sumber": "Ditjen Bina Marga / PUPR",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Rutin (168.4 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Rutin",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "UPR.03.1"
+    ]
+  },
+  {
+    "judul": "[UPR.03.3] Petunjuk Praktis Pemeliharaan Rutin Jalan UPR.03.3 Bangunan Pelengkap Jembatan",
+    "kategori": "Pedoman",
+    "sumber": "Ditjen Bina Marga / PUPR",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Rutin (112.4 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Rutin",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "UPR.03.3"
+    ]
+  },
+  {
+    "judul": "[No. 020/BM/2009 (Arsip 2019)] Petunjuk Teknis Rehabilitasi Jembatan",
+    "kategori": "Pedoman",
+    "sumber": "Ditjen Bina Marga / PUPR",
+    "tahun": 2009,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Rehabilitasi (710.9 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Rehabilitasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "No. 020/BM/2009 (Arsip 2019)"
+    ]
+  },
+  {
+    "judul": "[SOP.UPM.DJBM-35] Prosedur Pembinaan data dan Sistem Manajemen Informasi Jalan Jembatatan",
+    "kategori": "SOP",
+    "sumber": "Ditjen Bina Marga / PUPR",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Inventarisasi (1127.9 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Inventarisasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SOP.UPM.DJBM-35"
+    ]
+  },
+  {
+    "judul": "[KPTS-2015] Prosedur Penanganan Lubang Pada Jalan Tol di Lingkungan Korporasi BUJT Jalan Tol",
+    "kategori": "SOP",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2015,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Rutin (4995.0 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Rutin",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "KPTS-2015"
+    ]
+  },
+  {
+    "judul": "[SOP.UPM.DJBM-37] Prosedur Pengumpulan dan Pengelolaan data Jalan dan Jembatan Nasional dan Daerah",
+    "kategori": "SOP",
+    "sumber": "Ditjen Bina Marga / PUPR",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Inventarisasi (1202.3 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Inventarisasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SOP.UPM.DJBM-37"
+    ]
+  },
+  {
+    "judul": "[SE-17.SE-DIR.2011] Prosedur Perubahan Desain Konstruksi",
+    "kategori": "SOP",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Rehabilitasi (1271.3 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Rehabilitasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SE-17.SE-DIR.2011"
+    ]
+  },
+  {
+    "judul": "[SOP.UPM.DJBM-73] Prosedur Wewenang data Tanggung Jawab Penyiapan dan Legalitas Perencanaan Teknis Akhir (Detailed Engineering Design_DED) Jembatan",
+    "kategori": "SOP",
+    "sumber": "Ditjen Bina Marga / PUPR",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Rehabilitasi (5324.0 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Rehabilitasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SOP.UPM.DJBM-73"
+    ]
+  },
+  {
+    "judul": "[SE-07.SE-DIR.2017] Referensi Standar Analisis Harga Satuan Pekerjaan Pemeliharaan Periodik dan Rekonstruksi",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Berkala (820.0 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Berkala",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SE-07.SE-DIR.2017"
+    ]
+  },
+  {
+    "judul": "[SK-200.KPTS.2016] Sistem Manajemen Bidang Pemeliharaan Di Bawah Koordinasi Divisi Maintenance",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Berkala (14866.6 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Berkala",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SK-200.KPTS.2016"
+    ]
+  },
+  {
+    "judul": "[SK-104.KPTS.2021] Sistem Manajemen Layanan Pemeliharaan di Lingkungan Grup Pengelola Jalan Tol (BUJT)",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Berkala (9551.1 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Berkala",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SK-104.KPTS.2021"
+    ]
+  },
+  {
+    "judul": "[SK-41.KPTS.2008] Sistem Manajemen Pemeliharaan Jalan Tol",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Berkala (3470.8 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Berkala",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SK-41.KPTS.2008"
+    ]
+  },
+  {
+    "judul": "[PM-76.2021] Sistem Manajemen Transportasi Cerdas di Bidang Lalu Lintas dan angkutan",
+    "kategori": "SMK3",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Darurat & K3/Lalin (5012.9 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Darurat & K3/Lalin",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "PM-76.2021"
+    ]
+  },
+  {
+    "judul": "[SE Dirjen BM No. 06/SE/Db/2019 (Spec Umum Rev.1)] Spesifikasi Umum Bina Marga 2018 Untuk Pekerjaan Konstruksi Jalan dan Jembatan (Revisi 1)",
+    "kategori": "Pedoman",
+    "sumber": "Ditjen Bina Marga / PUPR",
+    "tahun": 2019,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Rehabilitasi (3242.5 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Rehabilitasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SE Dirjen BM No. 06/SE/Db/2019 (Spec Umum Rev.1)"
+    ]
+  },
+  {
+    "judul": "[SE Dirjen BM No. 02/SE/Db/2018 (Spec Umum 2018)] Spesifikasi Umum Bina Marga 2018 Untuk Pekerjaan Konstruksi Jalan dan Jembatan",
+    "kategori": "Pedoman",
+    "sumber": "Ditjen Bina Marga / PUPR",
+    "tahun": 2018,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Rehabilitasi (34951.4 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Rehabilitasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SE Dirjen BM No. 02/SE/Db/2018 (Spec Umum 2018)"
+    ]
+  },
+  {
+    "judul": "[SOP.UPM.DJBM-126 Rev01] Standar Operasional Prosedur Tata Kerja Penilikan Jalan",
+    "kategori": "SOP",
+    "sumber": "Ditjen Bina Marga / PUPR",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeriksaan (6364.9 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeriksaan",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SOP.UPM.DJBM-126 Rev01"
+    ]
+  },
+  {
+    "judul": "[SK-54.KPTS.2011] Standar Penyusunan Database Pemeliharaan Periodik Perkerasan Jalan Tol",
+    "kategori": "Pedoman",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Pemeliharaan Berkala (4257.5 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Pemeliharaan Berkala",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SK-54.KPTS.2011"
+    ]
+  },
+  {
+    "judul": "[12.KPTS.2013] Standar Prosedur Operasional Pengendalian Pelaksanaan Proyek di Lingkungan Perusahaan",
+    "kategori": "SOP",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Tata Kelola Preservasi (4834.6 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Tata Kelola Preservasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "12.KPTS.2013"
+    ]
+  },
+  {
+    "judul": "[KPTS-2014] Standar Prosedur Pekerjaan Konstruksi_Rehabilitasi Jalan Tol Akibat Kondisi Darurat Pengoperasian Jalan Tol di Lingkungan Korporasi BUJT Jalan Tol",
+    "kategori": "SOP",
+    "sumber": "Pedoman Internal BUJT",
+    "tahun": 2014,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Rehabilitasi (4181.5 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Rehabilitasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "KPTS-2014"
+    ]
+  },
+  {
+    "judul": "[SE Dirjen BM No. 11/SE/Db/2021] Surat Edaran No 11_Se_Db_2021 Tentang Penerapan Building Information Modelling Pada Perencanaan Teknis, Konstruksi dan Pemeliharaan Jalan dan Jembatan di Direktorat Jenderal Bina Marga",
+    "kategori": "Pedoman",
+    "sumber": "Ditjen Bina Marga / PUPR",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Rehabilitasi (5490.2 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Rehabilitasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "SE Dirjen BM No. 11/SE/Db/2021"
+    ]
+  },
+  {
+    "judul": "[017.T.BNKT.1990] Tata Cara Pelaksanaan Survai Inventarisasi Jalan dan Jembatan Kota",
+    "kategori": "Pedoman",
+    "sumber": "Ditjen Bina Marga / PUPR",
+    "tahun": 2021,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Inventarisasi (319.1 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Inventarisasi",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "017.T.BNKT.1990"
+    ]
+  },
+  {
+    "judul": "[World Bank HDM-III Vol. I] The Highway Design and Maintenance Standards Model Vol. I",
+    "kategori": "Lainnya",
+    "sumber": "World Bank",
+    "tahun": 1987,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Biaya & HPS (13252.5 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Biaya & HPS",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "World Bank HDM-III Vol. I"
+    ]
+  },
+  {
+    "judul": "[World Bank HDM-III Vol. II] The Highway Design and Maintenance Standards Model Vol. II",
+    "kategori": "Lainnya",
+    "sumber": "World Bank",
+    "tahun": 1989,
+    "deskripsi": "Tier 2 — Acuan Regulasi Nasional & BUJT · Fase BMS: Biaya & HPS (13248.8 KB). Terintegrasi sebagai acuan Tier-2 pendukung Kebijakan Utama Disertasi IBME 2.0.",
+    "url": "#",
+    "tags": [
+      "Biaya & HPS",
+      "Tier 2 — Acuan Regulasi Nasional & BUJT",
+      "World Bank HDM-III Vol. II"
+    ]
   }
 ]

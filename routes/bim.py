@@ -9,7 +9,9 @@ bim_bp = Blueprint('bim', __name__)
 @login_required
 def index():
     db = get_db()
-    jembatan_list = db.execute("SELECT id, nama FROM jembatan ORDER BY nama").fetchall()
+    jembatan_list = db.execute(
+        "SELECT id, nama, kategori_aset, tipe, panjang, lebar FROM jembatan ORDER BY id ASC"
+    ).fetchall()
     db.close()
     bridges_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'data', 'bridge_elements.json')
     with open(bridges_path, encoding='utf-8') as f:

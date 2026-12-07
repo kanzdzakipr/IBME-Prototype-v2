@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block title %}Database & Dokumen{% endblock %}
 {% block page_title %}Database & Knowledge Management{% endblock %}
-{% block page_sub %}Pusat informasi, dokumen, dan referensi pemeliharaan{% endblock %}
+{% block page_sub %}Kebijakan Utama Disertasi IBME 2.0 (Pedoman WBS, SOP, SMK3/SMKK & SMM Rev. 2025) beserta 70 Acuan Regulasi Nasional & BUJT{% endblock %}
 
 {% block content %}
 
@@ -26,11 +26,14 @@
         {% for d in docs %}
           {% if d.kategori == kategori %}
             {% set ns.found = true %}
-            <tr>
+            <tr {% if '[UTAMA DISERTASI' in (d.judul or '') %}style="background:#f0f9ff;"{% endif %}>
               <td>
-                <div style="font-weight:600;font-size:13px;">{{ d.judul }}</div>
+                <div style="font-weight:700;font-size:13px;">
+                  {% if '[UTAMA DISERTASI' in (d.judul or '') %}<span class="kpi-badge badge-green" style="font-size:9.5px;margin-right:5px;">TIER-1 UTAMA</span>{% endif %}
+                  {{ d.judul }}
+                </div>
                 <div style="font-size:11px;color:var(--muted);margin-top:2px;">
-                  {{ (d.deskripsi or '')[:90] }}{% if (d.deskripsi or '')|length > 90 %}...{% endif %}
+                  {{ (d.deskripsi or '')[:115] }}{% if (d.deskripsi or '')|length > 115 %}...{% endif %}
                 </div>
               </td>
               <td style="color:var(--muted);font-size:12px;white-space:nowrap;">{{ d.sumber }}</td>
@@ -62,9 +65,9 @@
 
 <!-- Tab Nav -->
 <div style="display:flex;gap:4px;margin-bottom:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:6px;overflow-x:auto;">
-  {% for tab in ['Kebijakan','Pedoman','SOP','Organisasi','WBS','Lainnya'] %}
+  {% for tab in ['Kebijakan','Pedoman','SOP','SMK3','SMM','Organisasi','WBS','Lainnya'] %}
   <button class="tab-btn {% if loop.first %}active{% endif %}" onclick="switchTab('{{ tab }}', this)"
-    style="flex:1;white-space:nowrap;padding:8px 10px;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;min-width:90px;
+    style="flex:1;white-space:nowrap;padding:8px 10px;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;min-width:85px;
     background:{% if loop.first %}var(--blue2){% else %}transparent{% endif %};
     color:{% if loop.first %}white{% else %}var(--muted){% endif %};font-family:inherit;transition:all .15s;">
     {{ tab }}
@@ -79,6 +82,8 @@
     <div id="panel-Kebijakan" class="tab-panel" style="display:block;">{{ doc_table('Kebijakan') }}</div>
     <div id="panel-Pedoman" class="tab-panel" style="display:none;">{{ doc_table('Pedoman') }}</div>
     <div id="panel-SOP" class="tab-panel" style="display:none;">{{ doc_table('SOP') }}</div>
+    <div id="panel-SMK3" class="tab-panel" style="display:none;">{{ doc_table('SMK3') }}</div>
+    <div id="panel-SMM" class="tab-panel" style="display:none;">{{ doc_table('SMM') }}</div>
     <div id="panel-Lainnya" class="tab-panel" style="display:none;">{{ doc_table('Lainnya') }}</div>
 
     <div id="panel-Organisasi" class="tab-panel" style="display:none;">

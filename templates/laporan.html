@@ -21,7 +21,7 @@
 
   /* Print styles */
   @media print {
-    .sidebar, .topbar, #toast-container, .no-print { display:none !important; }
+    .v2-sidebar, .sidebar, .topbar, .workspace-footer, #toast-container, .no-print { display:none !important; }
     .main-wrap { margin-left:0 !important; }
     .page-content { padding:0 !important; }
     #laporanContent { display:block !important; }
@@ -302,5 +302,15 @@ function exportExcel() {
   window.location.href = `/api/laporan/${jid}/export`;
   setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 2000);
 }
+
+// Auto-load ?jid= query parameter if provided
+(function() {
+  const qJid = new URLSearchParams(window.location.search).get('jid');
+  const sel = document.getElementById('laporanJid');
+  if (qJid && sel && [...sel.options].some(o => o.value === qJid)) {
+    sel.value = qJid;
+    loadLaporan();
+  }
+})();
 </script>
 {% endblock %}
