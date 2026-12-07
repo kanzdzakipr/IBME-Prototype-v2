@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IBME - Sistem Pemeliharaan Jembatan Beton</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #2563eb; --blue-light: #60a5fa; --blue-dim: #4d8ab5;
+      --bg: #07182f; --surface: rgba(255,255,255,.05); --border: rgba(255,255,255,.08);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: white; overflow-x: hidden; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 60px; height: 68px;
+      background: rgba(7,24,47,.9); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; }
+    .nav-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: linear-gradient(135deg,#2563eb,#0ea5e9);
+      display:grid; place-items:center;
+      font-weight:900; font-size:12px; color:white;
+    }
+    .nav-title { font-size:14px; font-weight:800; }
+    .nav-sub { font-size:10px; color:var(--blue-dim); }
+    .nav-links { display:flex; gap:28px; }
+    .nav-links a { font-size:13px; font-weight:500; color:var(--blue-dim); text-decoration:none; transition:color .15s; }
+    .nav-links a:hover { color:white; }
+    .btn-login {
+      padding:8px 22px; border-radius:8px;
+      background:linear-gradient(135deg,#1d4ed8,#2563eb);
+      color:white; font-size:13px; font-weight:700; text-decoration:none;
+      box-shadow:0 4px 16px rgba(37,99,235,.45); transition:all .2s;
+    }
+    .btn-login:hover { transform:translateY(-1px); box-shadow:0 6px 22px rgba(37,99,235,.6); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; height: 100vh; min-height: 640px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: url('https://images.unsplash.com/photo-1522775559573-2f76d540932b?q=80&w=1935&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+      background-size: cover; background-position: center;
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(7,24,47,.75) 0%,
+        rgba(7,24,47,.55) 40%,
+        rgba(7,24,47,.85) 80%,
+        rgba(7,24,47,1) 100%);
+    }
+    /* animated grid on hero */
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 1; pointer-events:none;
+      background-image:
+        linear-gradient(rgba(37,99,235,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,.12) 1px, transparent 1px);
+      background-size: 52px 52px;
+      animation: gridMove 30s linear infinite;
+    }
+    @keyframes gridMove { from{background-position:0 0} to{background-position:0 52px} }
+
+    .hero-content { position:relative; z-index:2; padding:0 24px; max-width:880px; }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:5px 14px; border-radius:999px;
+      border:1px solid rgba(96,165,250,.35);
+      background:rgba(37,99,235,.15);
+      font-size:11px; font-weight:700; color:#93c5fd; letter-spacing:.05em;
+      margin-bottom:28px; text-transform:uppercase;
+    }
+    .hero-badge .dot {
+      width:6px; height:6px; border-radius:50%; background:#22d3ee;
+      box-shadow:0 0 8px #22d3ee; animation:blink 2s ease-in-out infinite;
+    }
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+    .hero h1 {
+      font-size: clamp(32px,6vw,68px); font-weight:900; line-height:1.1;
+      text-transform:uppercase; letter-spacing:.02em;
+      text-shadow: 0 2px 24px rgba(0,0,0,.5);
+    }
+    .hero h1 .sub { display:block; font-size:clamp(14px,2vw,22px); font-weight:600; color:#93c5fd; letter-spacing:.12em; margin-top:8px; }
+    .hero-desc {
+      font-size:clamp(13px,1.5vw,16px); color:#94a3b8; line-height:1.75;
+      max-width:600px; margin:20px auto 0;
+    }
+    .hero-btns { display:flex; gap:14px; justify-content:center; margin-top:36px; }
+    .btn-hero-primary {
+      padding:14px 40px; border-radius:10px;
+      background:linear-gradient(135deg,#1d4ed8,#2563eb);
+      color:white; font-size:15px; font-weight:800; text-decoration:none;
+      box-shadow:0 6px 28px rgba(37,99,235,.5); transition:all .2s; letter-spacing:.04em;
+    }
+    .btn-hero-primary:hover { transform:translateY(-2px); box-shadow:0 10px 36px rgba(37,99,235,.65); }
+    .btn-hero-outline {
+      padding:14px 40px; border-radius:10px;
+      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.2);
+      color:white; font-size:15px; font-weight:700; text-decoration:none;
+      transition:all .2s; letter-spacing:.04em;
+    }
+    .btn-hero-outline:hover { background:rgba(255,255,255,.12); }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
+      z-index:2; display:flex; flex-direction:column; align-items:center; gap:6px;
+      color:#4d8ab5; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    }
+    .scroll-hint .arr { font-size:18px; animation:bounce 1.5s ease-in-out infinite; }
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: rgba(14,165,233,.06); border-top:1px solid rgba(14,165,233,.15);
+      border-bottom:1px solid rgba(14,165,233,.15);
+      display:flex; justify-content:center; gap:0;
+    }
+    .stat-item {
+      flex:1; max-width:220px; text-align:center; padding:28px 20px;
+      border-right:1px solid rgba(255,255,255,.06);
+    }
+    .stat-item:last-child { border-right:none; }
+    .stat-num { font-size:32px; font-weight:900; color:#60a5fa; }
+    .stat-lbl { font-size:11px; color:var(--blue-dim); margin-top:4px; text-transform:uppercase; letter-spacing:.07em; }
+
+    /* ── ALUR SISTEM ── */
+    .alur-section {
+      padding:80px 60px; max-width:1200px; margin:0 auto;
+    }
+    .section-tag { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#60a5fa; margin-bottom:10px; }
+    .section-h2 { font-size:clamp(24px,3.5vw,38px); font-weight:900; margin-bottom:12px; }
+    .section-p { font-size:14px; color:var(--blue-dim); line-height:1.75; max-width:540px; margin-bottom:48px; }
+
+    .alur-flow {
+      display:flex; align-items:flex-start; justify-content:center;
+      gap:0; flex-wrap:wrap;
+    }
+    .alur-step {
+      display:flex; flex-direction:column; align-items:center; text-align:center;
+      width:160px;
+    }
+    .alur-icon-wrap {
+      width:72px; height:72px; border-radius:18px;
+      display:grid; place-items:center; font-size:22px;
+      border:1px solid; margin-bottom:14px;
+      transition:transform .2s;
+    }
+    .alur-icon-wrap:hover { transform:translateY(-3px); }
+    .alur-step h4 { font-size:13px; font-weight:700; margin-bottom:4px; }
+    .alur-step p { font-size:11px; color:var(--blue-dim); line-height:1.5; }
+    .alur-arrow {
+      flex-shrink:0; color:#2563eb; font-size:22px; margin-top:25px;
+      opacity:.6;
+    }
+
+    /* ── PERAN PENGGUNA ── */
+    .peran-section {
+      padding:20px 60px 80px; max-width:1200px; margin:0 auto;
+      border-top:1px solid var(--border);
+    }
+    .peran-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:40px; }
+    .peran-card {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:16px; padding:28px 22px; text-align:center;
+      transition:all .25s;
+    }
+    .peran-card:hover {
+      border-color:rgba(37,99,235,.5); background:rgba(37,99,235,.08);
+      transform:translateY(-4px);
+    }
+    .peran-avatar {
+      width:64px; height:64px; border-radius:50%; margin:0 auto 16px;
+      background: linear-gradient(135deg,#1d4ed8,#0ea5e9);
+      display:grid; place-items:center; font-size:22px; color:white;
+    }
+    .peran-card h3 { font-size:15px; font-weight:800; margin-bottom:6px; }
+    .peran-card p { font-size:12px; color:var(--blue-dim); line-height:1.6; }
+
+    /* ── MODUL SECTION ── */
+    .modul-section { border-top:1px solid var(--border); }
+
+    .modul-hero {
+      padding:80px 60px 60px; max-width:1200px; margin:0 auto;
+    }
+
+    /* Modul cards - alternating layout */
+    .modul-block {
+      padding:0 60px 80px; max-width:1200px; margin:0 auto;
+    }
+    .modul-row {
+      display:grid; grid-template-columns:1fr 1fr; gap:48px;
+      align-items:center; margin-bottom:80px; padding-bottom:80px;
+      border-bottom:1px solid var(--border);
+    }
+    .modul-row:last-child { border-bottom:none; margin-bottom:0; }
+    .modul-row.reverse { direction:rtl; }
+    .modul-row.reverse > * { direction:ltr; }
+
+    .modul-text .badge {
+      display:inline-flex; align-items:center; gap:6px;
+      padding:4px 12px; border-radius:999px; font-size:11px; font-weight:700;
+      margin-bottom:16px; border:1px solid;
+    }
+    .modul-text h3 { font-size:clamp(22px,3vw,30px); font-weight:900; margin-bottom:12px; }
+    .modul-text .sub { font-size:13px; color:var(--blue-dim); margin-bottom:8px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
+    .modul-text p { font-size:14px; color:#94a3b8; line-height:1.75; margin-bottom:20px; }
+    .feature-list { list-style:none; }
+    .feature-list li {
+      font-size:13px; color:#cbd5e1; padding:6px 0;
+      display:flex; align-items:center; gap:10px;
+    }
+    .feature-list li::before { content:'✓'; color:#22d3ee; font-weight:900; flex-shrink:0; }
+
+    .modul-img-wrap {
+      border-radius:18px; overflow:hidden;
+      border:1px solid var(--border);
+      box-shadow:0 24px 64px rgba(0,0,0,.4);
+      aspect-ratio:16/10; position:relative;
+    }
+    .modul-img-wrap img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
+    .modul-img-wrap:hover img { transform:scale(1.04); }
+    .modul-img-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(7,24,47,.8) 0%, transparent 50%);
+    }
+    .modul-img-label {
+      position:absolute; bottom:16px; left:16px;
+      display:flex; align-items:center; gap:8px;
+      background:rgba(7,24,47,.8); backdrop-filter:blur(8px);
+      border:1px solid rgba(255,255,255,.12); border-radius:8px;
+      padding:8px 14px; font-size:12px; font-weight:600; color:white;
+    }
+
+    /* ── CTA ── */
+    .cta-wrap {
+      padding:0 60px 100px; max-width:1200px; margin:0 auto;
+    }
+    .cta-card {
+      border-radius:24px; padding:72px;
+      background: linear-gradient(135deg,#0c2550,#1a3a6e,#0c2550);
+      border:1px solid rgba(37,99,235,.3); text-align:center;
+      position:relative; overflow:hidden;
+    }
+    .cta-card::before {
+      content:''; position:absolute; top:-120px; left:50%; transform:translateX(-50%);
+      width:500px; height:500px; border-radius:50%;
+      background:radial-gradient(circle,rgba(37,99,235,.3) 0%, transparent 70%);
+    }
+    .cta-card > * { position:relative; }
+    .cta-card h2 { font-size:clamp(24px,4vw,40px); font-weight:900; margin-bottom:14px; }
+    .cta-card p { font-size:15px; color:var(--blue-dim); margin-bottom:36px; max-width:520px; margin-left:auto; margin-right:auto; }
+    .cta-btns { display:flex; gap:14px; justify-content:center; }
+    .demo-creds {
+      margin-top:20px; font-size:12px; color:#4d8ab5;
+    }
+    code { background:rgba(37,99,235,.2); padding:2px 8px; border-radius:5px; color:#93c5fd; font-family:monospace; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: rgba(0,0,0,.3); border-top:1px solid var(--border);
+    }
+    .footer-taglines {
+      display:grid; grid-template-columns:repeat(4,1fr);
+      border-bottom:1px solid var(--border);
+    }
+    .tagline-item {
+      padding:28px 32px; border-right:1px solid var(--border);
+      display:flex; align-items:flex-start; gap:14px;
+    }
+    .tagline-item:last-child { border-right:none; }
+    .tagline-icon { font-size:20px; color:#60a5fa; flex-shrink:0; margin-top:4px; }
+    .tagline-item h4 { font-size:13px; font-weight:700; margin-bottom:4px; }
+    .tagline-item p { font-size:12px; color:var(--blue-dim); line-height:1.5; }
+    .footer-bottom {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:20px 60px;
+    }
+    .footer-brand { display:flex; align-items:center; gap:10px; }
+    .fi { width:28px; height:28px; border-radius:7px; background:linear-gradient(135deg,#2563eb,#0ea5e9); display:grid; place-items:center; font-size:10px; font-weight:900; color:white; }
+    .footer-brand span { font-size:13px; font-weight:800; }
+    .footer-bottom p { font-size:11px; color:#2d5a82; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:960px) {
+      nav { padding:0 24px; }
+      .nav-links { display:none; }
+      .alur-section, .peran-section, .modul-hero, .modul-block, .cta-wrap { padding-left:24px; padding-right:24px; }
+      .peran-grid { grid-template-columns:1fr 1fr; }
+      .modul-row { grid-template-columns:1fr; gap:28px; }
+      .modul-row.reverse { direction:ltr; }
+      .footer-taglines { grid-template-columns:1fr 1fr; }
+      .footer-bottom { flex-direction:column; gap:10px; text-align:center; padding:16px 24px; }
+      .alur-flow { gap:8px; }
+    }
+    @media(max-width:600px) {
+      .peran-grid { grid-template-columns:1fr; }
+      .alur-step { width:120px; }
+      .alur-arrow { display:none; }
+      .cta-card { padding:40px 24px; }
+      .cta-btns { flex-direction:column; align-items:center; }
+      .footer-taglines { grid-template-columns:1fr; }
+      .stats-bar { flex-wrap:wrap; }
+      .stat-item { min-width:50%; border-right:none; border-bottom:1px solid rgba(255,255,255,.06); }
+    }
+  </style>
+<link rel="icon" type="image/svg+xml" href="{{url_for('static',filename='brand/favicon.svg')}}">
+<style>
+:root{--blue:#9d522f;--cyan:#657e89;--navy:#142d3b}body{background:#142d3b}body::before{animation:none!important;background:none!important}.hero{background:#142d3b!important}.nav-logo,.footer-logo{background:#142d3b!important}.nav-logo img,.footer-logo img{width:100%;height:100%;display:block}.hero h1 em,.hero-headline em{color:#d69b78!important;font-style:normal}.cta-btn,.btn-primary{background:#9d522f!important;box-shadow:none!important}.module-card,.feature-card,.stat-card{border-radius:7px!important;box-shadow:none!important}.hero-badge{background:#244251!important;border-color:#45616e!important;color:#dce7ed!important}
+nav{background:#142d3b;backdrop-filter:none}.nav-icon,.fi{background:none;border-radius:0}.hero-grid{display:none}.hero-bg::after{background:#142d3bd9}.hero-badge .dot{background:#c98861;box-shadow:none;animation:none}.hero h1{text-shadow:none;letter-spacing:-.025em;font-weight:750}.hero h1 .sub{color:#c3d0d8;letter-spacing:.04em}.nav-sub,.nav-links a,.section-p,.alur-step p,.stat-lbl{color:#a9bbc7}.btn-login,.btn-hero-primary{background:#9d522f;box-shadow:none;border-radius:5px}.btn-login:hover,.btn-hero-primary:hover{background:#844326;box-shadow:none;transform:none}.btn-hero-outline{border-radius:5px}.stat-num,.section-tag{color:#d59c7a}.cta-card{background:#203d4d;border-radius:7px}.cta-card::before{display:none}.scroll-hint .arr{animation:none}.footer-bottom p{color:#a9bbc7!important}
+</style></head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-icon"><img src="{{url_for('static',filename='brand/ibme-mark.svg')}}" alt="Logo IBME" width="36" height="36"></div>
+    <div>
+      <div class="nav-title">IBME</div>
+      <div class="nav-sub">Bridge Maintenance System</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#alur">Alur Sistem</a>
+    <a href="#peran">Peran</a>
+    <a href="#modul">Modul</a>
+  </div>
+  <a href="{{ url_for('auth.login') }}" class="btn-login">Login →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Sistem Aktif
+    </div>
+    <h1>
+      Sistem Pemeliharaan<br>Jembatan Beton
+      <span class="sub">AI &amp; Digital Technology Based</span>
+    </h1>
+    <p class="hero-desc">
+      Platform terintegrasi untuk inspeksi digital, monitoring BIM 3D, perencanaan drone,
+      analisis laser scanner, dan rekomendasi AI untuk pemeliharaan jembatan beton secara efisien.
+    </p>
+    <div class="hero-btns">
+      <a href="{{ url_for('auth.login') }}" class="btn-hero-primary">LOGIN</a>
+      <a href="#modul" class="btn-hero-outline">DEMO SISTEM</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span><span class="arr"><i class="fa-solid fa-chevron-down"></i></span>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">6</div>
+    <div class="stat-lbl">Modul Sistem</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">10+</div>
+    <div class="stat-lbl">Form Inspeksi</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4</div>
+    <div class="stat-lbl">Peran Pengguna</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">AI</div>
+    <div class="stat-lbl">Decision Support</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">BIM</div>
+    <div class="stat-lbl">3D Visualization</div>
+  </div>
+</div>
+
+<!-- ALUR SISTEM -->
+<section id="alur" class="alur-section">
+  <div class="section-tag">Alur Sistem</div>
+  <div class="section-h2">Bagaimana Sistem Bekerja</div>
+  <p class="section-p">Enam tahapan terintegrasi dari pengumpulan data lapangan hingga keputusan pemeliharaan berbasis AI.</p>
+
+  <div class="alur-flow">
+    <div class="alur-step">
+      <div class="alur-icon-wrap c-blue" style="background:rgba(37,99,235,.12);border-color:rgba(37,99,235,.4);color:#60a5fa"><i class="fa-solid fa-database"></i></div>
+      <h4>Database</h4>
+      <p>Informasi &amp; Dokumen</p>
+    </div>
+    <div class="alur-arrow">→</div>
+    <div class="alur-step">
+      <div class="alur-icon-wrap" style="background:rgba(14,165,233,.12);border-color:rgba(14,165,233,.4);color:#67e8f9"><i class="fa-solid fa-clipboard-list"></i></div>
+      <h4>Inspeksi &amp; Form</h4>
+      <p>Input Data Lapangan</p>
+    </div>
+    <div class="alur-arrow">→</div>
+    <div class="alur-step">
+      <div class="alur-icon-wrap" style="background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.4);color:#6ee7b7"><i class="fa-solid fa-cubes"></i></div>
+      <h4>BIM / 3D</h4>
+      <p>Visualisasi Digital</p>
+    </div>
+    <div class="alur-arrow">→</div>
+    <div class="alur-step">
+      <div class="alur-icon-wrap" style="background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.4);color:#c4b5fd"><i class="fa-solid fa-helicopter"></i></div>
+      <h4>Drone Route</h4>
+      <p>Perencanaan Rute UAV</p>
+    </div>
+    <div class="alur-arrow">→</div>
+    <div class="alur-step">
+      <div class="alur-icon-wrap" style="background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.4);color:#fcd34d"><i class="fa-solid fa-satellite-dish"></i></div>
+      <h4>Laser Scanner</h4>
+      <p>Akuisisi Point Cloud</p>
+    </div>
+    <div class="alur-arrow">→</div>
+    <div class="alur-step">
+      <div class="alur-icon-wrap" style="background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.4);color:#fca5a5"><i class="fa-solid fa-brain"></i></div>
+      <h4>AI Support</h4>
+      <p>Rekomendasi Cerdas</p>
+    </div>
+  </div>
+</section>
+
+<!-- PERAN PENGGUNA -->
+<section id="peran" class="peran-section">
+  <div class="section-tag">Peran Pengguna</div>
+  <div class="section-h2">Akses Berdasarkan Identitas &amp; Hak</div>
+  <p class="section-p">Sistem mengelola hak akses berdasarkan peran untuk menjamin keamanan dan efisiensi operasional.</p>
+  <div class="peran-grid">
+    <div class="peran-card">
+      <div class="peran-avatar"><i class="fa-solid fa-user-shield"></i></div>
+      <h3>Administrator</h3>
+      <p>Kelola sistem, pengguna, dan konfigurasi platform secara menyeluruh</p>
+    </div>
+    <div class="peran-card">
+      <div class="peran-avatar"><i class="fa-solid fa-magnifying-glass"></i></div>
+      <h3>Inspector</h3>
+      <p>Input inspeksi lapangan, dokumentasi kerusakan, dan monitoring kondisi</p>
+    </div>
+    <div class="peran-card">
+      <div class="peran-avatar"><i class="fa-solid fa-hard-hat"></i></div>
+      <h3>Asset Manager</h3>
+      <p>Kelola aset jembatan dan pengambilan keputusan pemeliharaan strategis</p>
+    </div>
+    <div class="peran-card">
+      <div class="peran-avatar"><i class="fa-solid fa-brain"></i></div>
+      <h3>AI Analyst</h3>
+      <p>Analisis data mendalam dan validasi rekomendasi berbasis kecerdasan buatan</p>
+    </div>
+  </div>
+</section>
+
+<!-- MODUL SECTION -->
+<div id="modul" class="modul-section">
+  <div class="modul-hero">
+    <div class="section-tag">Modul Sistem</div>
+    <div class="section-h2">Lima Modul Utama Terintegrasi</div>
+    <p class="section-p">Setiap modul dirancang khusus untuk satu aspek pemeliharaan jembatan dan terhubung satu sama lain.</p>
+  </div>
+
+  <div class="modul-block">
+
+    <!-- Modul 1: Database -->
+    <div class="modul-row">
+      <div class="modul-text">
+        <div class="badge" style="background:rgba(37,99,235,.12);border-color:rgba(37,99,235,.4);color:#93c5fd">Modul 01</div>
+        <div class="sub">Database &amp; Dokumen</div>
+        <h3>Knowledge Management Terpusat</h3>
+        <p>Repositori tunggal untuk semua dokumen teknis, kebijakan, SOP, dan referensi pemeliharaan jembatan. Dengan pencarian cerdas berbasis teks dan kategori.</p>
+        <ul class="feature-list">
+          <li>Kebijakan, Pedoman, SOP, dan Standar Teknis</li>
+          <li>Work Breakdown Structure (WBS) Jembatan</li>
+          <li>Struktur Organisasi &amp; Referensi Regulasi</li>
+          <li>Knowledge Base dengan pencarian cerdas</li>
+        </ul>
+      </div>
+      <div class="modul-img-wrap">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=900&q=80" alt="Database Management">
+        <div class="modul-img-overlay"></div>
+        <div class="modul-img-label"><i class="fa-solid fa-database"></i> Database &amp; Dokumen</div>
+      </div>
+    </div>
+
+    <!-- Modul 2: Inspeksi -->
+    <div class="modul-row reverse">
+      <div class="modul-text">
+        <div class="badge" style="background:rgba(14,165,233,.12);border-color:rgba(14,165,233,.4);color:#67e8f9">Modul 02</div>
+        <div class="sub">Inspeksi &amp; Form Digital</div>
+        <h3>Inspeksi Lapangan Terdigitalisasi</h3>
+        <p>Form inspeksi digital terstandar untuk semua elemen struktural jembatan dengan sistem penilaian NK (Nilai Kondisi) otomatis dan integrasi foto lapangan.</p>
+        <ul class="feature-list">
+          <li>Form Inspeksi Rutin, Berkala, dan Khusus</li>
+          <li>Penilaian Severity, Probability, Impact otomatis</li>
+          <li>Kalkulasi NK dan Risk Level real-time</li>
+          <li>Ekspor laporan PDF otomatis</li>
+        </ul>
+      </div>
+      <div class="modul-img-wrap">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80" alt="Bridge Inspection">
+        <div class="modul-img-overlay"></div>
+        <div class="modul-img-label"><i class="fa-solid fa-clipboard-list"></i> Inspeksi Digital</div>
+      </div>
+    </div>
+
+    <!-- Modul 3: BIM -->
+    <div class="modul-row">
+      <div class="modul-text">
+        <div class="badge" style="background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.4);color:#6ee7b7">Modul 03</div>
+        <div class="sub">BIM &amp; 3D Visualisasi</div>
+        <h3>Model Digital Jembatan Interaktif</h3>
+        <p>Visualisasi tiga dimensi model BIM jembatan secara interaktif menggunakan Autodesk Forge/APS. Tampilkan hasil inspeksi dan kerusakan langsung pada model digital.</p>
+        <ul class="feature-list">
+          <li>Viewer BIM 3D berbasis Autodesk APS/Forge</li>
+          <li>Tampilan Normal, Wireframe, Heatmap Risiko</li>
+          <li>Digital Twin dengan data inspeksi aktual</li>
+          <li>Riwayat inspeksi per komponen/elemen</li>
+        </ul>
+      </div>
+      <div class="modul-img-wrap">
+        <img src="https://plus.unsplash.com/premium_vector-1725652870408-39a7ca38b74b?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="BIM 3D Visualization">
+        <div class="modul-img-overlay"></div>
+        <div class="modul-img-label"><i class="fa-solid fa-cubes"></i> BIM 3D Viewer</div>
+      </div>
+    </div>
+
+    <!-- Modul 4: Drone -->
+    <div class="modul-row reverse">
+      <div class="modul-text">
+        <div class="badge" style="background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.4);color:#c4b5fd">Modul 04</div>
+        <div class="sub">Drone Route Planning</div>
+        <h3>Perencanaan Inspeksi Udara Otomatis</h3>
+        <p>Sistem perencanaan jalur terbang drone secara otomatis untuk inspeksi jembatan dari udara. Optimalkan cakupan area, titik kritis, dan manajemen baterai UAV.</p>
+        <ul class="feature-list">
+          <li>Perencanaan waypoint otomatis berbasis geometri</li>
+          <li>Parameter drone: kecepatan, ketinggian, overlap</li>
+          <li>Identifikasi area risiko &amp; No-Fly Zone</li>
+          <li>Simulasi dan ekspor rute penerbangan</li>
+        </ul>
+      </div>
+      <div class="modul-img-wrap">
+        <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=900&q=80" alt="Drone Inspection">
+        <div class="modul-img-overlay"></div>
+        <div class="modul-img-label"><i class="fa-solid fa-helicopter"></i> Drone Route Planning</div>
+      </div>
+    </div>
+
+    <!-- Modul 5: Laser Scanner -->
+    <div class="modul-row">
+      <div class="modul-text">
+        <div class="badge" style="background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.4);color:#fcd34d"><i class="fa-solid fa-satellite-dish"></i> Modul 05</div>
+        <div class="sub">Laser Scanner (TLS)</div>
+        <h3>Akuisisi &amp; Analisis Point Cloud</h3>
+        <p>Integrasi data Terrestrial Laser Scanner untuk analisis deformasi, deteksi retak, dan perbandingan geometri aktual vs model BIM dengan akurasi milimeter.</p>
+        <ul class="feature-list">
+          <li>Pemrosesan data point cloud LiDAR</li>
+          <li>Deteksi kerusakan otomatis: retak, spalling, korosi</li>
+          <li>Perbandingan BIM vs Point Cloud (Deviation)</li>
+          <li>Ekspor laporan pemindaian terstruktur</li>
+        </ul>
+      </div>
+      <div class="modul-img-wrap">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=80" alt="Laser Scanner Technology">
+        <div class="modul-img-overlay"></div>
+        <div class="modul-img-label"><i class="fa-solid fa-satellite-dish"></i> Laser Scanner TLS</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-wrap">
+  <div class="cta-card">
+    <h2>Siap Menggunakan IBME?</h2>
+    <p>Masuk ke sistem untuk mengakses semua modul dan mulai kelola pemeliharaan jembatan Anda secara digital, cerdas, dan efisien.</p>
+    <div class="cta-btns">
+      <a href="{{ url_for('auth.login') }}" class="btn-hero-primary">Masuk ke Sistem →</a>
+      <a href="#alur" class="btn-hero-outline">Pelajari Lebih Lanjut</a>
+    </div>
+    <p class="demo-creds">Demo: username <code>admin</code> &nbsp;/&nbsp; password <code>admin123</code></p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-taglines">
+    <div class="tagline-item">
+      <span class="tagline-icon"><i class="fa-solid fa-link"></i></span>
+      <div>
+        <h4>Sistem Terintegrasi</h4>
+        <p>Semua data terhubung dalam satu platform terpadu</p>
+      </div>
+    </div>
+    <div class="tagline-item">
+      <span class="tagline-icon"><i class="fa-solid fa-robot"></i></span>
+      <div>
+        <h4>Keputusan Berbasis Data &amp; AI</h4>
+        <p>Rekomendasi cerdas untuk pemeliharaan optimal</p>
+      </div>
+    </div>
+    <div class="tagline-item">
+      <span class="tagline-icon"><i class="fa-solid fa-bolt"></i></span>
+      <div>
+        <h4>Meningkatkan Efisiensi</h4>
+        <p>Penghematan waktu, biaya, dan sumber daya</p>
+      </div>
+    </div>
+    <div class="tagline-item">
+      <span class="tagline-icon"><i class="fa-solid fa-shield-halved"></i></span>
+      <div>
+        <h4>Keselamatan &amp; Keberlanjutan</h4>
+        <p>Infrastruktur aman, andal, dan berkelanjutan</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-brand">
+      <div class="fi"><img src="{{url_for('static',filename='brand/ibme-mark.svg')}}" alt="Logo IBME" width="30" height="30"></div>
+      <span>IBME</span>
+    </div>
+    <p>Bridge Intelligent Maintenance Management System</p>
+    <p style="font-size:11px;color:#1e4d7a">© 2026 IBME. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

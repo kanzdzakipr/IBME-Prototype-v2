@@ -1,0 +1,583 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_sub %}Pusat informasi kinerja, inspeksi, risiko, dan kondisi jembatan{% endblock %}
+
+{% block topbar_actions %}
+<button class="topbar-btn primary" onclick="window.location='{{ url_for('inspeksi.index') }}'">
+  ＋ Input Inspeksi
+</button>
+{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  @media (max-width: 480px) {
+    /* Inspeksi Terbaru: hide Tipe (col3) supaya 4 kolom muat di mobile */
+    #inspTerTable th:nth-child(3), #inspTerTable td:nth-child(3) { display: none; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+{% set total = total_jembatan or 1 %}
+
+<!-- KPI CARDS -->
+<div class="grid g4 section-gap">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Jembatan</div>
+    <div class="kpi-value">{{ total_jembatan }}</div>
+    <div class="kpi-sub">Terdaftar dalam sistem</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Inspeksi Aktif</div>
+    <div class="kpi-value" style="color:var(--blue2)">{{ inspeksi_aktif }}</div>
+    <div class="kpi-sub">Laporan inspeksi tercatat</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Risiko Tinggi</div>
+    <div class="kpi-value" style="color:var(--red)">{{ risiko_tinggi }}</div>
+    <div class="kpi-sub">Elemen perlu penanganan segera</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Rekomendasi AI</div>
+    <div class="kpi-value" style="color:var(--purple)">{{ rekomendasi_ai }}</div>
+    <div class="kpi-sub">Tindakan maintenance direkomendasikan</div>
+  </div>
+</div>
+
+<!-- ROW 2: Kondisi + Map + AI -->
+<div class="dash-r2 section-gap">
+
+  <!-- Kondisi Donut -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-chart-pie card-icon"></i>
+      <h3>Kondisi Jembatan</h3>
+    </div>
+    <div class="card-body" style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+      <div style="position:relative;width:160px;height:160px;">
+        <canvas id="kondisiChart"></canvas>
+        <div style="position:absolute;inset:0;display:grid;place-items:center;">
+          <div style="text-align:center;">
+            <div style="font-size:28px;font-weight:800;color:var(--text);">{{ total_jembatan }}</div>
+            <div style="font-size:11px;color:var(--muted);font-weight:600;">Total</div>
+          </div>
+        </div>
+      </div>
+      <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="display:flex;align-items:center;gap:6px;font-size:13px;">
+            <span class="condition-dot dot-baik"></span> Baik
+          </span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-weight:700;">{{ kondisi_baik }}</span>
+            <span class="kpi-badge badge-green">{{ ((kondisi_baik/total)*100)|round|int }}%</span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="display:flex;align-items:center;gap:6px;font-size:13px;">
+            <span class="condition-dot dot-sedang"></span> Sedang
+          </span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-weight:700;">{{ kondisi_sedang }}</span>
+            <span class="kpi-badge badge-orange">{{ ((kondisi_sedang/total)*100)|round|int }}%</span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="display:flex;align-items:center;gap:6px;font-size:13px;">
+            <span class="condition-dot dot-buruk"></span> Buruk
+          </span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-weight:700;">{{ kondisi_buruk }}</span>
+            <span class="kpi-badge badge-red">{{ ((kondisi_buruk/total)*100)|round|int }}%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Peta Sebaran -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-map-location-dot card-icon"></i>
+      <h3>Peta Sebaran Jembatan</h3>
+      <div class="card-header-action">
+        <span class="kpi-badge badge-blue">{{ total_jembatan }} Jembatan</span>
+      </div>
+    </div>
+    <div id="mapContainer" style="height:280px;border-radius:0 0 14px 14px;overflow:hidden;background:#e8f0f7;position:relative;">
+      <div id="map" style="height:100%;width:100%;"></div>
+      <!-- Fallback jika no internet -->
+      <div id="mapFallback" style="display:none;height:100%;background:linear-gradient(135deg,#e0eaf7,#c8ddf7);position:relative;">
+        <svg width="100%" height="100%" viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+          <rect fill="#d4e8f5" width="600" height="280"/>
+          <text x="300" y="140" text-anchor="middle" font-family="Inter" font-size="13" fill="#5b8db8">Peta memerlukan koneksi internet</text>
+        </svg>
+        {% for b in jembatan_list %}
+        <div style="position:absolute;background:white;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.15);
+          left:{{ loop.index * 25 }}%;top:{{ 30 + loop.index * 15 }}%;">
+          <i class="fa-solid fa-location-dot" style="color:var(--blue2);"></i> {{ b.nama }}
+          <br><span style="color:var(--{% if b.kondisi_global == 'Baik' %}green{% elif b.kondisi_global == 'Sedang' %}orange{% else %}red{% endif %});">{{ b.kondisi_global }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Recommendation -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-brain card-icon"></i>
+      <h3>Rekomendasi AI</h3>
+    </div>
+    <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+      {% if risiko_tinggi > 0 %}
+      <div style="padding:12px;background:#fee2e2;border-radius:10px;border-left:3px solid var(--red2);">
+        <div style="font-size:12px;font-weight:700;color:var(--red);margin-bottom:4px;">Perlu Penanganan</div>
+        <div style="font-size:12px;color:#7f1d1d;">{{ risiko_tinggi }} elemen dengan risiko tinggi memerlukan perhatian segera (P1/P2)</div>
+      </div>
+      {% endif %}
+      <div style="padding:12px;background:#dcfce7;border-radius:10px;border-left:3px solid var(--green2);">
+        <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:4px;">Monitoring Rutin</div>
+        <div style="font-size:12px;color:#14532d;">{{ kondisi_baik }} jembatan dalam kondisi baik, lanjutkan inspeksi berkala</div>
+      </div>
+      <div style="padding:12px;background:#f1f5f9;border-radius:10px;">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;">AI Status</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.6;">
+          Health Index sistem: <strong>{{ ((kondisi_baik/total)*100)|round|int }}%</strong><br>
+          Rata-rata kondisi terkini berdasarkan data inspeksi aktif.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROW 3: Radar Chart 6D + AI Engine Priority -->
+<div class="dash-r3 section-gap">
+
+  <!-- Radar Chart 6 Dimensi -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-spider-web card-icon"></i>
+      <h3>Radar Kondisi 6 Dimensi</h3>
+      <div class="card-header-action">
+        <select id="radarJembatanSel" class="form-control" style="font-size:11px;padding:4px 8px;width:160px;" onchange="loadRadar()">
+          {% for b in jembatan_list %}
+          <option value="{{ b.id }}">{{ b.nama }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="card-body" style="padding:12px;height:290px;position:relative;display:flex;align-items:center;justify-content:center;">
+      <canvas id="radarChart"></canvas>
+      <div id="radarEmpty" style="display:none;color:var(--muted);font-size:12px;text-align:center;">Tidak ada data</div>
+    </div>
+    <div id="radarScoreRow" style="display:flex;gap:0;border-top:1px solid var(--line);overflow-x:auto;"></div>
+  </div>
+
+  <!-- AI Engine Priority Action Plan -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-brain card-icon"></i>
+      <h3>AI Priority Action Plan</h3>
+      <div class="card-header-action" style="display:flex;gap:8px;align-items:center;">
+        <span id="aiEngineUpdated" style="font-size:11px;color:var(--muted);"></span>
+        <button class="topbar-btn" onclick="loadAIEngine()">↻ Refresh</button>
+      </div>
+    </div>
+    <div id="aiEngineContent" style="overflow-y:auto;max-height:320px;">
+      <div style="padding:24px;text-align:center;color:var(--muted);font-size:12px;">Memuat rekomendasi AI...</div>
+    </div>
+  </div>
+</div>
+
+<!-- ROW 3b: Trend + Risk + NK Charts (Real Data) -->
+<div class="dash-r3b section-gap">
+
+  <!-- Trend Inspeksi 6 Bulan -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-chart-line card-icon"></i>
+      <h3>Trend Inspeksi</h3>
+      <div class="card-header-action">
+        <span style="font-size:10px;color:var(--muted);">6 Bulan Terakhir</span>
+      </div>
+    </div>
+    <div class="card-body" style="height:180px;position:relative;">
+      <canvas id="trendChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Distribusi Risk Level -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-triangle-exclamation card-icon"></i>
+      <h3>Distribusi Risiko</h3>
+      <div class="card-header-action">
+        <span style="font-size:10px;color:var(--muted);">Risk Register</span>
+      </div>
+    </div>
+    <div class="card-body" style="height:180px;position:relative;display:flex;align-items:center;justify-content:center;">
+      <canvas id="riskDistChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Distribusi NK 0–4 -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-layer-group card-icon"></i>
+      <h3>Distribusi Nilai Kondisi</h3>
+      <div class="card-header-action">
+        <span style="font-size:10px;color:var(--muted);">NK 0–4</span>
+      </div>
+    </div>
+    <div class="card-body" style="height:180px;position:relative;">
+      <canvas id="nkDistChart"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<!-- ROW 4: Inspeksi Terbaru + Daftar Jembatan -->
+<div class="dash-r4 section-gap">
+
+  <!-- Inspeksi Terbaru -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-clipboard-list card-icon"></i>
+      <h3>Inspeksi Terbaru</h3>
+      <div class="card-header-action">
+        <a href="{{ url_for('inspeksi.index') }}" class="topbar-btn">Lihat Semua</a>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="inspTerTable">
+        <thead>
+          <tr>
+            <th>Jembatan</th>
+            <th>Tanggal</th>
+            <th>Tipe</th>
+            <th>NK</th>
+            <th>Kondisi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if inspeksi_terbaru %}
+            {% for ins in inspeksi_terbaru %}
+            <tr>
+              <td><strong>{{ ins.nama_jembatan or ins.id_jembatan }}</strong></td>
+              <td style="color:var(--muted)">{{ ins.tanggal }}</td>
+              <td><span class="kpi-badge badge-blue">{{ ins.tipe_inspeksi }}</span></td>
+              <td><strong class="font-mono">{{ ins.nk }}</strong></td>
+              <td>
+                <span class="condition-dot dot-{% if ins.kondisi == 'Baik' %}baik{% elif 'Ringan' in (ins.kondisi or '') %}ringan{% elif 'Sedang' in (ins.kondisi or '') %}sedang{% else %}buruk{% endif %}"></span>
+                {{ ins.kondisi }}
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="5" style="text-align:center;color:var(--muted);padding:32px;">
+                Belum ada data inspeksi. <a href="{{ url_for('inspeksi.index') }}" style="color:var(--blue2)">Input inspeksi pertama →</a>
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Daftar Jembatan -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-bridge card-icon"></i>
+      <h3>Daftar Jembatan</h3>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0;">
+      {% for b in jembatan_list %}
+      <div style="padding:12px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;">
+        <div style="width:36px;height:36px;border-radius:8px;background:#f1f5f9;display:grid;place-items:center;flex-shrink:0;color:var(--blue2);font-size:15px;">
+          <i class="fa-solid fa-bridge"></i>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ b.nama }}</div>
+          <div style="font-size:11px;color:var(--muted);">{{ b.lokasi }} · {{ b.tahun_bangun }}</div>
+        </div>
+        <span class="kpi-badge {% if b.kondisi_global == 'Baik' %}badge-green{% elif b.kondisi_global == 'Sedang' %}badge-orange{% else %}badge-red{% endif %}">
+          {{ b.kondisi_global }}
+        </span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// Donut chart
+const ctx = document.getElementById('kondisiChart').getContext('2d');
+new Chart(ctx, {
+  type: 'doughnut',
+  data: {
+    labels: ['Baik', 'Sedang', 'Buruk'],
+    datasets: [{
+      data: [{{ kondisi_baik }}, {{ kondisi_sedang }}, {{ kondisi_buruk }}],
+      backgroundColor: ['#22c55e', '#f59e0b', '#ef4444'],
+      borderWidth: 0, borderRadius: 4
+    }]
+  },
+  options: {
+    cutout: '72%',
+    plugins: { legend: { display: false } },
+    responsive: true, maintainAspectRatio: false
+  }
+});
+
+// ── Radar Chart 6 Dimensi ──
+let radarChart = null;
+
+async function loadRadar() {
+  const sel = document.getElementById('radarJembatanSel');
+  if (!sel) return;
+  const jid = sel.value;
+  try {
+    const res = await fetch(`/api/dashboard/radar?jid=${jid}`);
+    const data = await res.json();
+    if (!data.bridges || !data.bridges.length) {
+      document.getElementById('radarEmpty').style.display = 'block';
+      return;
+    }
+    const bridge = data.bridges[0];
+    const labels = data.labels;
+    const scores = bridge.scores;
+
+    if (radarChart) radarChart.destroy();
+    const ctx = document.getElementById('radarChart').getContext('2d');
+    radarChart = new Chart(ctx, {
+      type: 'radar',
+      data: {
+        labels,
+        datasets: [{
+          label: bridge.nama,
+          data: scores,
+          backgroundColor: 'rgba(37,99,235,0.12)',
+          borderColor: '#2563eb',
+          borderWidth: 2,
+          pointBackgroundColor: scores.map(s => s >= 75 ? '#22c55e' : s >= 50 ? '#f59e0b' : '#ef4444'),
+          pointBorderColor: '#fff',
+          pointBorderWidth: 2,
+          pointRadius: 5,
+          pointHoverRadius: 7,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          r: {
+            min: 0, max: 100,
+            ticks: { stepSize: 25, font: { size: 9 }, color: '#94a3b8' },
+            grid: { color: 'rgba(0,0,0,.06)' },
+            angleLines: { color: 'rgba(0,0,0,.06)' },
+            pointLabels: { font: { size: 10, weight: '700' }, color: '#334155' }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => ` ${ctx.raw.toFixed(0)}% health index`
+            }
+          }
+        }
+      }
+    });
+
+    // Score chips below chart
+    const scoreRow = document.getElementById('radarScoreRow');
+    const chipColor = s => s >= 75 ? '#dcfce7;color:#15803d' : s >= 50 ? '#fef3c7;color:#b45309' : '#fee2e2;color:#b91c1c';
+    scoreRow.innerHTML = scores.map((s, i) => `
+      <div style="flex:1;text-align:center;padding:8px 4px;border-right:1px solid var(--line);${i===scores.length-1?'border-right:0':''}" >
+        <div style="font-size:9px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;">${labels[i].split(' ')[0]}</div>
+        <div style="font-size:13px;font-weight:800;background:${chipColor(s)};border-radius:4px;padding:1px 0;">${s.toFixed(0)}%</div>
+      </div>`).join('');
+  } catch(e) {
+    console.warn('Radar load failed:', e);
+  }
+}
+
+// ── AI Engine Priority Action Plan ──
+async function loadAIEngine() {
+  const el = document.getElementById('aiEngineContent');
+  try {
+    const res = await fetch('/api/risk-register');
+    const data = await res.json();
+
+    if (!data.length) {
+      el.innerHTML = `<div style="padding:32px;text-align:center;color:var(--muted);font-size:13px;">
+        <div style="margin-bottom:8px;"><i class="fa-solid fa-circle-check" style="font-size:32px;color:var(--green);"></i></div>
+        Tidak ada item risiko terbuka.<br>Input inspeksi untuk mengaktifkan rekomendasi AI.
+      </div>`;
+      return;
+    }
+
+    const top = [...data].sort((a, b) => b.risk_score - a.risk_score).slice(0, 6);
+    const priIcon = {P1: '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red2);margin-right:4px;vertical-align:middle;"></span>', P2: '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange2);margin-right:4px;vertical-align:middle;"></span>', P3: '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue2);margin-right:4px;vertical-align:middle;"></span>'};
+    const priColor = {P1: 'badge-red', P2: 'badge-orange', P3: 'badge-blue'};
+    const lvlColor = {Tinggi: '#fee2e2;color:#b91c1c', Sedang: '#fef3c7;color:#b45309', Rendah: '#dcfce7;color:#15803d'};
+
+    el.innerHTML = top.map((r, i) => `
+      <div style="padding:13px 18px;border-bottom:1px solid var(--line);${i===0?'background:linear-gradient(to right,#fff8f8,transparent);':''}" >
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:5px;">
+          <div style="font-size:12px;font-weight:700;flex:1;">
+            ${priIcon[r.prioritas]||'⚪'} ${r.jembatan_nama||r.id_jembatan} &mdash; <span style="color:var(--blue2);">${r.elemen||r.wbs_id||'-'}</span>
+          </div>
+          <div style="display:flex;gap:5px;flex-shrink:0;">
+            <span class="kpi-badge ${priColor[r.prioritas]||'badge-gray'}" style="font-size:10px;">${r.prioritas}</span>
+            <span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:${lvlColor[r.risk_level]||'#f1f5f9'};">${r.risk_level}</span>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">
+          Kerusakan: <strong style="color:var(--text2);">${r.jenis_kerusakan||'-'}</strong>
+          &nbsp;·&nbsp; Risk Score: <strong style="font-size:13px;">${Math.round(r.risk_score)}</strong>
+          &nbsp;·&nbsp; <span style="font-family:monospace;font-size:10px;color:var(--muted);">${r.wbs_id||''}</span>
+        </div>
+        <div style="font-size:11px;padding:5px 9px;background:var(--bg);border-radius:6px;color:var(--text2);">
+          <i class="fa-solid fa-chevron-right" style="font-size:9px;color:var(--blue2);margin-right:4px;"></i><strong>${r.penanganan||'-'}</strong>
+        </div>
+      </div>`).join('');
+
+    document.getElementById('aiEngineUpdated').textContent = `${data.length} item · ${new Date().toLocaleTimeString('id-ID', {hour:'2-digit',minute:'2-digit'})}`;
+  } catch(e) {
+    el.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted);">Gagal memuat data AI Engine</div>';
+  }
+}
+
+// ── Real Data Charts ──
+async function loadCharts() {
+  try {
+    const res  = await fetch('/api/dashboard/charts');
+    const data = await res.json();
+
+    // Trend Inspeksi - Line Chart
+    new Chart(document.getElementById('trendChart').getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: data.trend.labels,
+        datasets: [{
+          label: 'Inspeksi',
+          data: data.trend.data,
+          borderColor: '#2563eb',
+          backgroundColor: 'rgba(37,99,235,0.08)',
+          borderWidth: 2.5,
+          pointRadius: 4,
+          pointBackgroundColor: '#2563eb',
+          pointBorderColor: '#fff',
+          pointBorderWidth: 2,
+          fill: true,
+          tension: 0.35,
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 9 }, maxRotation: 45 } },
+          y: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 9 } }, grid: { color: 'rgba(0,0,0,.05)' } }
+        }
+      }
+    });
+
+    // Risk Distribution - Doughnut
+    new Chart(document.getElementById('riskDistChart').getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Tinggi', 'Sedang', 'Rendah'],
+        datasets: [{
+          data: [data.risk_dist.Tinggi, data.risk_dist.Sedang, data.risk_dist.Rendah],
+          backgroundColor: ['#ef4444', '#f59e0b', '#22c55e'],
+          borderWidth: 0, borderRadius: 3
+        }]
+      },
+      options: {
+        cutout: '65%',
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'right', labels: { font: { size: 10 }, boxWidth: 12, padding: 8 } }
+        }
+      }
+    });
+
+    // NK Distribution - Bar
+    const nkColors = ['#22c55e','#3b82f6','#f59e0b','#ef4444','#7f1d1d'];
+    const nkLabels = ['NK 0 Baik','NK 1 Ringan','NK 2 Sedang','NK 3 Berat','NK 4 Kritis'];
+    new Chart(document.getElementById('nkDistChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: nkLabels,
+        datasets: [{
+          data: ['0','1','2','3','4'].map(k => data.nk_dist[k]||0),
+          backgroundColor: nkColors,
+          borderRadius: 5,
+          borderWidth: 0,
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 8 }, maxRotation: 30 } },
+          y: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 9 } }, grid: { color: 'rgba(0,0,0,.05)' } }
+        }
+      }
+    });
+
+  } catch(e) {
+    console.warn('Charts load failed:', e);
+  }
+}
+
+// Init on load
+loadRadar();
+loadAIEngine();
+loadCharts();
+
+// Leaflet Map
+try {
+  const map = L.map('map', { zoomControl: true, attributionControl: false });
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+  const bridges = {{ jembatan_list | tojson }};
+  const colorMap = {Baik: '#22c55e', Sedang: '#f59e0b', Buruk: '#ef4444'};
+  const markers = [];
+
+  bridges.forEach(b => {
+    if (!b.lat || !b.lng) return;
+    const color = colorMap[b.kondisi_global] || '#94a3b8';
+    const icon = L.divIcon({
+      className: '',
+      html: `<div style="width:32px;height:32px;border-radius:50%;background:${color};border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,.3);display:grid;place-items:center;"><i class="fa-solid fa-bridge" style="font-size:13px;color:white;"></i></div>`,
+      iconSize: [32, 32], iconAnchor: [16, 16]
+    });
+    const m = L.marker([b.lat, b.lng], { icon })
+      .bindPopup(`<b>${b.nama}</b><br>${b.lokasi}<br>Kondisi: <b style="color:${color}">${b.kondisi_global}</b>`)
+      .addTo(map);
+    markers.push([b.lat, b.lng]);
+  });
+
+  if (markers.length > 0) {
+    map.fitBounds(markers, { padding: [40, 40] });
+  } else {
+    map.setView([5.5, 95.3], 11);
+  }
+} catch(e) {
+  document.getElementById('map').style.display = 'none';
+  document.getElementById('mapFallback').style.display = 'block';
+}
+</script>
+{% endblock %}

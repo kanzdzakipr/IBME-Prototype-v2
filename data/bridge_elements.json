@@ -1,0 +1,42 @@
+[
+  {
+    "id": "BRG-001",
+    "nama": "Jembatan Jalan Raya Purwakarta",
+    "lokasi": "Purwakarta, Jawa Barat",
+    "lat": -6.5569,
+    "lng": 107.4432,
+    "panjang": 120,
+    "lebar": 9,
+    "tahun_bangun": 1998,
+    "tipe": "Beton Bertulang",
+    "kondisi_global": "Sedang",
+    "elemen": [
+      {"wbs_id": "WBS-1-1-1", "nama": "Fondasi Tiang", "nk": 1, "kondisi": "Rusak Ringan"},
+      {"wbs_id": "WBS-1-2-1", "nama": "Dinding Pier + Abutment", "nk": 2, "kondisi": "Rusak Sedang"},
+      {"wbs_id": "WBS-2-1-1", "nama": "Gelagar Utama", "nk": 2, "kondisi": "Rusak Sedang"},
+      {"wbs_id": "WBS-2-2-1", "nama": "Struktur Lantai", "nk": 3, "kondisi": "Rusak Berat"},
+      {"wbs_id": "WBS-2-4-1", "nama": "Elastomer/Bearing", "nk": 3, "kondisi": "Rusak Berat"},
+      {"wbs_id": "WBS-2-3-1", "nama": "Siar Muai", "nk": 4, "kondisi": "Kritis"},
+      {"wbs_id": "WBS-3-1-1", "nama": "Railing", "nk": 1, "kondisi": "Rusak Ringan"}
+    ]
+  },
+  {
+    "id": "BRG-002",
+    "nama": "Jembatan Jalan Tol Serpong Cinere",
+    "lokasi": "Serpong-Cinere, Tangerang Selatan, Banten",
+    "lat": -6.3298,
+    "lng": 106.7628,
+    "panjang": 180,
+    "lebar": 22,
+    "tahun_bangun": 2019,
+    "tipe": "Beton Prategang (Box Girder)",
+    "kondisi_global": "Baik",
+    "elemen": [
+      {"wbs_id": "WBS-1-1-1", "nama": "Fondasi Tiang", "nk": 0, "kondisi": "Baik"},
+      {"wbs_id": "WBS-1-2-1", "nama": "Dinding Pier + Abutment", "nk": 1, "kondisi": "Rusak Ringan"},
+      {"wbs_id": "WBS-2-1-1", "nama": "Gelagar Utama", "nk": 1, "kondisi": "Rusak Ringan"},
+      {"wbs_id": "WBS-2-2-1", "nama": "Struktur Lantai", "nk": 0, "kondisi": "Baik"},
+      {"wbs_id": "WBS-2-4-1", "nama": "Elastomer/Bearing", "nk": 1, "kondisi": "Rusak Ringan"}
+    ]
+  }
+]

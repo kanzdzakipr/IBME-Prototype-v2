@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "judul": "Kebijakan Pemeliharaan Jalan dan Jembatan",
+    "kategori": "Kebijakan",
+    "sumber": "Kementerian PUPR",
+    "tahun": 2022,
+    "deskripsi": "Kebijakan nasional terkait pemeliharaan infrastruktur jalan dan jembatan di Indonesia.",
+    "url": "https://59509f9c-85d0-471c-93ae-1d19a460c198.filesusr.com/ugd/61560a_916a5309af894f39a527df90c1a6c471.pdf",
+    "tags": ["kebijakan", "pemeliharaan", "PUPR"]
+  },
+  {
+    "id": 2,
+    "judul": "Kebijakan Manajemen Aset Infrastruktur",
+    "kategori": "Kebijakan",
+    "sumber": "Kementerian PUPR",
+    "tahun": 2020,
+    "deskripsi": "Panduan manajemen aset infrastruktur berbasis siklus hidup.",
+    "url": "#",
+    "tags": ["aset", "manajemen", "infrastruktur"]
+  },
+  {
+    "id": 3,
+    "judul": "ISO 55001: Asset Management System",
+    "kategori": "Pedoman",
+    "sumber": "ISO",
+    "tahun": 2014,
+    "deskripsi": "Standar internasional sistem manajemen aset.",
+    "url": "#",
+    "tags": ["ISO", "aset", "standar"]
+  },
+  {
+    "id": 4,
+    "judul": "Pedoman Teknis Pemeliharaan Jembatan",
+    "kategori": "Pedoman",
+    "sumber": "Bina Marga",
+    "tahun": 2021,
+    "deskripsi": "Pedoman teknis pelaksanaan pemeliharaan jembatan beton nasional.",
+    "url": "https://862930fa-b53e-44d9-baaf-f4dacd707060.filesusr.com/ugd/609905_778d14d255394b8fbf6b8570e4862ccf.pdf",
+    "tags": ["pedoman", "teknis", "jembatan"]
+  },
+  {
+    "id": 5,
+    "judul": "SOP Pemeliharaan Jembatan Beton",
+    "kategori": "SOP",
+    "sumber": "BrIMMS",
+    "tahun": 2024,
+    "deskripsi": "Prosedur penyelenggaraan pemeliharaan dan perawatan jembatan beton. Mencakup tugas dan tanggung jawab organisasi proyek.",
+    "url": "https://59509f9c-85d0-471c-93ae-1d19a460c198.filesusr.com/ugd/61560a_916a5309af894f39a527df90c1a6c471.pdf",
+    "tags": ["SOP", "prosedur", "pemeliharaan"]
+  },
+  {
+    "id": 6,
+    "judul": "Instruksi Kerja Pemeliharaan Jembatan",
+    "kategori": "SOP",
+    "sumber": "BrIMMS",
+    "tahun": 2024,
+    "deskripsi": "Instruksi kerja sistematis berdasarkan prosedur yang telah ditetapkan untuk pemeliharaan jembatan.",
+    "url": "https://59509f9c-85d0-471c-93ae-1d19a460c198.filesusr.com/ugd/61560a_c3f0739877af45289a7f070746dbbcdd.pdf",
+    "tags": ["instruksi", "kerja", "prosedur"]
+  },
+  {
+    "id": 7,
+    "judul": "Data Kerusakan Jembatan (PUPR 2021)",
+    "kategori": "Pedoman",
+    "sumber": "PUPR",
+    "tahun": 2021,
+    "deskripsi": "Data referensi kerusakan jembatan nasional dan kriteria penanganan berdasarkan Nilai Kondisi (NK 0-4).",
+    "url": "https://59509f9c-85d0-471c-93ae-1d19a460c198.filesusr.com/ugd/61560a_a6c250f7dd684e009df9d9c43eebb037.pdf",
+    "tags": ["kerusakan", "data", "kondisi", "NK"]
+  },
+  {
+    "id": 8,
+    "judul": "Checklist Inspeksi Jembatan",
+    "kategori": "SOP",
+    "sumber": "BrIMMS",
+    "tahun": 2024,
+    "deskripsi": "Dokumen checklist lengkap untuk seluruh kegiatan inspeksi jembatan beton.",
+    "url": "https://59509f9c-85d0-471c-93ae-1d19a460c198.filesusr.com/ugd/61560a_aec3b961ce9449008a276f10e5478999.pdf",
+    "tags": ["checklist", "inspeksi", "form"]
+  },
+  {
+    "id": 9,
+    "judul": "Manual Mutu Sistem Pemeliharaan Jembatan",
+    "kategori": "Pedoman",
+    "sumber": "BrIMMS",
+    "tahun": 2024,
+    "deskripsi": "Manual mutu yang mencakup kebijakan, sasaran, SOP, instruksi kerja, dan rekaman mutu sistem pemeliharaan.",
+    "url": "#",
+    "tags": ["mutu", "manual", "SMM"]
+  },
+  {
+    "id": 10,
+    "judul": "Panduan BIM untuk Pemeliharaan Infrastruktur",
+    "kategori": "Lainnya",
+    "sumber": "Kementerian PUPR",
+    "tahun": 2023,
+    "deskripsi": "Panduan implementasi Building Information Modeling (BIM) untuk kegiatan pemeliharaan infrastruktur jembatan.",
+    "url": "#",
+    "tags": ["BIM", "digital", "teknologi"]
+  }
+]

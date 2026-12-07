@@ -1,0 +1,24 @@
+CARA MEMBUKA IBME
+
+Folder aplikasi: D:\MATERI BELAJAR\Disertasi\IBME-Prototype
+
+1. Klik dua kali MULAI-IBME.bat.
+2. Browser membuka http://127.0.0.1:4532/agent-office.
+3. Masuk memakai akun yang sudah digunakan sebelumnya.
+4. Biarkan jendela server tetap terbuka selama aplikasi digunakan.
+5. Setelah komputer dinyalakan ulang, jalankan MULAI-IBME.bat lagi.
+
+Data kerja disimpan di data/local/bridge.db. Kunci sesi di
+data/local/secret.key ikut dipindahkan. Jangan hapus data/local.
+Dokumen, unggahan, template, dan lingkungan Python ada di folder ini.
+
+Peluncur memakai venv/Scripts/python.exe di folder ini, tanpa memakai
+folder aplikasi asli atau salinannya. Python dasar yang sudah terpasang
+di komputer tetap diperlukan. Untuk komputer lain, siapkan Python dan
+buat ulang venv lewat SIAPKAN-RUNTIME.bat sesuai lingkungan tujuan.
+
+Menu pengujian: http://127.0.0.1:4532/testing-guide
+Menu pembuktian: http://127.0.0.1:4532/innovation-evaluation
+
+MIGRASI-VERIFIKASI.json mencatat hash salinan awal sebelum pembaruan
+peluncur. Data kerja dapat berubah sesudah server kembali dijalankan.

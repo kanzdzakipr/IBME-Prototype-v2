@@ -1,0 +1,108 @@
+{
+  "version": "IBME-Evidence-0.5",
+  "sources": [
+    {
+      "id": "bridge",
+      "file": "JM-159-2022-Jembatan.pdf",
+      "sha256": "b82be1e975bc26b2e0c0a61fa6094471f5fa20a71a65528f04aecec0bf55636d",
+      "title": "Pedoman Pemeriksaan Jembatan di Lingkungan Jasa Marga Group",
+      "number": "159/KPTS/2022",
+      "date": "2022-12-13",
+      "scope": "Jembatan dalam lingkungan Jasa Marga Group",
+      "pages": [
+        53,
+        54,
+        55,
+        57,
+        241
+      ]
+    },
+    {
+      "id": "slope",
+      "file": "JM-175-2023-Lereng.pdf",
+      "sha256": "5e5e15037b17177c6b67b0c5e2ce9140e000406f1f95ffc834f0e310d2cc4725",
+      "title": "Pedoman Pemeriksaan Lereng Jalan di Lingkungan Jasa Marga Group",
+      "number": "175/KPTS/2023",
+      "date": "2023-12-29",
+      "scope": "Lereng jalan; referensi konteks, bukan metode NK jembatan",
+      "pages": [
+        19,
+        92
+      ]
+    }
+  ],
+  "rules": {
+    "bridge_detail": "NK=S+R+K+F+P; faktor biner 0/1; K=1 bila persentase rusak ≥30% struktural atau ≥50% nonstruktural. Penilaian elemen Level 4/5; bukan agregasi NK seluruh jembatan.",
+    "recommendation": "Uraian utama 8.3.5.3 PDF 56–57: NK≤2 rutin/periodik; NK3–4 pemeriksaan khusus; NK5 rehabilitasi/penggantian. Data tidak cukup memerlukan pemeriksaan lanjut.",
+    "discrepancy": "Contoh form PDF241 mencantumkan batas NK<2 dan 2≤NK≤4 yang berbeda dari uraian utama. Prototype memilih uraian utama sebagai draft aturan, mencatat versi dan meminta verifikasi reviewer.",
+    "slope": "Bagian 9.3 PDF92 memakai R=0,9H+C. Tabel batas kategori memiliki celah batas; klasifikasi otomatis lereng belum diimplementasikan."
+  },
+  "workflow": [
+    {
+      "id": "verify",
+      "name": "Verifikasi bukti dan lingkup",
+      "predecessors": [],
+      "days": 1,
+      "basis": "Aktivitas prototype; durasi diisi pengguna"
+    },
+    {
+      "id": "permit",
+      "name": "Persiapan akses, metode dan izin kerja",
+      "predecessors": [
+        "verify"
+      ],
+      "days": 1,
+      "basis": "Pola SOP Gelagar Utama pengguna; durasi contoh bukan durasi SOP"
+    },
+    {
+      "id": "work",
+      "name": "Pelaksanaan lingkup yang disetujui",
+      "predecessors": [
+        "permit"
+      ],
+      "days": 4,
+      "basis": "Volume / produktivitas input"
+    },
+    {
+      "id": "qa",
+      "name": "QA, inspeksi ulang dan pembaruan aset",
+      "predecessors": [
+        "work"
+      ],
+      "days": 1,
+      "basis": "Aktivitas prototype; kriteria penerimaan wajib diisi"
+    }
+  ],
+  "mapping": {
+    "sop_component": "1.2.1.1 Gelagar Utama",
+    "asset_wbs": "WBS-2-1-1",
+    "status": "Padanan kerja untuk pilot; lingkup harus dikonfirmasi pemeriksa",
+    "bim_guid": "Diisi sesuai model pengguna; tidak dibuat seolah GUID lapangan"
+  },
+  "construct_mapping": {
+    "asset_traceability": [
+      "X1",
+      "X4",
+      "X6"
+    ],
+    "authority_safety_quality": [
+      "X2",
+      "X3"
+    ],
+    "knowledge_feedback": [
+      "X5",
+      "X7"
+    ],
+    "condition_decision": [
+      "Y1.1",
+      "Y1.3.1"
+    ],
+    "cost_time_coordination": [
+      "Y1.2"
+    ],
+    "learning_adaptation": [
+      "Y1.3.2",
+      "Y1.3.3"
+    ]
+  }
+}

@@ -1,0 +1,306 @@
+{% extends 'base.html' %}
+{% block title %}Database & Dokumen{% endblock %}
+{% block page_title %}Database & Knowledge Management{% endblock %}
+{% block page_sub %}Pusat informasi, dokumen, dan referensi pemeliharaan{% endblock %}
+
+{% block content %}
+
+{% macro doc_table(kategori) %}
+<div class="card">
+  <div class="card-header">
+    <i class="fa-solid fa-folder card-icon"></i>
+    <h3>Daftar {{ kategori }}</h3>
+    <div class="card-header-action">
+      <span class="kpi-badge badge-blue">
+        {{ docs | selectattr('kategori', 'equalto', kategori) | list | length }} dokumen
+      </span>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Judul Dokumen</th><th>Sumber</th><th>Tahun</th><th>Aksi</th></tr>
+      </thead>
+      <tbody>
+        {% set ns = namespace(found=false) %}
+        {% for d in docs %}
+          {% if d.kategori == kategori %}
+            {% set ns.found = true %}
+            <tr>
+              <td>
+                <div style="font-weight:600;font-size:13px;">{{ d.judul }}</div>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px;">
+                  {{ (d.deskripsi or '')[:90] }}{% if (d.deskripsi or '')|length > 90 %}...{% endif %}
+                </div>
+              </td>
+              <td style="color:var(--muted);font-size:12px;white-space:nowrap;">{{ d.sumber }}</td>
+              <td><span class="kpi-badge badge-gray">{{ d.tahun }}</span></td>
+              <td style="white-space:nowrap;">
+                <button class="btn btn-outline btn-sm"
+                  onclick='showDetail({{ d.id }}, {{ d.judul|tojson }}, {{ (d.deskripsi or "")|tojson }}, {{ d.sumber|tojson }}, {{ d.tahun }}, {{ (d.url or "#")|tojson }})'>
+                  Lihat
+                </button>
+                {% if d.url and d.url != '#' %}
+                <a href="{{ d.url }}" target="_blank" class="btn btn-primary btn-sm" style="margin-left:4px;">Unduh</a>
+                {% endif %}
+              </td>
+            </tr>
+          {% endif %}
+        {% endfor %}
+        {% if not ns.found %}
+          <tr>
+            <td colspan="4" style="text-align:center;color:var(--muted);padding:32px;">
+              Tidak ada dokumen {{ kategori }}
+            </td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endmacro %}
+
+<!-- Tab Nav -->
+<div style="display:flex;gap:4px;margin-bottom:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:6px;overflow-x:auto;">
+  {% for tab in ['Kebijakan','Pedoman','SOP','Organisasi','WBS','Lainnya'] %}
+  <button class="tab-btn {% if loop.first %}active{% endif %}" onclick="switchTab('{{ tab }}', this)"
+    style="flex:1;white-space:nowrap;padding:8px 10px;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;min-width:90px;
+    background:{% if loop.first %}var(--blue2){% else %}transparent{% endif %};
+    color:{% if loop.first %}white{% else %}var(--muted){% endif %};font-family:inherit;transition:all .15s;">
+    {{ tab }}
+  </button>
+  {% endfor %}
+</div>
+
+<div class="grid g2 db-layout" style="grid-template-columns: 1.4fr 1fr; align-items: start;">
+
+  <!-- Left: Tab Panels -->
+  <div>
+    <div id="panel-Kebijakan" class="tab-panel" style="display:block;">{{ doc_table('Kebijakan') }}</div>
+    <div id="panel-Pedoman" class="tab-panel" style="display:none;">{{ doc_table('Pedoman') }}</div>
+    <div id="panel-SOP" class="tab-panel" style="display:none;">{{ doc_table('SOP') }}</div>
+    <div id="panel-Lainnya" class="tab-panel" style="display:none;">{{ doc_table('Lainnya') }}</div>
+
+    <div id="panel-Organisasi" class="tab-panel" style="display:none;">
+      <div class="card">
+        <div class="card-header"><i class="fa-solid fa-building card-icon"></i><h3>Struktur Organisasi</h3></div>
+        <div class="card-body"><div id="orgChart" style="overflow-x:auto;padding:8px 0;"></div></div>
+      </div>
+    </div>
+
+    <div id="panel-WBS" class="tab-panel" style="display:none;">
+      <div class="card">
+        <div class="card-header"><i class="fa-solid fa-sitemap card-icon"></i><h3>Work Breakdown Structure (WBS)</h3></div>
+        <div class="card-body">
+          <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">
+            WBS Pemeliharaan Jembatan Beton - 4 level dekomposisi berdasarkan PMI 2019 dan Bina Marga.
+          </p>
+          <div id="wbsTree"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Knowledge Search + Detail + NK Reference -->
+  <div style="display:flex;flex-direction:column;gap:16px;">
+
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-magnifying-glass card-icon"></i><h3>Knowledge Base</h3></div>
+      <div class="card-body">
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <input type="text" id="searchInput" class="form-control" placeholder="Cari dokumen, SOP, kebijakan..." oninput="searchDocs()" style="flex:1;">
+          <button class="btn btn-primary" onclick="searchDocs()">Cari</button>
+        </div>
+        <div id="searchResults" style="display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;">
+          <div style="text-align:center;color:var(--muted);font-size:13px;padding:24px 0;">
+            Ketik kata kunci untuk mencari dokumen...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="detailPanel" style="display:none;">
+      <div class="card-header">
+        <i class="fa-solid fa-file-lines card-icon"></i>
+        <h3 id="detailTitle">Detail Dokumen</h3>
+        <div class="card-header-action"><button class="topbar-btn" onclick="document.getElementById('detailPanel').style.display='none'">✕</button></div>
+      </div>
+      <div class="card-body" id="detailBody"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-chart-bar card-icon"></i><h3>Skala Nilai Kondisi (NK)</h3></div>
+      <div class="card-body">
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          {% for nk, label, desc, badge in [
+            (0,'Baik','Tanpa kerusakan, pemeliharaan rutin','badge-green'),
+            (1,'Rusak Ringan','Kerusakan sedikit, tidak mengganggu fungsi','badge-blue'),
+            (2,'Rusak Sedang','Perlu pemantauan dan pemeliharaan','badge-orange'),
+            (3,'Rusak Berat','Berpotensi serius dalam 12 bulan','badge-red'),
+            (4,'Kritis','Perhatian dan penanganan segera','badge-red'),
+          ] %}
+          <div style="display:flex;align-items:flex-start;gap:10px;padding:8px;border-radius:8px;background:#f8fafc;">
+            <span class="kpi-badge {{ badge }}" style="flex-shrink:0;min-width:34px;justify-content:center;">NK{{ nk }}</span>
+            <div>
+              <div style="font-weight:600;font-size:12px;">{{ label }}</div>
+              <div style="font-size:11px;color:var(--muted);">{{ desc }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <div style="margin-top:12px;padding:10px;background:#fff7ed;border-radius:8px;border:1px solid #fed7aa;">
+          <div style="font-size:11px;font-weight:700;color:#c2410c;margin-bottom:4px;">Kriteria Penanganan</div>
+          <div style="font-size:11px;color:#7c2d12;line-height:1.6;">
+            <strong>P1 (Darurat):</strong> NK=4, kritis<br>
+            <strong>P2 (Segera):</strong> NK=3, struktural<br>
+            <strong>P3 (Tangguhkan):</strong> NK≤2, non-struktural
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block head %}
+<style>
+  @media (max-width: 900px) { .db-layout { grid-template-columns: 1fr !important; } }
+  @media (max-width: 480px) {
+    /* Sembunyikan kolom Sumber (col2) supaya tabel 3 kolom muat di mobile */
+    .db-layout .table-wrap th:nth-child(2),
+    .db-layout .table-wrap td:nth-child(2) { display: none; }
+  }
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const WBS_DATA = {{ wbs_data | safe }};
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+  document.querySelectorAll('.tab-btn').forEach(b => { b.style.background='transparent'; b.style.color='var(--muted)'; });
+  document.getElementById('panel-' + name).style.display = 'block';
+  btn.style.background = 'var(--blue2)'; btn.style.color = 'white';
+  if (name === 'WBS') renderWBS();
+  if (name === 'Organisasi') renderOrg();
+}
+
+function showDetail(id, judul, deskripsi, sumber, tahun, url) {
+  document.getElementById('detailPanel').style.display = 'block';
+  document.getElementById('detailTitle').textContent = judul;
+  document.getElementById('detailBody').innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="kpi-badge badge-blue">${sumber}</span>
+        <span class="kpi-badge badge-gray">${tahun}</span>
+      </div>
+      <p style="font-size:13px;color:var(--text2);line-height:1.7;">${deskripsi}</p>
+      ${url && url !== '#'
+        ? `<a href="${url}" target="_blank" class="btn btn-primary btn-sm" style="align-self:flex-start;"><i class="fa-solid fa-download"></i> Unduh Dokumen</a>`
+        : `<p style="font-size:12px;color:var(--muted);">Dokumen belum tersedia untuk diunduh.</p>`}
+    </div>`;
+  document.getElementById('detailPanel').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+async function searchDocs() {
+  const q = document.getElementById('searchInput').value.trim();
+  const container = document.getElementById('searchResults');
+  if (q.length < 2) {
+    container.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:13px;padding:24px 0;">Ketik min. 2 karakter...</div>';
+    return;
+  }
+  const res = await fetch(`/api/documents/search?q=${encodeURIComponent(q)}`);
+  const data = await res.json();
+  if (!data.length) {
+    container.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:13px;padding:24px 0;">Tidak ditemukan hasil untuk "<b>${q}</b>"</div>`;
+    return;
+  }
+  container.innerHTML = data.map(d => `
+    <div style="padding:12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:all .15s;"
+      onmouseover="this.style.borderColor='var(--blue2)'" onmouseout="this.style.borderColor='var(--line)'"
+      onclick='showDetail(${d.id}, ${JSON.stringify(d.judul)}, ${JSON.stringify(d.deskripsi||"")}, ${JSON.stringify(d.sumber)}, ${d.tahun}, ${JSON.stringify(d.url||"#")})'>
+      <div style="display:flex;align-items:flex-start;gap:10px;">
+        <i class="fa-solid fa-file-lines" style="font-size:18px;color:var(--blue2);flex-shrink:0;margin-top:2px;"></i>
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:600;font-size:13px;">${d.judul}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">${d.sumber} · ${d.tahun}</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:4px;">${(d.deskripsi||'').substring(0,100)}...</div>
+          <div style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap;">
+            ${(d.tags||[]).map(t => `<span class="kpi-badge badge-gray">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderWBS() {
+  const container = document.getElementById('wbsTree');
+  if (container.dataset.rendered) return;
+  container.dataset.rendered = '1';
+  container.innerHTML = buildTreeHTML(WBS_DATA);
+}
+
+function buildTreeHTML(node, depth=0) {
+  const colors = ['#1d4ed8','#0369a1','#047857','#7c3aed'];
+  const bgs = ['#eff6ff','#f0fdf4','#f8fafc','#faf5ff'];
+  const borders = ['#bfdbfe','#bbf7d0','var(--line)','#ddd6fe'];
+  const color = colors[Math.min(depth, colors.length-1)];
+  const bg = bgs[Math.min(depth, bgs.length-1)];
+  const border = borders[Math.min(depth, borders.length-1)];
+  const hasChildren = node.children && node.children.length > 0;
+  const id = 'wbs-' + node.id;
+  return `
+    <div style="margin-left:${depth * 18}px;margin-bottom:3px;">
+      <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;
+        background:${bg};border:1px solid ${border};
+        cursor:${hasChildren ? 'pointer' : 'default'};transition:all .15s;"
+        ${hasChildren ? `onclick="toggleNode('${id}')"` : ''}>
+        ${hasChildren
+          ? `<span id="${id}-toggle" style="font-size:9px;color:${color};font-weight:800;display:inline-block;transition:transform .2s;width:10px;">▶</span>`
+          : `<span style="font-size:9px;color:var(--muted);width:10px;">•</span>`}
+        <span style="font-size:10px;font-weight:700;color:${color};font-family:monospace;">${node.code}</span>
+        <span style="font-size:13px;font-weight:${depth<=1?'700':'500'};color:var(--text);">${node.name}</span>
+      </div>
+      ${hasChildren ? `<div id="${id}-children" style="display:none;margin-top:2px;">${node.children.map(c=>buildTreeHTML(c,depth+1)).join('')}</div>` : ''}
+    </div>`;
+}
+
+function toggleNode(id) {
+  const c = document.getElementById(id+'-children');
+  const t = document.getElementById(id+'-toggle');
+  if (!c) return;
+  const open = c.style.display !== 'none';
+  c.style.display = open ? 'none' : 'block';
+  if (t) t.style.transform = open ? '' : 'rotate(90deg)';
+}
+
+function renderOrg() {
+  const container = document.getElementById('orgChart');
+  if (container.dataset.rendered) return;
+  container.dataset.rendered = '1';
+  const node = (label, color, children='') => `
+    <div style="display:flex;flex-direction:column;align-items:center;">
+      <div style="padding:9px 18px;background:${color};color:white;border-radius:8px;font-weight:600;font-size:12px;white-space:nowrap;">${label}</div>
+      ${children ? `<div style="width:2px;height:14px;background:#cbd5e1;"></div>${children}` : ''}
+    </div>`;
+  container.innerHTML = `
+    <div style="display:flex;flex-direction:column;align-items:center;gap:0;font-size:12px;">
+      ${node('Direktur Jenderal', '#1d4ed8',
+        `<div style="display:flex;gap:20px;align-items:flex-start;">
+          ${node('Direktur Bina Teknik','#0369a1',
+            `<div style="width:2px;height:14px;background:#cbd5e1;margin:0 auto;"></div>
+            ${node('Kepala Balai','#047857',
+              `<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                ${['Manager Aset','Koordinator','Pengawas','Pelaksana'].map(r =>
+                  `<div style="padding:6px 12px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:7px;font-weight:600;color:var(--text2);">${r}</div>`
+                ).join('')}
+              </div>`)}`
+          )}
+        </div>`
+      )}
+    </div>`;
+}
+</script>
+{% endblock %}

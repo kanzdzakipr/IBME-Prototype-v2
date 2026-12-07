@@ -1,0 +1,1097 @@
+{% extends 'base.html' %}
+{% block title %}Inspeksi & Form{% endblock %}
+{% block page_title %}Inspeksi & Form{% endblock %}
+{% block page_sub %}Input dan pengelolaan data inspeksi serta form lainnya{% endblock %}
+
+{% block topbar_actions %}
+<button class="topbar-btn primary" onclick="openModalWithType('Rutin','Inspeksi Rutin','')">+ Inspeksi Baru</button>
+{% endblock %}
+
+{% block head %}
+<style>
+  @media (max-width: 900px) { .insp-main-layout { grid-template-columns: 1fr !important; } }
+  @media (max-width: 480px) {
+    /* Inspeksi table: hide Elemen (col4) dan Risk (col7) - terlalu lebar di mobile */
+    #inspeksiTable th:nth-child(4), #inspeksiTable td:nth-child(4),
+    #inspeksiTable th:nth-child(7), #inspeksiTable td:nth-child(7) { display: none; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Tab Nav -->
+<div style="display:flex;gap:4px;margin-bottom:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:6px;overflow-x:auto;">
+  {% set tabs = [('inspeksi','Inspeksi'),('risiko','Risk Register'),('pemeliharaan','Pemeliharaan'),('lainnya','Lainnya')] %}
+  {% for key, label in tabs %}
+  <button class="tab-btn {% if loop.first %}active{% endif %}" onclick="switchTab('{{ key }}', this)"
+    style="white-space:nowrap;padding:8px 14px;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;
+    background:{% if loop.first %}var(--blue2){% else %}transparent{% endif %};
+    color:{% if loop.first %}white{% else %}var(--muted){% endif %};font-family:inherit;transition:all .15s;flex-shrink:0;">
+    {{ label }}
+  </button>
+  {% endfor %}
+</div>
+
+<!-- TAB: Inspeksi -->
+<div id="panel-inspeksi" class="tab-panel">
+  <div class="grid g2 insp-main-layout" style="grid-template-columns:1fr 1fr;align-items:start;">
+
+    <!-- Quick Stats -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:12px;">
+        <div class="kpi-card">
+          <div class="kpi-label">Total</div>
+          <div class="kpi-value" id="statTotal">{{ inspeksi_list|length }}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Bulan Ini</div>
+          <div class="kpi-value" style="color:var(--blue2);" id="statBulan">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Kritis</div>
+          <div class="kpi-value" style="color:var(--red);" id="statKritis">0</div>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="card">
+        <div class="card-header"><i class="fa-solid fa-magnifying-glass card-icon"></i><h3>Filter & Pencarian</h3></div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+          <input type="text" class="form-control" id="filterText" placeholder="Cari nama jembatan, inspector..." oninput="filterTable()">
+          <div style="display:flex;gap:8px;">
+            <select class="form-control" id="filterKondisi" onchange="filterTable()">
+              <option value="">Semua Kondisi</option>
+              <option>Baik</option>
+              <option>Rusak Ringan</option>
+              <option>Rusak Sedang</option>
+              <option>Rusak Berat</option>
+              <option>Kritis</option>
+            </select>
+            <select class="form-control" id="filterTipe" onchange="filterTable()">
+              <option value="">Semua Tipe</option>
+              <option>Rutin</option>
+              <option>Detail</option>
+              <option>Khusus</option>
+              <option>Inventarisasi</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Lainnya Links -->
+      <div class="card">
+        <div class="card-header"><i class="fa-solid fa-rectangle-list card-icon"></i><h3>Form Tersedia</h3></div>
+        <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          {% set forms = [
+            ('Inventarisasi','Inventarisasi','Pemeriksaan lengkap seluruh elemen'),
+            ('Rutin','Inspeksi Rutin','Pemeriksaan berkala rutin'),
+            ('Detail','Inspeksi Detail','Pemeriksaan teknis mendalam'),
+            ('Khusus','Inspeksi Khusus','Pemeriksaan kondisi darurat / pasca bencana'),
+            ('Pemeliharaan','Pemeliharaan','Perencanaan dan pelaksanaan pemeliharaan'),
+            ('Perbaikan','Perbaikan','Dokumentasi pekerjaan perbaikan'),
+            ('Penggantian','Penggantian','Penggantian elemen jembatan'),
+            ('Inventarisasi','Penambahan Elemen','Input elemen baru ke sistem'),
+          ] %}
+          {% for tipe, title, desc in forms %}
+          <div style="padding:10px;border:1px solid var(--line);border-radius:9px;cursor:pointer;transition:all .15s;"
+            onmouseover="this.style.borderColor='var(--blue2)'" onmouseout="this.style.borderColor='var(--line)'"
+            onclick="openModalWithType('{{ tipe }}', '{{ title }}', '')">
+            <div style="font-size:12px;font-weight:700;margin-bottom:2px;">{{ title }}</div>
+            <div style="font-size:11px;color:var(--muted);">{{ desc }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Inspection Log Table -->
+    <div class="card" style="max-height:700px;overflow-y:auto;">
+      <div class="card-header">
+        <i class="fa-solid fa-clipboard-list card-icon"></i>
+        <h3>Inspection Log</h3>
+        <div class="card-header-action">
+          <button class="topbar-btn" onclick="loadInspeksi()">↻ Refresh</button>
+        </div>
+      </div>
+      <div class="table-wrap" id="inspeksiTableWrap">
+        <table id="inspeksiTable">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Jembatan</th>
+              <th>Tipe</th>
+              <th>Elemen</th>
+              <th>NK</th>
+              <th>Kondisi</th>
+              <th>Risk</th>
+            </tr>
+          </thead>
+          <tbody id="inspeksiTableBody">
+            {% if inspeksi_list %}
+              {% for ins in inspeksi_list %}
+              <tr class="ins-row"
+                data-jembatan="{{ ins.jembatan_nama or '' }}"
+                data-kondisi="{{ ins.kondisi or '' }}"
+                data-tipe="{{ ins.tipe_inspeksi or '' }}">
+                <td style="white-space:nowrap;font-size:12px;color:var(--muted);">{{ ins.tanggal }}</td>
+                <td><strong style="font-size:12px;">{{ ins.jembatan_nama or ins.id_jembatan }}</strong></td>
+                <td><span class="kpi-badge badge-blue" style="font-size:10px;">{{ ins.tipe_inspeksi }}</span></td>
+                <td style="font-size:12px;color:var(--text2);">{{ ins.elemen or '-' }}</td>
+                <td><strong class="font-mono">{{ ins.nk }}</strong></td>
+                <td>
+                  <span class="kpi-badge {% if ins.kondisi == 'Baik' %}badge-green{% elif 'Ringan' in (ins.kondisi or '') %}badge-blue{% elif 'Sedang' in (ins.kondisi or '') %}badge-orange{% else %}badge-red{% endif %}" style="font-size:10px;">
+                    {{ ins.kondisi }}
+                  </span>
+                </td>
+                <td>
+                  <span style="font-weight:700;font-size:12px;color:var({% if ins.severity and ins.probability and ins.impact and (ins.severity * ins.probability * ins.impact) >= 48 %}--red{% elif ins.severity and ins.probability and ins.impact and (ins.severity * ins.probability * ins.impact) >= 18 %}--orange{% else %}--green{% endif %});">
+                    {{ (ins.severity or 1) * (ins.probability or 1) * (ins.impact or 1) }}
+                  </span>
+                </td>
+              </tr>
+              {% endfor %}
+            {% else %}
+              <tr id="emptyRow">
+                <td colspan="7" style="text-align:center;color:var(--muted);padding:40px;">
+                  Belum ada data inspeksi.<br>
+                  <button class="btn btn-primary btn-sm mt-2" onclick="openModal('formModal')">＋ Input Inspeksi Pertama</button>
+                </td>
+              </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB: Risiko -->
+<div id="panel-risiko" class="tab-panel" style="display:none;">
+  <div class="card">
+    <div class="card-header"><i class="fa-solid fa-triangle-exclamation card-icon"></i><h3>Risk Register</h3>
+      <div class="card-header-action">
+        <button class="topbar-btn" onclick="loadRiskRegister()">↻ Muat Data</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Jembatan</th><th>Elemen / WBS</th><th>Kerusakan</th>
+            <th>P</th><th>I</th><th>S</th><th>Risk Score</th><th>Level</th>
+            <th>Penanganan</th><th>Prioritas</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="riskTableBody">
+          <tr><td colspan="12" style="text-align:center;color:var(--muted);padding:32px;">Klik "Muat Data" untuk menampilkan risk register</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- TAB: Pemeliharaan -->
+<div id="panel-pemeliharaan" class="tab-panel" style="display:none;">
+
+  <!-- Form Cards -->
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-header">
+      <i class="fa-solid fa-screwdriver-wrench card-icon"></i>
+      <h3>Input Form Pemeliharaan</h3>
+      <div class="card-header-action">
+        <button class="topbar-btn primary" onclick="openModalWithType('Pemeliharaan','Form Pemeliharaan','')">＋ Form Baru</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;">
+        {% for title, desc, color, tipe in [
+          ('Pemeliharaan','Kegiatan pemeliharaan berkala jembatan','badge-blue','Pemeliharaan'),
+          ('Perbaikan','Dokumentasi pekerjaan perbaikan struktural','badge-orange','Perbaikan'),
+          ('Penggantian','Penggantian komponen atau elemen jembatan','badge-red','Penggantian'),
+        ] %}
+        <div style="padding:14px;border:1px solid var(--line);border-radius:var(--radius);cursor:pointer;transition:all .15s;"
+          onmouseover="this.style.borderColor='var(--blue2)'" onmouseout="this.style.borderColor='var(--line)'"
+          onclick="openModalWithType('{{ tipe }}', '{{ title }}', '')">
+          <span class="kpi-badge {{ color }}" style="display:inline-block;font-size:10px;margin-bottom:8px;">{{ title }}</span>
+          <p style="font-size:12px;color:var(--text2);margin-bottom:8px;font-weight:500;">{{ desc }}</p>
+          <span style="font-size:11px;color:var(--blue2);font-weight:600;">Buka Form</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Log Pekerjaan -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-list-check card-icon"></i>
+      <h3>Log Pekerjaan</h3>
+      <div class="card-header-action" style="display:flex;gap:8px;align-items:center;">
+        <span id="pemLogCount" style="font-size:11px;color:var(--muted);"></span>
+        <button class="topbar-btn" onclick="loadPemeliharaanLog()">↻ Refresh</button>
+      </div>
+    </div>
+
+    <!-- KPI mini row -->
+    <div id="pemKpiRow" style="display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);">
+      {% for label, id_el, color in [('Total','pemKpiTotal','var(--text)'),('Pemeliharaan','pemKpiPem','var(--blue2)'),('Perbaikan','pemKpiPer','var(--orange)'),('Penggantian','pemKpiPen','var(--red)')] %}
+      <div style="padding:12px 16px;{% if not loop.last %}border-right:1px solid var(--line);{% endif %}">
+        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700;">{{ label }}</div>
+        <div style="font-size:22px;font-weight:800;color:{{ color }};margin-top:2px;" id="{{ id_el }}">-</div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="table-wrap" id="pemTableWrap">
+      <table id="pemTable">
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Jembatan</th>
+            <th>Tipe</th>
+            <th>Elemen</th>
+            <th>Pekerjaan</th>
+            <th>Biaya</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="pemTableBody">
+          <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:32px;">Memuat data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- TAB: Lainnya -->
+<div id="panel-lainnya" class="tab-panel" style="display:none;">
+  <div class="card">
+    <div class="card-header"><i class="fa-solid fa-grip card-icon"></i><h3>Form & Modul Lainnya</h3></div>
+    <div class="card-body">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">
+        {% set lainnya = [
+          ('Dashboard','Monitoring kondisi jembatan real-time','dashboard','link'),
+          ('Perbaikan','Dokumentasi pekerjaan perbaikan elemen','Perbaikan','form'),
+          ('Risk Register','Kelola dan update status risiko','risk_register','link'),
+          ('AI Decision','Analisis prioritas berbasis rule-based AI','ai_decision','link'),
+          ('Drone Route','Perencanaan jalur inspeksi UAV','drone_route','link'),
+          ('Laser Scanner','Simulasi TLS point cloud','laser_scanner','link'),
+          ('Laporan','Generate laporan inspeksi per jembatan','laporan','link'),
+          ('Penggantian','Penggantian komponen jembatan','Penggantian','form'),
+        ] %}
+        {% for title, desc, target, action in lainnya %}
+        <div style="padding:14px;border:1px solid var(--line);border-radius:var(--radius);cursor:pointer;transition:all .15s;"
+          onmouseover="this.style.borderColor='var(--blue2)';this.style.background='#f8fafc'"
+          onmouseout="this.style.borderColor='var(--line)';this.style.background='white'"
+          {% if action == 'link' %}onclick="window.location.href='{{ url_for('pages.' ~ target) if target not in ['dashboard'] else url_for('dashboard.index') }}'"
+          {% else %}onclick="openModalWithType('{{ target }}', '{{ title }}', '')"{% endif %}>
+          <div style="font-weight:700;font-size:13px;margin-bottom:4px;">{{ title }}</div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">{{ desc }}</div>
+          <span class="kpi-badge badge-blue" style="font-size:10px;">{% if action == 'link' %}Buka{% else %}Form{% endif %}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Form Dinamis -->
+<style>
+  .fm { display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;overflow-y:auto;padding:12px; }
+  .fm-box { max-width:720px;margin:0 auto;background:white;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.25);display:flex;flex-direction:column; }
+  .fm-head { padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;position:sticky;top:0;background:white;border-radius:18px 18px 0 0;z-index:2; }
+  .fm-head h2 { font-size:16px;font-weight:800;margin:0; }
+  .fm-head p  { font-size:11px;color:var(--muted);margin:0; }
+  .fm-body { padding:18px 20px;overflow-y:auto; }
+  .fm-foot { padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;position:sticky;bottom:0;background:white;border-radius:0 0 18px 18px; }
+
+  .sec-title {
+    font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;
+    padding-bottom:8px;border-bottom:2px solid;margin-bottom:12px;margin-top:18px;
+  }
+  .sec-title:first-child { margin-top:0; }
+  .sec-blue  { color:var(--blue2);border-color:#dbeafe; }
+  .sec-red   { color:#b91c1c;border-color:#fee2e2; }
+  .sec-purple{ color:var(--purple);border-color:#ede9fe; }
+  .sec-green { color:#15803d;border-color:#dcfce7; }
+  .sec-orange{ color:#b45309;border-color:#fef3c7; }
+
+  .fg { display:flex;flex-direction:column;gap:4px;margin-bottom:12px; }
+  .fg label { font-size:11px;font-weight:700;color:var(--text2); }
+  .fg .fc { width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;
+    font-size:13px;font-family:inherit;background:var(--bg);color:var(--text);min-height:44px;
+    transition:border-color .15s; }
+  .fg .fc:focus { outline:none;border-color:var(--blue2); }
+  .fg textarea.fc { min-height:80px;resize:vertical; }
+  .fg .fc[readonly] { background:#f8fafc;color:var(--muted); }
+  .fg .hint { font-size:10px;color:var(--muted); }
+
+  .grid-2 { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+  .grid-4 { display:grid;grid-template-columns:repeat(4,1fr);gap:10px; }
+  .span-2 { grid-column:span 2; }
+
+  /* NK Score badge */
+  .nk-sel { font-weight:700; }
+  .nk-0{background:#dcfce7;color:#15803d} .nk-1{background:#dbeafe;color:#1d4ed8}
+  .nk-2{background:#fef3c7;color:#b45309} .nk-3{background:#fee2e2;color:#b91c1c} .nk-4{background:#7f1d1d;color:#fff}
+
+  /* Inventarisasi NK grid */
+  .invent-row { display:grid;grid-template-columns:auto 1fr 80px 80px;gap:8px;align-items:center;
+    padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px; }
+  .invent-row:hover { border-color:var(--blue2);background:#f8fafc; }
+  .invent-wbs { font-size:10px;font-family:monospace;color:var(--muted);white-space:nowrap; }
+  .invent-nama { font-size:12px;font-weight:600; }
+  .invent-nk select { width:100%;padding:6px 4px;border:1.5px solid var(--line);border-radius:6px;font-size:12px;font-weight:700;min-height:36px; }
+  .invent-kondisi { font-size:10px;font-weight:700;text-align:center;padding:2px 4px;border-radius:6px; }
+
+  /* Risk preview */
+  .risk-bar { background:#f1f5f9;border-radius:10px;padding:12px 14px;margin-top:10px; }
+  .risk-row { display:flex;gap:12px;flex-wrap:wrap; }
+  .risk-stat { flex:1;min-width:60px; }
+  .risk-stat .rv { font-size:20px;font-weight:800; }
+  .risk-stat .rl { font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em; }
+
+  @media (max-width:640px) {
+    .fm { padding:0; }
+    .fm-box { border-radius:0;min-height:100dvh; }
+    .fm-head { border-radius:0; }
+    .fm-foot { border-radius:0; }
+    .grid-2 { grid-template-columns:1fr; }
+    .grid-4 { grid-template-columns:1fr 1fr; }
+    .span-2 { grid-column:span 1; }
+    .invent-row { grid-template-columns:auto 1fr 70px; }
+    .invent-kondisi { display:none; }
+  }
+</style>
+
+<div id="formModal" class="fm">
+  <div class="fm-box">
+
+    <!-- Header -->
+    <div class="fm-head">
+      <div style="flex:1;min-width:0;">
+        <h2 id="modalTitle">Form Inspeksi</h2>
+        <p id="modalSub">Input data inspeksi jembatan</p>
+      </div>
+      <button onclick="closeModal('formModal')"
+        style="border:none;background:none;font-size:22px;cursor:pointer;color:var(--muted);padding:4px;line-height:1;">✕</button>
+    </div>
+
+    <div class="fm-body">
+      <!-- ── SECTION: IDENTITAS (selalu tampil) ── -->
+      <div class="sec-title sec-blue">Identitas Inspeksi</div>
+      <div class="grid-2">
+        <div class="fg">
+          <label>Jembatan *</label>
+          <select class="fc" id="f-jembatan" required onchange="onBridgeChange()">
+            <option value="">-- Pilih Jembatan --</option>
+            {% for j in jembatan_list %}
+            <option value="{{ j.id }}" data-nama="{{ j.nama }}">{{ j.id }} - {{ j.nama }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="fg">
+          <label>Nama Jembatan</label>
+          <input class="fc" id="f-nama-jembatan" readonly placeholder="Otomatis">
+        </div>
+        <div class="fg">
+          <label>Tanggal *</label>
+          <input type="date" class="fc" id="f-tanggal" required>
+        </div>
+        <div class="fg">
+          <label>Tipe Form *</label>
+          <select class="fc" id="f-tipe" required onchange="onTipeChange()">
+            <optgroup label="Inspeksi">
+              <option value="Rutin">Form Rutin</option>
+              <option value="Detail">Form Detail</option>
+              <option value="Khusus">Form Khusus</option>
+            </optgroup>
+            <optgroup label="Inventarisasi">
+              <option value="Inventarisasi">Form Inventarisasi</option>
+            </optgroup>
+            <optgroup label="Pemeliharaan & Perbaikan">
+              <option value="Pemeliharaan">Form Pemeliharaan</option>
+              <option value="Perbaikan">Form Perbaikan</option>
+              <option value="Penggantian">Form Penggantian</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="fg">
+          <label id="lbl-petugas">Inspector / Petugas *</label>
+          <input class="fc" id="f-inspector" required placeholder="Nama lengkap">
+        </div>
+        <div class="fg">
+          <label>Jabatan</label>
+          <input class="fc" id="f-jabatan" placeholder="Jabatan / instansi">
+        </div>
+        <div class="fg span-2">
+          <label>Email / Telepon</label>
+          <input class="fc" id="f-email" placeholder="email@domain.com atau 0812xxxxxxxx">
+        </div>
+      </div>
+
+      <!-- ── SECTION: ELEMEN (Rutin/Detail/Khusus/Perbaikan/Penggantian) ── -->
+      <div class="sec-title sec-blue" id="sec-elemen-title">Elemen</div>
+      <div id="sec-elemen" class="grid-2">
+        <div class="fg">
+          <label>Komponen</label>
+          <select class="fc" id="f-komponen">
+            <option>Bangunan Atas</option>
+            <option>Bangunan Bawah</option>
+            <option>Perlengkapan</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Elemen / WBS</label>
+          <select class="fc" id="f-elemen">
+            <option value="">-- Pilih elemen --</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ── SECTION: TEMUAN KERUSAKAN (Rutin/Detail/Khusus) ── -->
+      <div class="sec-title sec-red" id="sec-kerusakan-title">Temuan Kerusakan</div>
+      <div id="sec-kerusakan" class="grid-2">
+        <div class="fg">
+          <label>Jenis Kerusakan</label>
+          <select class="fc" id="f-jenis-kerusakan">
+            <option>Retak (Crack)</option>
+            <option>Spalling</option>
+            <option>Korosi Tulangan</option>
+            <option>Deformasi</option>
+            <option>Kebocoran</option>
+            <option>Kerusakan Siar Muai</option>
+            <option>Kerusakan Bearing</option>
+            <option>Drainase Tersumbat</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Tingkat Kerusakan</label>
+          <select class="fc" id="f-tingkat">
+            <option>Rendah</option>
+            <option>Sedang</option>
+            <option>Tinggi</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Lokasi / Chainase</label>
+          <input class="fc" id="f-lokasi" placeholder="Contoh: 0+350">
+        </div>
+        <div class="fg">
+          <label>Foto Kerusakan</label>
+          <input type="file" class="fc" id="f-foto" accept="image/*" style="padding:8px;">
+          <span class="hint" id="fotoStatus">JPG/PNG/WEBP, maks 16 MB</span>
+        </div>
+        <div class="fg span-2">
+          <label>Deskripsi Kerusakan</label>
+          <textarea class="fc" id="f-deskripsi" placeholder="Deskripsikan kondisi, dimensi kerusakan, lokasi tepat..."></textarea>
+        </div>
+      </div>
+
+      <!-- ── SECTION: PENILAIAN RISIKO (Rutin/Detail/Khusus) ── -->
+      <div class="sec-title sec-purple" id="sec-risiko-title">Penilaian Risiko</div>
+      <div id="sec-risiko">
+        <div class="grid-4">
+          {% for fid, label, tip in [
+            ('f-severity','Severity','Keparahan kerusakan'),
+            ('f-searability','Searability','Kemudahan deteksi'),
+            ('f-probability','Probability','Kemungkinan berlanjut'),
+            ('f-impact','Impact','Dampak terhadap fungsi'),
+          ] %}
+          <div class="fg">
+            <label title="{{ tip }}">{{ label }} <span style="color:var(--muted)">(1–5)</span></label>
+            <select class="fc nk-sel" id="{{ fid }}" onchange="calcRiskPreview()">
+              {% for i in range(1,6) %}<option value="{{ i }}" {% if i==3 %}selected{% endif %}>{{ i }}</option>{% endfor %}
+            </select>
+            <span class="hint">{{ tip }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="risk-bar">
+          <div style="font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;">Kalkulasi Otomatis</div>
+          <div class="risk-row">
+            <div class="risk-stat"><div class="rl">Risk Score</div><div class="rv" id="previewScore" style="color:var(--orange);">27</div></div>
+            <div class="risk-stat"><div class="rl">Level</div><span id="previewLevel" class="kpi-badge badge-orange" style="margin-top:4px;">Sedang</span></div>
+            <div class="risk-stat"><div class="rl">NK</div><div class="rv" id="previewNK" style="color:var(--blue2);">2</div></div>
+            <div class="risk-stat"><div class="rl">Kondisi</div><div style="font-size:13px;font-weight:700;color:var(--orange);" id="previewKondisi">Rusak Sedang</div></div>
+            <div class="risk-stat" style="flex:2;"><div class="rl">Rekomendasi</div><div id="previewPenanganan" style="font-size:12px;font-weight:700;color:var(--orange);">P3 - Pemeliharaan Berkala</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SECTION: INVENTARISASI NK GRID ── -->
+      <div class="sec-title sec-green" id="sec-invent-title" style="display:none;">Kondisi Elemen</div>
+      <div id="sec-invent" style="display:none;">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Set nilai NK (Nilai Kondisi) untuk setiap elemen jembatan sekaligus.</p>
+        <div id="inventGrid"></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px;">
+          NK: <strong>0</strong>=Baik &nbsp;·&nbsp; <strong>1</strong>=Rusak Ringan &nbsp;·&nbsp; <strong>2</strong>=Rusak Sedang &nbsp;·&nbsp; <strong>3</strong>=Rusak Berat &nbsp;·&nbsp; <strong>4</strong>=Kritis
+        </div>
+      </div>
+
+      <!-- ── SECTION: PEKERJAAN (Pemeliharaan/Perbaikan/Penggantian) ── -->
+      <div class="sec-title sec-orange" id="sec-kerja-title" style="display:none;">Detail Pekerjaan</div>
+      <div id="sec-kerja" style="display:none;">
+        <div class="grid-2">
+          <div class="fg span-2">
+            <label>Jenis Pekerjaan *</label>
+            <input class="fc" id="f-jenis-kerja" placeholder="Misal: Perbaikan Retak Epoksi, Penggantian Bearing...">
+          </div>
+          <div class="fg span-2">
+            <label>Metode / Teknis Pelaksanaan</label>
+            <textarea class="fc" id="f-metode" placeholder="Jelaskan metode, standar teknis, dan tahapan pelaksanaan..."></textarea>
+          </div>
+          <div class="fg span-2">
+            <label>Material yang Digunakan</label>
+            <textarea class="fc" id="f-material" placeholder="Nama material, spesifikasi, jumlah, dan supplier..."></textarea>
+          </div>
+          <div class="fg">
+            <label>Volume</label>
+            <input type="number" class="fc" id="f-volume" placeholder="0" min="0" step="0.01">
+          </div>
+          <div class="fg">
+            <label>Satuan</label>
+            <select class="fc" id="f-satuan">
+              <option value="ls">ls (lump sum)</option>
+              <option value="m²">m² (luas)</option>
+              <option value="m">m (panjang)</option>
+              <option value="m³">m³ (volume)</option>
+              <option value="unit">unit</option>
+              <option value="kg">kg</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Estimasi Biaya (Rp)</label>
+            <input type="number" class="fc" id="f-biaya" placeholder="0" min="0" step="1000"
+              oninput="this.nextElementSibling.textContent=this.value?'Rp '+Number(this.value).toLocaleString('id-ID'):''">
+            <span class="hint"></span>
+          </div>
+          <div class="fg">
+            <label>Kontraktor / Pelaksana</label>
+            <input class="fc" id="f-kontraktor" placeholder="Nama CV/PT atau petugas UPT">
+          </div>
+          <div class="fg">
+            <label>Status Pekerjaan</label>
+            <select class="fc" id="f-status-kerja">
+              <option value="Planned">Planned - Direncanakan</option>
+              <option value="In Progress">In Progress - Sedang berjalan</option>
+              <option value="Selesai">Selesai - Sudah dikerjakan</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Foto Dokumentasi</label>
+            <input type="file" class="fc" id="f-foto-kerja" accept="image/*" style="padding:8px;">
+            <span class="hint" id="fotoKerjaStatus">Foto sebelum/sesudah pekerjaan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CATATAN (selalu tampil) ── -->
+      <div class="sec-title sec-blue" style="margin-top:16px;">Catatan</div>
+      <div class="fg">
+        <label id="lbl-catatan">Catatan Inspector</label>
+        <textarea class="fc" id="f-catatan" placeholder="Catatan tambahan, rekomendasi, atau hal perlu perhatian..."></textarea>
+      </div>
+
+      <!-- AI Reasoning -->
+      <div id="aiReasoningBox" style="display:none;margin-top:12px;padding:14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;">
+        <div style="font-size:11px;font-weight:800;color:#1d4ed8;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;">Analisis AI</div>
+        <p id="aiReasoningText" style="font-size:12px;color:#1e3a5f;line-height:1.7;margin:0;"></p>
+      </div>
+    </div>
+
+    <!-- Footer sticky -->
+    <div class="fm-foot">
+      <button type="button" class="btn btn-outline" id="btnDraft" onclick="handleSubmit('Draft')">Simpan Draft</button>
+      <button type="button" class="btn btn-primary" id="btnSubmit" onclick="handleSubmit('Submitted')">
+        <span id="btnSubmitTxt">Simpan & Submit</span>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+const WBS_DATA = {{ wbs_data | safe }};
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+  document.querySelectorAll('.tab-btn').forEach(b => { b.style.background='transparent'; b.style.color='var(--muted)'; });
+  document.getElementById('panel-' + name).style.display = 'block';
+  btn.style.background = 'var(--blue2)'; btn.style.color = 'white';
+  if (name === 'risiko') loadRiskRegister();
+  if (name === 'pemeliharaan') loadPemeliharaanLog();
+}
+
+async function loadPemeliharaanLog() {
+  const tbody = document.getElementById('pemTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted);">Memuat...</td></tr>';
+
+  try {
+    const res  = await fetch('/api/pemeliharaan/list');
+    const data = await res.json();
+
+    document.getElementById('pemLogCount').textContent = `${data.length} record`;
+    document.getElementById('pemKpiTotal').textContent = data.length;
+    document.getElementById('pemKpiPem').textContent = data.filter(r=>r.tipe==='Pemeliharaan').length;
+    document.getElementById('pemKpiPer').textContent = data.filter(r=>r.tipe==='Perbaikan').length;
+    document.getElementById('pemKpiPen').textContent = data.filter(r=>r.tipe==='Penggantian').length;
+
+    if (!data.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--muted);">Belum ada data. Klik "＋ Form Baru" untuk mulai input.</td></tr>';
+      return;
+    }
+
+    const statusColor = {Planned:'badge-blue','In Progress':'badge-orange',Selesai:'badge-green'};
+    const tipeColor   = {Pemeliharaan:'badge-blue',Perbaikan:'badge-orange',Penggantian:'badge-red'};
+
+    tbody.innerHTML = data.map(r => `<tr>
+      <td style="white-space:nowrap;font-size:12px;color:var(--muted);">${r.tanggal}</td>
+      <td><strong style="font-size:12px;">${r.jembatan_nama||r.id_jembatan}</strong></td>
+      <td><span class="kpi-badge ${tipeColor[r.tipe]||'badge-gray'}" style="font-size:10px;">${r.tipe}</span></td>
+      <td style="font-size:12px;color:var(--text2);">${r.elemen||'-'}</td>
+      <td style="font-size:12px;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.jenis_pekerjaan||'-'}</td>
+      <td style="font-size:12px;white-space:nowrap;">${r.biaya ? 'Rp '+Number(r.biaya).toLocaleString('id-ID') : '-'}</td>
+      <td><span class="kpi-badge ${statusColor[r.status_pekerjaan]||'badge-gray'}" style="font-size:10px;">${r.status_pekerjaan||'Planned'}</span></td>
+    </tr>`).join('');
+  } catch(e) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--red);">Gagal memuat data pemeliharaan</td></tr>';
+  }
+}
+
+const TIPE_DESC = {
+  'Inventarisasi': 'Pemeriksaan inventarisasi lengkap seluruh elemen jembatan',
+  'Rutin':         'Pemeriksaan berkala rutin kondisi jembatan',
+  'Detail':        'Pemeriksaan teknis mendalam elemen spesifik',
+  'Khusus':        'Pemeriksaan khusus kondisi darurat atau pasca bencana',
+  'Pemeliharaan':  'Dokumentasi kegiatan pemeliharaan berkala',
+  'Perbaikan':     'Dokumentasi pekerjaan perbaikan dan rehabilitasi',
+  'Penggantian':   'Dokumentasi penggantian komponen/elemen jembatan',
+};
+
+const INSPEKSI_TYPES   = ['Rutin','Detail','Khusus'];
+const INVENT_TYPES     = ['Inventarisasi'];
+const MAINTENANCE_TYPES= ['Pemeliharaan','Perbaikan','Penggantian'];
+
+function _show(id) { const el=document.getElementById(id); if(el) el.style.display=''; }
+function _hide(id) { const el=document.getElementById(id); if(el) el.style.display='none'; }
+
+function onTipeChange() {
+  const tipe = document.getElementById('f-tipe').value;
+  const isInspeksi    = INSPEKSI_TYPES.includes(tipe);
+  const isInvent      = INVENT_TYPES.includes(tipe);
+  const isMaintenance = MAINTENANCE_TYPES.includes(tipe);
+
+  // Elemen section: shown for inspeksi + maintenance (not inventarisasi - it has its own grid)
+  if (isInspeksi || isMaintenance) { _show('sec-elemen-title'); _show('sec-elemen'); }
+  else { _hide('sec-elemen-title'); _hide('sec-elemen'); }
+
+  // Kerusakan section: inspeksi only
+  if (isInspeksi) { _show('sec-kerusakan-title'); _show('sec-kerusakan'); }
+  else { _hide('sec-kerusakan-title'); _hide('sec-kerusakan'); }
+
+  // Risiko section: inspeksi only
+  if (isInspeksi) { _show('sec-risiko-title'); _show('sec-risiko'); }
+  else { _hide('sec-risiko-title'); _hide('sec-risiko'); }
+
+  // Inventarisasi NK grid: inventarisasi only
+  if (isInvent) { _show('sec-invent-title'); _show('sec-invent'); onBridgeChange(true); }
+  else { _hide('sec-invent-title'); _hide('sec-invent'); }
+
+  // Pekerjaan section: maintenance only
+  if (isMaintenance) { _show('sec-kerja-title'); _show('sec-kerja'); }
+  else { _hide('sec-kerja-title'); _hide('sec-kerja'); }
+
+  // Dynamic label tweaks
+  const lblPetugas = document.getElementById('lbl-petugas');
+  if (lblPetugas) lblPetugas.textContent = isMaintenance ? 'Penanggung Jawab *' : 'Inspector / Petugas *';
+  const lblCatatan = document.getElementById('lbl-catatan');
+  if (lblCatatan) lblCatatan.textContent = isMaintenance ? 'Catatan Pekerjaan' : 'Catatan Inspector';
+
+  // Submit button label
+  const btnTxt = document.getElementById('btnSubmitTxt');
+  if (btnTxt) {
+    if (isInvent) btnTxt.textContent = 'Simpan Inventarisasi';
+    else if (isMaintenance) btnTxt.textContent = 'Simpan Pekerjaan';
+    else btnTxt.textContent = 'Simpan & Submit';
+  }
+}
+
+function openModalWithType(tipe, judul, icon) {
+  document.getElementById('formModal').style.display = 'block';
+  document.getElementById('f-tanggal').value = new Date().toISOString().split('T')[0];
+
+  document.getElementById('modalTitle').textContent = judul || 'Form Inspeksi';
+  document.getElementById('modalSub').textContent   = TIPE_DESC[tipe] || 'Input data inspeksi digital';
+
+  const sel = document.getElementById('f-tipe');
+  const opt = Array.from(sel.options).find(o => o.value === tipe);
+  if (opt) sel.value = tipe;
+
+  document.getElementById('aiReasoningBox').style.display = 'none';
+
+  onTipeChange();
+  calcRiskPreview();
+  document.querySelector('.fm-body').scrollTop = 0;
+}
+
+function openModal(id) {
+  openModalWithType('Rutin', 'Form Inspeksi Jembatan', '');
+}
+
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+let _cachedElemen = {};
+
+function onBridgeChange(inventOnly) {
+  const sel = document.getElementById('f-jembatan');
+  const opt = sel.selectedOptions[0];
+  document.getElementById('f-nama-jembatan').value = opt ? (opt.dataset.nama || '') : '';
+  const jid = sel.value;
+  if (!jid) return;
+
+  fetch(`/api/jembatan/${jid}/elemen`)
+    .then(r => r.json())
+    .then(elemen => {
+      _cachedElemen[jid] = elemen;
+
+      // Regular elemen dropdown (for inspeksi / maintenance)
+      if (!inventOnly) {
+        const elSel = document.getElementById('f-elemen');
+        elSel.innerHTML = '<option value="">-- Pilih Elemen --</option>' +
+          elemen.map(e => `<option value="${e.wbs_id}" data-nama="${e.nama}">${e.wbs_id} - ${e.nama} (NK${e.nk})</option>`).join('');
+      }
+
+      // NK grid for inventarisasi
+      const tipe = document.getElementById('f-tipe').value;
+      if (INVENT_TYPES.includes(tipe)) buildInventGrid(elemen);
+    });
+}
+
+const NK_LABELS = ['0 Baik','1 Ringan','2 Sedang','3 Berat','4 Kritis'];
+const NK_CLASSES = ['nk-0','nk-1','nk-2','nk-3','nk-4'];
+const NK_BADGE_TEXT = ['Baik','Rusak Ringan','Rusak Sedang','Rusak Berat','Kritis'];
+
+function buildInventGrid(elemen) {
+  const grid = document.getElementById('inventGrid');
+  if (!elemen || !elemen.length) {
+    grid.innerHTML = '<p style="color:var(--muted);font-size:12px;">Pilih jembatan dulu untuk menampilkan daftar elemen.</p>';
+    return;
+  }
+  grid.innerHTML = elemen.map(el => {
+    const opts = NK_LABELS.map((lbl,i) =>
+      `<option value="${i}" ${el.nk===i?'selected':''}>${lbl}</option>`).join('');
+    return `<div class="invent-row">
+      <span class="invent-wbs">${el.wbs_id||'-'}</span>
+      <span class="invent-nama">${el.nama}</span>
+      <div class="invent-nk">
+        <select class="nk-sel nk-${el.nk||0}" data-wbs="${el.wbs_id}" data-nama="${el.nama}" data-komponen="${el.komponen||'Bangunan Atas'}"
+          onchange="updateNKBadge(this)">
+          ${opts}
+        </select>
+      </div>
+      <span class="invent-kondisi nk-${el.nk||0}" id="nkbadge-${el.wbs_id}">${NK_BADGE_TEXT[el.nk||0]}</span>
+    </div>`;
+  }).join('');
+}
+
+function updateNKBadge(sel) {
+  const nk = +sel.value;
+  sel.className = `nk-sel nk-${nk}`;
+  const badge = document.getElementById(`nkbadge-${sel.dataset.wbs}`);
+  if (badge) { badge.textContent = NK_BADGE_TEXT[nk]; badge.className = `invent-kondisi nk-${nk}`; }
+}
+
+const NK_COND = {0:'Baik', 1:'Rusak Ringan', 2:'Rusak Sedang', 3:'Rusak Berat', 4:'Kritis'};
+const PENANGANAN = {0:'P3 - Pemeliharaan Rutin', 1:'P3 - Pemeliharaan Rutin/Berkala', 2:'P3 - Pemeliharaan Berkala', 3:'P2 - Pemeriksaan Khusus', 4:'P1 - Penanganan Darurat'};
+const COLOR_MAP = {0:'badge-green',1:'badge-blue',2:'badge-orange',3:'badge-red',4:'badge-red'};
+const LEVEL_COLOR = {Rendah:'badge-green', Sedang:'badge-orange', Tinggi:'badge-red'};
+
+function calcRiskPreview() {
+  const s = +document.getElementById('f-severity').value;
+  const sr = +document.getElementById('f-searability').value;
+  const p = +document.getElementById('f-probability').value;
+  const i = +document.getElementById('f-impact').value;
+  const score = s * p * i;
+  const level = score >= 48 ? 'Tinggi' : score >= 18 ? 'Sedang' : 'Rendah';
+  const avg = (s + p + i) / 3;
+  const nk = avg <= 1 ? 0 : avg <= 2 ? 1 : avg <= 3 ? 2 : avg <= 4 ? 3 : 4;
+  const kondisi = NK_COND[nk];
+  const penanganan = PENANGANAN[nk];
+  const badge = COLOR_MAP[nk];
+  const levelColor = LEVEL_COLOR[level];
+
+  document.getElementById('previewScore').textContent = score;
+  document.getElementById('previewNK').textContent = nk;
+  document.getElementById('previewKondisi').textContent = kondisi;
+  const lvlEl = document.getElementById('previewLevel');
+  lvlEl.textContent = level;
+  lvlEl.className = `kpi-badge ${levelColor}`;
+  document.getElementById('previewPenanganan').textContent = penanganan;
+
+  const colors = {Rendah:'var(--green)',Sedang:'var(--orange)',Tinggi:'var(--red)'};
+  document.getElementById('previewScore').style.color = colors[level];
+}
+
+async function _uploadFoto(inputId, statusId) {
+  const inp = document.getElementById(inputId);
+  if (!inp || !inp.files.length) return null;
+  try {
+    const el = document.getElementById(statusId);
+    if (el) el.textContent = 'Mengupload foto...';
+    const fd = new FormData();
+    fd.append('foto', inp.files[0]);
+    const r = await fetch('/api/inspeksi/upload-foto', { method: 'POST', body: fd });
+    const d = await r.json();
+    if (d.success) { if (el) el.innerHTML = `<i class="fa-solid fa-circle-check" style="color:var(--green);"></i> ${inp.files[0].name}`; return d.path; }
+    if (el) el.innerHTML = `<i class="fa-solid fa-triangle-exclamation" style="color:var(--orange);"></i> Upload gagal: ${d.error}`;
+  } catch(e) {
+    const el = document.getElementById(statusId);
+    if (el) el.innerHTML = '<i class="fa-solid fa-triangle-exclamation" style="color:var(--orange);"></i> Upload foto gagal';
+  }
+  return null;
+}
+
+async function handleSubmit(status) {
+  const tipe = document.getElementById('f-tipe').value;
+  const jid  = document.getElementById('f-jembatan').value;
+  const tgl  = document.getElementById('f-tanggal').value;
+  const pj   = document.getElementById('f-inspector').value;
+
+  if (!jid || !tgl || !pj) {
+    showToast('Lengkapi field wajib: Jembatan, Tanggal, ' + (MAINTENANCE_TYPES.includes(tipe) ? 'Penanggung Jawab' : 'Inspector'), 'error');
+    return;
+  }
+
+  const btn = document.getElementById('btnSubmit');
+  const origHTML = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span id="btnSubmitTxt"><i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...</span>'; }
+
+  try {
+    if (INVENT_TYPES.includes(tipe)) {
+      await _submitInventarisasi(jid, tgl, pj, status);
+    } else if (MAINTENANCE_TYPES.includes(tipe)) {
+      await _submitPemeliharaan(jid, tgl, pj, tipe, status);
+    } else {
+      await _submitInspeksi(jid, tgl, pj, tipe, status);
+    }
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = origHTML; }
+  }
+}
+
+async function _submitInspeksi(jid, tgl, pj, tipe, status) {
+  const eSel = document.getElementById('f-elemen');
+  const eOpt = eSel.selectedOptions[0];
+  const foto_path = await _uploadFoto('f-foto', 'fotoStatus');
+
+  const payload = {
+    id_jembatan: jid,
+    nama_jembatan: document.getElementById('f-nama-jembatan').value,
+    tanggal: tgl,
+    tipe_inspeksi: tipe,
+    inspector: pj,
+    jabatan:   document.getElementById('f-jabatan').value,
+    email_telp:document.getElementById('f-email').value,
+    komponen:  document.getElementById('f-komponen').value,
+    elemen:    eOpt ? (eOpt.dataset.nama || eOpt.text) : '',
+    wbs_id:    eSel.value,
+    jenis_kerusakan:  document.getElementById('f-jenis-kerusakan').value,
+    tingkat_kerusakan:document.getElementById('f-tingkat').value,
+    lokasi_chainase:  document.getElementById('f-lokasi').value,
+    deskripsi:        document.getElementById('f-deskripsi').value,
+    severity:    +document.getElementById('f-severity').value,
+    searability: +document.getElementById('f-searability').value,
+    probability: +document.getElementById('f-probability').value,
+    impact:      +document.getElementById('f-impact').value,
+    catatan:     document.getElementById('f-catatan').value,
+    foto_path, status
+  };
+
+  const res  = await fetch('/api/inspeksi', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+  const data = await res.json();
+
+  if (data.success) {
+    showToast(`✅ NK ${data.nk} (${data.kondisi}) · Risk ${data.risk_score} [${data.risk_level}] · ${data.prioritas}: ${data.penanganan}`, 'success');
+    if (data.reasoning) {
+      document.getElementById('aiReasoningText').textContent = data.reasoning;
+      const box = document.getElementById('aiReasoningBox');
+      box.style.display = 'block';
+      box.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    }
+    loadInspeksi();
+  } else {
+    showToast(data.error || 'Gagal menyimpan inspeksi', 'error');
+  }
+}
+
+async function _submitInventarisasi(jid, tgl, pj, status) {
+  const rows = document.querySelectorAll('#inventGrid .invent-nk select');
+  if (!rows.length) { showToast('Pilih jembatan dahulu untuk memuat daftar elemen', 'error'); return; }
+
+  const elemenData = Array.from(rows).map(sel => ({
+    wbs_id:   sel.dataset.wbs,
+    nama:     sel.dataset.nama,
+    komponen: sel.dataset.komponen || 'Bangunan Atas',
+    nk:       +sel.value,
+  }));
+
+  const payload = {
+    id_jembatan:    jid,
+    nama_jembatan:  document.getElementById('f-nama-jembatan').value,
+    tanggal:        tgl,
+    penanggung_jawab: pj,
+    jabatan:        document.getElementById('f-jabatan').value,
+    catatan:        document.getElementById('f-catatan').value,
+    elemen:         elemenData,
+  };
+
+  const res  = await fetch('/api/inspeksi/inventarisasi', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+  const data = await res.json();
+
+  if (data.success) {
+    showToast(`✅ Inventarisasi tersimpan - ${data.inserted} elemen diproses`, 'success');
+    loadInspeksi();
+  } else {
+    showToast(data.error || 'Gagal menyimpan inventarisasi', 'error');
+  }
+}
+
+async function _submitPemeliharaan(jid, tgl, pj, tipe, status) {
+  const eSel = document.getElementById('f-elemen');
+  const eOpt = eSel.selectedOptions[0];
+  const foto_path = await _uploadFoto('f-foto-kerja', 'fotoKerjaStatus');
+
+  const payload = {
+    id_jembatan:     jid,
+    nama_jembatan:   document.getElementById('f-nama-jembatan').value,
+    tanggal:         tgl,
+    tipe,
+    penanggung_jawab:pj,
+    jabatan:         document.getElementById('f-jabatan').value,
+    wbs_id:          eSel.value,
+    elemen:          eOpt ? (eOpt.dataset.nama || eOpt.text) : '',
+    jenis_pekerjaan: document.getElementById('f-jenis-kerja').value,
+    metode:          document.getElementById('f-metode').value,
+    material:        document.getElementById('f-material').value,
+    volume:          parseFloat(document.getElementById('f-volume').value) || null,
+    satuan:          document.getElementById('f-satuan').value,
+    biaya:           parseFloat(document.getElementById('f-biaya').value) || null,
+    kontraktor:      document.getElementById('f-kontraktor').value,
+    status_pekerjaan:document.getElementById('f-status-kerja').value,
+    catatan:         document.getElementById('f-catatan').value,
+    foto_path,
+  };
+
+  if (!payload.jenis_pekerjaan) { showToast('Isi Jenis Pekerjaan terlebih dahulu', 'error'); return; }
+
+  const res  = await fetch('/api/pemeliharaan', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+  const data = await res.json();
+
+  if (data.success) {
+    showToast(`✅ ${tipe} berhasil disimpan (ID: ${data.id})`, 'success');
+    closeModal('formModal');
+  } else {
+    showToast(data.error || 'Gagal menyimpan data pemeliharaan', 'error');
+  }
+}
+
+async function loadInspeksi() {
+  const res = await fetch('/api/inspeksi/list');
+  const data = await res.json();
+  const tbody = document.getElementById('inspeksiTableBody');
+
+  if (!data.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:40px;">Belum ada data inspeksi.</td></tr>`;
+    document.getElementById('statTotal').textContent = 0;
+    document.getElementById('statKritis').textContent = 0;
+    return;
+  }
+
+  const NK_C = {0:'badge-green',1:'badge-blue',2:'badge-orange',3:'badge-red',4:'badge-red'};
+  const thisMonth = new Date().toISOString().slice(0,7);
+  let kritis = 0, bulanIni = 0;
+
+  tbody.innerHTML = data.map(ins => {
+    if ((ins.kondisi || '').toLowerCase().includes('kritis') || ins.nk >= 4) kritis++;
+    if ((ins.tanggal || '').startsWith(thisMonth)) bulanIni++;
+    const score = (ins.severity||1) * (ins.probability||1) * (ins.impact||1);
+    const lvl = score >= 48 ? 'badge-red' : score >= 18 ? 'badge-orange' : 'badge-green';
+    return `<tr class="ins-row" data-jembatan="${ins.jembatan_nama||''}" data-kondisi="${ins.kondisi||''}" data-tipe="${ins.tipe_inspeksi||''}">
+      <td style="white-space:nowrap;font-size:12px;color:var(--muted);">${ins.tanggal}</td>
+      <td><strong style="font-size:12px;">${ins.jembatan_nama || ins.id_jembatan}</strong></td>
+      <td><span class="kpi-badge badge-blue" style="font-size:10px;">${ins.tipe_inspeksi}</span></td>
+      <td style="font-size:12px;color:var(--text2);">${ins.elemen || '-'}</td>
+      <td><strong class="font-mono">${ins.nk}</strong></td>
+      <td><span class="kpi-badge ${NK_C[ins.nk]||'badge-gray'}" style="font-size:10px;">${ins.kondisi}</span></td>
+      <td><span class="kpi-badge ${lvl}" style="font-size:10px;">${score}</span></td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('statTotal').textContent = data.length;
+  document.getElementById('statKritis').textContent = kritis;
+  document.getElementById('statBulan').textContent = bulanIni;
+}
+
+async function loadRiskRegister() {
+  const res = await fetch('/api/risk-register');
+  const data = await res.json();
+  const tbody = document.getElementById('riskTableBody');
+
+  if (!data.length) {
+    tbody.innerHTML = `<tr><td colspan="12" style="text-align:center;color:var(--muted);padding:32px;">Belum ada data risk register</td></tr>`;
+    return;
+  }
+
+  const lvlColor = {Tinggi:'badge-red', Sedang:'badge-orange', Rendah:'badge-green'};
+  const priColor = {P1:'badge-red', P2:'badge-orange', P3:'badge-blue'};
+
+  tbody.innerHTML = data.map((r,i) => `
+    <tr>
+      <td style="color:var(--muted);font-size:12px;">${i+1}</td>
+      <td style="font-size:12px;font-weight:600;">${r.jembatan_nama||r.id_jembatan}</td>
+      <td><span style="font-size:11px;font-family:monospace;">${r.wbs_id||'-'}</span><br><span style="font-size:11px;color:var(--muted);">${r.elemen||''}</span></td>
+      <td style="font-size:12px;">${r.jenis_kerusakan}</td>
+      <td class="font-mono">${r.probability}</td>
+      <td class="font-mono">${r.impact}</td>
+      <td class="font-mono">${r.severity}</td>
+      <td><strong>${Math.round(r.risk_score)}</strong></td>
+      <td><span class="kpi-badge ${lvlColor[r.risk_level]||'badge-gray'}">${r.risk_level}</span></td>
+      <td style="font-size:12px;">${r.penanganan}</td>
+      <td><span class="kpi-badge ${priColor[r.prioritas]||'badge-gray'}">${r.prioritas}</span></td>
+      <td><span class="kpi-badge badge-gray">${r.status}</span></td>
+    </tr>
+  `).join('');
+}
+
+function filterTable() {
+  const text = document.getElementById('filterText').value.toLowerCase();
+  const kondisi = document.getElementById('filterKondisi').value.toLowerCase();
+  const tipe = document.getElementById('filterTipe').value.toLowerCase();
+  document.querySelectorAll('.ins-row').forEach(row => {
+    const jembatan = (row.dataset.jembatan || '').toLowerCase();
+    const rowKondisi = (row.dataset.kondisi || '').toLowerCase();
+    const rowTipe = (row.dataset.tipe || '').toLowerCase();
+    const show = (!text || jembatan.includes(text))
+      && (!kondisi || rowKondisi.includes(kondisi))
+      && (!tipe || rowTipe.includes(tipe));
+    row.style.display = show ? '' : 'none';
+  });
+}
+
+// Click outside modal to close
+document.getElementById('formModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal('formModal');
+});
+
+// Init on load
+calcRiskPreview();
+onTipeChange();
+</script>
+{% endblock %}

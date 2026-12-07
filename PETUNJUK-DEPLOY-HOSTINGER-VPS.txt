@@ -1,0 +1,193 @@
+====================================================================
+ BrIMMS AI - Petunjuk Deploy ke Hostinger VPS
+====================================================================
+
+Folder ini sudah siap di-push ke Git dan di-deploy ke VPS Hostinger.
+Ada 2 cara jalanin aplikasinya: pakai Docker (disarankan) atau tanpa
+Docker (gunicorn + nginx manual, kayak setup GCP yang lama).
+
+PENTING soal .env - BACA INI DULU:
+File .env di folder ini SUDAH TERISI kredensial asli (SECRET_KEY +
+FORGE_CLIENT_ID/SECRET) - tidak perlu diisi manual lagi. TAPI file
+itu sengaja TIDAK ikut ke git (.gitignore) - ini standar keamanan,
+supaya kredensial tidak pernah nyangkut di riwayat git siapa pun.
+Konsekuensinya: `git clone` di VPS TIDAK akan membawa .env. Makanya
+di bawah ada 2 opsi transfer - pilih salah satu, jangan campur:
+
+  OPSI A (paling simpel, disarankan): upload SELURUH folder ini ke
+  VPS pakai scp/rsync (bukan git clone). .env yang sudah terisi ikut
+  otomatis, sampai di VPS langsung `docker compose up -d --build`,
+  tidak ada langkah isi-isi apa pun.
+
+  OPSI B (kalau mau tetap pakai git clone di VPS): clone seperti
+  biasa, lalu upload FILE .env-nya SAJA secara terpisah pakai scp
+  (bukan bikin baru/isi manual - tinggal salin file yang sudah ada
+  ini). Cara ini enak dipakai untuk update kode berikutnya (git pull
+  di VPS tetap jalan normal, .env yang sudah ada di server tidak
+  perlu disentuh lagi).
+
+--------------------------------------------------------------------
+0. PUSH FOLDER INI KE GIT (dari komputer lokal, untuk arsip/versioning)
+--------------------------------------------------------------------
+cd bridge-maintenance-deploy
+git init
+git add .
+git commit -m "Initial commit - BrIMMS AI"
+git branch -M main
+git remote add origin <url-repo-git-kamu>
+git push -u origin main
+
+(.env tetap tidak ikut ke-commit - itu memang seharusnya begitu.
+Untuk deploy ke VPS pakai salah satu dari 2 opsi transfer di atas.)
+
+
+====================================================================
+ CARA 1 - DOCKER (DISARANKAN untuk VPS)
+====================================================================
+
+Kenapa disarankan: satu perintah `docker compose up -d` langsung
+jalan, environment Python/OS terisolasi dari VPS-nya, dan redeploy
+tinggal `git pull` + rebuild - tidak perlu install Python/venv/nginx
+manual di server tiap kali setup ulang.
+
+1. SSH ke VPS Hostinger
+   ssh root@<ip-vps-kamu>
+
+2. Install Docker (kalau belum ada)
+   curl -fsSL https://get.docker.com | sh
+   # Docker Compose plugin biasanya ikut terinstall. Cek:
+   docker compose version
+
+3. Pindahkan folder ini ke VPS - pilih SALAH SATU:
+
+   OPSI A - scp seluruh folder (paling simpel, .env ikut otomatis):
+   # dijalankan dari KOMPUTER LOKAL, bukan di VPS
+   scp -r bridge-maintenance-deploy root@<ip-vps-kamu>:~/brimms
+   ssh root@<ip-vps-kamu>
+   cd ~/brimms
+
+   OPSI B - git clone di VPS, lalu scp .env terpisah:
+   git clone <url-repo-git-kamu> brimms
+   # lalu dari KOMPUTER LOKAL (bukan di VPS):
+   scp bridge-maintenance-deploy/.env root@<ip-vps-kamu>:~/brimms/.env
+   ssh root@<ip-vps-kamu>
+   cd ~/brimms
+
+4. Build & jalankan (.env sudah ada, tidak perlu isi apa pun)
+   docker compose up -d --build
+
+   Database SQLite otomatis dibuat di ./data/bridge.db saat container
+   pertama kali start (lewat init_db() di app.py). Untuk isi data demo:
+   docker compose exec brimms python seed_demo.py
+
+5. Cek jalan
+   curl -I http://localhost:5000
+   docker compose logs -f          # lihat log, Ctrl+C untuk keluar
+
+   Aplikasi sudah bisa diakses via http://<ip-vps>:5000
+
+6. (Disarankan) Nginx reverse proxy + domain + SSL
+   Supaya bisa diakses via domain (bukan IP:5000) dan pakai HTTPS:
+
+   apt install -y nginx certbot python3-certbot-nginx
+
+   Buat /etc/nginx/sites-available/brimms isinya:
+   ------------------------------------------------------------
+   server {
+       listen 80;
+       server_name namadomainkamu.com;
+       location / {
+           proxy_pass http://127.0.0.1:5000;
+           proxy_set_header Host $host;
+           proxy_set_header X-Real-IP $remote_addr;
+           proxy_set_header X-Forwarded-Proto $scheme;
+       }
+   }
+   ------------------------------------------------------------
+   ln -s /etc/nginx/sites-available/brimms /etc/nginx/sites-enabled/
+   nginx -t && systemctl reload nginx
+   certbot --nginx -d namadomainkamu.com
+
+   Setelah SSL aktif, set HTTPS_ENABLED=1 di .env (nano .env di VPS)
+   lalu:
+   docker compose restart
+
+7. UPDATE / REDEPLOY setelah ada perubahan kode
+   cd brimms
+   git pull
+   docker compose up -d --build
+   # .env yang sudah ada di VPS tidak perlu disentuh lagi di sini
+
+8. BACKUP
+   Database & foto upload ada di folder ./data dan ./static/uploads
+   di VPS (di-mount sebagai volume, TIDAK ikut hilang kalau container
+   di-rebuild). Backup rutin cukup copy 2 folder ini:
+   tar -czf backup-$(date +%F).tar.gz data static/uploads
+
+
+====================================================================
+ CARA 2 - TANPA DOCKER (gunicorn + systemd + nginx manual)
+====================================================================
+Pakai cara ini kalau Docker tidak tersedia/tidak mau dipakai di VPS.
+
+1. SSH ke VPS, install dependency
+   apt update && apt install -y python3-pip python3-venv nginx git
+
+2. Pindahkan folder ini ke VPS - sama seperti Cara 1 langkah 3
+   (Opsi A: scp seluruh folder, atau Opsi B: git clone + scp .env
+   terpisah). .env sudah terisi, tidak perlu diisi manual.
+
+3. Setup venv
+   cd brimms
+   python3 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+
+4. Seed data demo (opsional)
+   python seed_demo.py
+
+5. Buat systemd service supaya auto-restart & jalan di background
+   Buat file /etc/systemd/system/brimms.service:
+   ------------------------------------------------------------
+   [Unit]
+   Description=BrIMMS AI Flask App
+   After=network.target
+
+   [Service]
+   User=root
+   WorkingDirectory=/root/brimms
+   ExecStart=/root/brimms/venv/bin/gunicorn -w 2 -b 127.0.0.1:5000 app:app
+   Restart=always
+
+   [Install]
+   WantedBy=multi-user.target
+   ------------------------------------------------------------
+   systemctl daemon-reload
+   systemctl enable --now brimms
+   systemctl status brimms
+
+6. Nginx reverse proxy + SSL - sama persis seperti Cara 1 langkah 6.
+
+7. UPDATE / REDEPLOY
+   cd brimms
+   git pull
+   source venv/bin/activate
+   pip install -r requirements.txt   # kalau ada dependency baru
+   systemctl restart brimms
+
+
+====================================================================
+ CATATAN UMUM
+====================================================================
+- Ganti password akun default (admin/admin123, pemeriksa/periksa123,
+  viewer/viewer123) setelah pertama kali login, lewat menu Settings.
+- Model BIM (.rvt) TIDAK disertakan di repo ini (ukurannya besar dan
+  tidak dibaca langsung saat runtime) - viewer load model lewat
+  Autodesk Platform Services (APS) memakai FORGE_CLIENT_ID/SECRET di
+  .env. Upload model ke APS pakai aps_upload.py, lihat README.md.
+- Firewall VPS: buka port 80 dan 443 (nginx). Kalau tidak pakai nginx
+  dan mau akses langsung lewat port 5000, buka port itu juga.
+- .env di folder ini berisi kredensial ASLI (bukan placeholder). Jangan
+  pernah `git add -f .env` atau kirim isinya ke tempat publik (chat
+  publik, issue tracker, dsb). Kalau kredensial APS ini bocor, ganti
+  Client Secret dari aps.autodesk.com lalu update .env di VPS manual.
