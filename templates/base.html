@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}IBME 2.0{% endblock %} | Intelligent Bridge Maintenance Ecosystem</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='brand/favicon.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='ibme-v2.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='presentation-tour.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="ibme-v2 {{ 'ibme-bim-page' if request.path == '/bim' }} {{ 'ibme-embedded' if request.args.get('embed') == '1' }}">
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+{% if request.args.get('embed') != '1' %}
+<aside class="v2-sidebar" id="v2Sidebar" aria-label="Navigasi IBME 2.0">
+  <a class="v2-sidebar-brand" href="{{ url_for('dashboard.index') }}">
+    <div class="v2-brand-logo">
+      <img src="{{ url_for('static', filename='brand/ibme-mark.svg') }}" alt="IBME">
+    </div>
+    <div class="v2-brand-meta">
+      <div class="v2-brand-title">IBME <span class="v2-version-pill">v2.0</span></div>
+      <span class="v2-brand-sub">Bridge Maintenance AI</span>
+    </div>
+  </a>
+
+  <div class="v2-sidebar-scroll">
+    <div class="v2-nav-group">
+      <div class="v2-nav-label">Command Center</div>
+      <a href="{{ url_for('dashboard.index') }}" class="v2-nav-item {% if request.endpoint == 'dashboard.index' %}active{% endif %}">
+        <i class="fa-solid fa-gauge-high"></i><span>Dashboard Eksekutif</span>
+      </a>
+      <a href="{{ url_for('bms.index') }}" class="v2-nav-item {% if request.endpoint == 'bms.index' %}active{% endif %}">
+        <i class="fa-solid fa-layer-group"></i><span>Standar BMS & AI</span>
+        <span class="v2-nav-pill" style="background:#0ea5e9;color:#fff;">BMS</span>
+      </a>
+      <a href="{{ url_for('portfolio.index') }}" class="v2-nav-item {% if request.endpoint == 'portfolio.index' %}active{% endif %}">
+        <i class="fa-solid fa-road-bridge"></i><span>Portofolio BUJT</span>
+        <span class="v2-nav-pill">75</span>
+      </a>
+    </div>
+
+    <div class="v2-nav-group">
+      <div class="v2-nav-label">Lapangan & Digital Twin</div>
+      {% if session.role in ('admin', 'inspector') %}
+      <a href="{{ url_for('inspeksi.index') }}" class="v2-nav-item {% if request.endpoint == 'inspeksi.index' %}active{% endif %}">
+        <i class="fa-solid fa-clipboard-check"></i><span>Inspeksi & Form</span>
+      </a>
+      {% endif %}
+      <a href="{{ url_for('bim.index') }}" class="v2-nav-item {% if request.endpoint == 'bim.index' %}active{% endif %}">
+        <i class="fa-solid fa-cubes"></i><span>BIM & 3D Viewer</span>
+      </a>
+      <a href="{{ url_for('pages.drone_route') }}" class="v2-nav-item {% if request.endpoint == 'pages.drone_route' %}active{% endif %}">
+        <i class="fa-solid fa-helicopter"></i><span>Drone Route UAV</span>
+      </a>
+      <a href="{{ url_for('pages.laser_scanner') }}" class="v2-nav-item {% if request.endpoint == 'pages.laser_scanner' %}active{% endif %}">
+        <i class="fa-solid fa-satellite-dish"></i><span>Laser Scanner TLS</span>
+      </a>
+    </div>
+
+    <div class="v2-nav-group">
+      <div class="v2-nav-label">AI & Manajemen Risiko</div>
+      <a href="{{ url_for('pages.ai_decision') }}" class="v2-nav-item {% if request.endpoint == 'pages.ai_decision' %}active{% endif %}">
+        <i class="fa-solid fa-brain"></i><span>AI Decision Support</span>
+      </a>
+      <a href="{{ url_for('pages.risk_register') }}" class="v2-nav-item {% if request.endpoint == 'pages.risk_register' %}active{% endif %}">
+        <i class="fa-solid fa-triangle-exclamation"></i><span>Risk Register</span>
+      </a>
+      <a href="/evidence-lab" class="v2-nav-item {% if request.path == '/evidence-lab' %}active{% endif %}">
+        <i class="fa-solid fa-microscope"></i><span>Bukti & Penilaian</span>
+      </a>
+    </div>
+
+    <div class="v2-nav-group">
+      <div class="v2-nav-label">Laboratorium Riset S3</div>
+      <a href="{{ url_for('agent_office.index') }}" class="v2-nav-item {% if request.endpoint == 'agent_office.index' %}active{% endif %}">
+        <i class="fa-solid fa-people-group"></i><span>Agent Office Lab</span>
+      </a>
+      <a href="{{ url_for('year_simulation.index') }}" class="v2-nav-item {% if request.endpoint == 'year_simulation.index' %}active{% endif %}">
+        <i class="fa-solid fa-calendar-days"></i><span>Simulasi 12 Bulan</span>
+      </a>
+      <a href="/innovation-evaluation" class="v2-nav-item {% if request.path == '/innovation-evaluation' %}active{% endif %}">
+        <i class="fa-solid fa-flask"></i><span>Pembuktian Inovasi</span>
+      </a>
+    </div>
+
+    <div class="v2-nav-group">
+      <div class="v2-nav-label">Dokumen & Laporan</div>
+      <a href="{{ url_for('db_module.index') }}" class="v2-nav-item {% if request.endpoint == 'db_module.index' %}active{% endif %}">
+        <i class="fa-solid fa-database"></i><span>Database & WBS</span>
+      </a>
+      <a href="{{ url_for('pages.laporan') }}" class="v2-nav-item {% if request.endpoint == 'pages.laporan' %}active{% endif %}">
+        <i class="fa-solid fa-file-excel"></i><span>Laporan & Ekspor</span>
+      </a>
+      <a href="{{ url_for('prototype_guide.index') }}" class="v2-nav-item {% if request.endpoint == 'prototype_guide.index' %}active{% endif %}">
+        <i class="fa-solid fa-diagram-project"></i><span>Alur & Demonstrasi</span>
+      </a>
+      <a href="/testing-guide" class="v2-nav-item {% if request.path == '/testing-guide' %}active{% endif %}">
+        <i class="fa-solid fa-list-check"></i><span>Panduan Uji Sistem</span>
+      </a>
+      {% if session.role == 'admin' %}
+      <a href="{{ url_for('settings.settings') }}" class="v2-nav-item {% if request.endpoint == 'settings.settings' %}active{% endif %}">
+        <i class="fa-solid fa-gear"></i><span>Pengaturan Sistem</span>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="v2-sidebar-footer">
+    <div class="v2-user-card">
+      <div class="v2-user-avatar">{{ session.nama[0] if session.nama else 'A' }}</div>
+      <div class="v2-user-meta">
+        <strong>{{ session.nama }}</strong>
+        <small>
+          {% if session.role == 'admin' %}<i class="fa-solid fa-shield" style="color:#60a5fa;"></i> Admin
+          {% elif session.role == 'inspector' %}<i class="fa-solid fa-clipboard-check" style="color:#34d399;"></i> Pemeriksa
+          {% else %}<i class="fa-solid fa-eye" style="color:#c4b5fd;"></i> Viewer
+          {% endif %}
+        </small>
+      </div>
+      <a href="{{ url_for('auth.logout') }}" class="v2-logout-link" title="Keluar">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </a>
+    </div>
+  </div>
+</aside>
+{% endif %}
+
+<div class="main-wrap" id="workspaceMain">
+  {% if request.args.get('embed') != '1' %}
+  <header class="topbar">
+    <button type="button" class="v2-rail-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Tampilkan / Ciutkan Navigasi" aria-label="Toggle navigasi">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="topbar-left">
+      <div class="topbar-title">{% block page_title %}Dashboard Eksekutif{% endblock %}</div>
+      <div class="topbar-sub">{% block page_sub %}Intelligent Bridge Maintenance Ecosystem v2.0{% endblock %}</div>
+    </div>
+    <div class="topbar-right">
+      <a href="{{ url_for('portfolio.index') }}" class="v2-corridor-chip" title="Dataset Demo BUJT Teranonimisasi">
+        <span class="pulse"></span> Koridor Tol Alpha · 75 Aset
+      </a>
+      <button type="button" class="v2-search-trigger" id="workspaceSearchOpen" onclick="openV2Search()">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span>Cari modul...</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="topbar-btn" id="ibmeTourStart" data-role="{{ session.role }}" aria-label="Mulai auto demo presentasi">
+        <i class="fa-solid fa-play" style="font-size:10px;color:var(--blue2);"></i> Auto Demo
+      </button>
+      {% block topbar_actions %}{% endblock %}
+    </div>
+  </header>
+  {% endif %}
+
+  <main class="page-content" id="workspaceContent">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% if request.args.get('embed') != '1' %}
+  <footer class="workspace-footer">
+    <span><strong>IBME 2.0</strong> — Intelligent Bridge Maintenance Ecosystem · Dataset Demo BUJT Teranonimisasi</span>
+    <span><a href="{{ url_for('portfolio.index') }}">Portofolio 75 Aset</a> · <a href="/testing-guide">Panduan Uji</a> · <a href="/prototype-guide">Alur Demo</a></span>
+  </footer>
+  {% endif %}
+</div>
+
+{% if request.args.get('embed') != '1' %}
+<dialog id="workspaceSearchDialog" aria-labelledby="workspaceSearchTitle">
+  <header>
+    <strong id="workspaceSearchTitle"><i class="fa-solid fa-compass" style="color:var(--blue2);margin-right:6px;"></i>Navigasi Cepat IBME 2.0</strong>
+    <button type="button" onclick="closeV2Search()" aria-label="Tutup">&times;</button>
+  </header>
+  <input id="workspaceSearchInput" type="search" placeholder="Ketik modul: portofolio, BIM, drone, risiko, simulasi, laporan..." autocomplete="off">
+  <ul id="workspaceSearchResults"></ul>
+</dialog>
+{% endif %}
+
+<div id="toast-container"></div>
+
+<script>
+const V2_CATALOG = [
+  { title: 'Dashboard Eksekutif', hint: 'KPI 75 jembatan, peta koridor, radar 6D & AI priority', url: '/dashboard' },
+  { title: 'Standar BMS: Inventarisasi', hint: 'Inventarisasi 75 jembatan sesuai Form I-1..I-4 BMS 2021', url: '/bms?tab=inventarisasi' },
+  { title: 'Standar BMS: Pemeriksaan / Inspeksi', hint: 'Pemeriksaan Inventarisasi, Rutin, Detail (S-R-K-F-P) & Khusus NDT', url: '/bms?tab=inspeksi' },
+  { title: 'Penanganan: Pemeliharaan Rutin', hint: 'Preventif, drainase 4-bulanan, vegetasi 3m & patching ringan (UPR.03.1)', url: '/bms?tab=penanganan&sub=rutin' },
+  { title: 'Penanganan: Pemeliharaan Berkala', hint: 'Periodik NK 2: overlay ≤50mm, cat 150µm, bearing & siar muai (018/BM/2011)', url: '/bms?tab=penanganan&sub=berkala' },
+  { title: 'Penanganan: Rehabilitasi (Terpisah)', hint: 'Rehabilitasi struktural berat, CFRP, injeksi epoksi & darurat (020/BM/2009)', url: '/bms?tab=penanganan&sub=rehabilitasi' },
+  { title: 'Kebijakan Utama Disertasi (Tier-1 Rev. 2025)', hint: 'Pedoman WBS, SOP 133 Komponen, SMK3/SMKK, SMM ISO 9001:2015 & SLA Divisi 10.b', url: '/bms?tab=disertasi' },
+  { title: 'AI Rekomendasi BMS & 76 Kebijakan/Regulasi', hint: 'Simulasi S-R-K-F-P, kriteria retak I-III & sitasi Disertasi + Bina Marga/PUPR', url: '/bms?tab=ai' },
+  { title: 'Portofolio BUJT (75 Aset)', hint: 'Matriks inspeksi BUJT teranonimisasi, filter darurat & ekspor Excel', url: '/portfolio' },
+  { title: 'Inspeksi & Form Digital', hint: 'Input inspeksi lapangan, kalkulasi NK & log pemeliharaan', url: '/inspeksi' },
+  { title: 'BIM & 3D Viewer', hint: 'Digital Twin 3D, WBS heatmap & Autodesk APS', url: '/bim' },
+  { title: 'Drone Route Planning (UAV)', hint: 'Peta waypoint UAV, GSD & estimasi terbang', url: '/drone-route' },
+  { title: 'Laser Scanner (TLS)', hint: 'Simulasi point cloud LiDAR & deviasi elemen', url: '/laser-scanner' },
+  { title: 'AI Decision Support', hint: 'Matriks prioritas, metode perbaikan & estimasi biaya', url: '/ai-decision' },
+  { title: 'Risk Register', hint: 'Daftar risiko S×P×I, prioritas P1–P3 & tindak lanjut', url: '/risk-register' },
+  { title: 'Bukti & Penilaian (Evidence Lab)', hint: 'Assessment S–R–K–F–P, review & paket kerja', url: '/evidence-lab' },
+  { title: 'Agent Office Lab', hint: 'Simulasi kolaborasi multi-agen & persetujuan pemeriksa', url: '/agent-office' },
+  { title: 'Simulasi 12 Bulan', hint: 'Skenario anggaran, tim & proyeksi kondisi tahunan', url: '/year-simulation' },
+  { title: 'Pembuktian Inovasi', hint: 'Evaluasi berpasangan workflow manual vs IBME', url: '/innovation-evaluation' },
+  { title: 'Database & WBS', hint: 'Knowledge base, regulasi, SOP & pohon WBS', url: '/database' },
+  { title: 'Laporan & Ekspor Excel', hint: 'Laporan cetak & export workbook .xlsx', url: '/laporan' },
+  { title: 'Alur & Demonstrasi', hint: 'Flowchart sistem & panduan demo disertasi', url: '/prototype-guide' },
+  { title: 'Panduan & Uji Sistem', hint: 'Checklist pengujian fungsi IBME', url: '/testing-guide' },
+];
+
+function toggleSidebar() {
+  const sb = document.getElementById('v2Sidebar');
+  const ov = document.getElementById('sidebarOverlay');
+  if (!sb) return;
+  if (window.innerWidth <= 1024) {
+    sb.classList.toggle('open');
+    ov.classList.toggle('show');
+  } else {
+    document.body.classList.toggle('sidebar-collapsed');
+    localStorage.setItem('ibme_v2_collapsed', document.body.classList.contains('sidebar-collapsed') ? '1' : '0');
+  }
+}
+
+function closeSidebar() {
+  const sb = document.getElementById('v2Sidebar');
+  const ov = document.getElementById('sidebarOverlay');
+  if (sb) sb.classList.remove('open');
+  if (ov) ov.classList.remove('show');
+}
+
+function openV2Search() {
+  const dlg = document.getElementById('workspaceSearchDialog');
+  const inp = document.getElementById('workspaceSearchInput');
+  if (!dlg) return;
+  dlg.showModal();
+  inp.value = '';
+  renderV2Search('');
+  setTimeout(() => inp.focus(), 40);
+}
+
+function closeV2Search() {
+  const dlg = document.getElementById('workspaceSearchDialog');
+  if (dlg && dlg.open) dlg.close();
+}
+
+function renderV2Search(q) {
+  const ul = document.getElementById('workspaceSearchResults');
+  if (!ul) return;
+  const term = q.trim().toLowerCase();
+  const hits = V2_CATALOG.filter(i => !term || i.title.toLowerCase().includes(term) || i.hint.toLowerCase().includes(term));
+  if (!hits.length) {
+    ul.innerHTML = '<li class="workspace-search-empty">Tidak ada modul yang cocok.</li>';
+    return;
+  }
+  ul.innerHTML = hits.map(i => `
+    <li><a href="${i.url}">
+      <div><strong>${i.title}</strong><div style="font-size:11px;color:var(--muted);">${i.hint}</div></div>
+      <i class="fa-solid fa-arrow-right" style="font-size:11px;color:var(--muted);"></i>
+    </a></li>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.innerWidth > 1024 && localStorage.getItem('ibme_v2_collapsed') === '1') {
+    document.body.classList.add('sidebar-collapsed');
+  }
+  const inp = document.getElementById('workspaceSearchInput');
+  if (inp) inp.addEventListener('input', e => renderV2Search(e.target.value));
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openV2Search();
+    }
+  });
+});
+
+function showToast(msg, type = 'info') {
+  const tc = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  const icon = type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info';
+  t.innerHTML = `<i class="fa-solid ${icon}"></i><span>${msg}</span>`;
+  tc.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+</script>
+{% block scripts %}{% endblock %}
+<script src="{{ url_for('static', filename='presentation-tour.js') }}"></script>
+</body>
+</html>

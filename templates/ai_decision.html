@@ -1,0 +1,278 @@
+{% extends 'base.html' %}
+{% block title %}AI Decision Support{% endblock %}
+{% block page_title %}AI Decision Support{% endblock %}
+{% block page_sub %}Analisis cerdas berbasis aturan untuk pengambilan keputusan pemeliharaan{% endblock %}
+
+{% block topbar_actions %}
+<select id="aiJembatanSel" class="form-control" style="width:190px;padding:6px 10px;font-size:12px;" onchange="loadRadarAI()">
+  <option value="">-- Pilih Jembatan --</option>
+  {% for j in jembatan_list %}<option value="{{ j.id }}">{{ j.nama }}</option>{% endfor %}
+</select>
+{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  .ai-grid-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 12px; margin-bottom: 20px; }
+  .ai-stat { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; }
+  .ai-stat .num { font-size:26px; font-weight:800; line-height:1; }
+  .ai-stat .lbl { font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-top:4px; }
+
+  .matrix-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
+  .matrix-cell { background:var(--card); padding:14px; min-height:120px; }
+  .matrix-cell-title { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; display:flex; align-items:center; gap:6px; }
+  .matrix-item { font-size:11px; padding:4px 8px; border-radius:5px; margin-bottom:4px; background:var(--bg); border-left:3px solid var(--line); }
+
+  .ai-row2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px; }
+  .ai-row3 { display:grid; grid-template-columns:1.2fr 1fr; gap:16px; margin-bottom:20px; }
+
+  .reasoning-item { padding:12px 16px; border-bottom:1px solid var(--line); font-size:12px; line-height:1.6; color:var(--text2); }
+  .reasoning-item:last-child { border-bottom:0; }
+  .reasoning-label { font-size:10px; font-weight:800; color:var(--blue2); text-transform:uppercase; letter-spacing:.05em; margin-bottom:4px; }
+
+  .trend-bar { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); }
+  .trend-bar:last-child { border-bottom:0; }
+  .trend-name { font-size:12px; font-weight:600; min-width:120px; flex-shrink:0; }
+  .trend-track { flex:1; height:6px; background:var(--line); border-radius:99px; overflow:hidden; }
+  .trend-fill { height:100%; border-radius:99px; }
+  .trend-val { font-size:12px; font-weight:700; min-width:36px; text-align:right; }
+
+  @media (max-width: 900px) {
+    .ai-row2, .ai-row3 { grid-template-columns:1fr; }
+    .matrix-grid { grid-template-columns:1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+{% include "decision_lab_panel.html" %}
+
+{% set total = risks|length %}
+{% set open = risks|selectattr('status','equalto','Open')|list|length %}
+{% set p1 = risks|selectattr('prioritas','equalto','P1')|list|length %}
+{% set tinggi = risks|selectattr('risk_level','equalto','Tinggi')|list|length %}
+
+<!-- KPI -->
+<div class="ai-grid-top section-gap">
+  <div class="ai-stat">
+    <div class="num">{{ total }}</div>
+    <div class="lbl">Total Risiko</div>
+  </div>
+  <div class="ai-stat">
+    <div class="num" style="color:var(--red);">{{ p1 }}</div>
+    <div class="lbl">Prioritas P1</div>
+  </div>
+  <div class="ai-stat">
+    <div class="num" style="color:var(--orange);">{{ tinggi }}</div>
+    <div class="lbl">Risiko Tinggi</div>
+  </div>
+  <div class="ai-stat">
+    <div class="num" style="color:var(--blue2);">{{ open }}</div>
+    <div class="lbl">Belum Selesai</div>
+  </div>
+  <div class="ai-stat">
+    <div class="num" style="color:var(--green);">{{ inspeksi|length }}</div>
+    <div class="lbl">Rekam Inspeksi</div>
+  </div>
+</div>
+
+<!-- Row 2: Priority Matrix + Radar -->
+<div class="ai-row2 section-gap">
+
+  <!-- Priority Matrix 2×2 -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-crosshairs card-icon"></i>
+      <h3>Priority Risk Matrix</h3>
+      <div class="card-header-action"><span style="font-size:11px;color:var(--muted);">Probability × Impact</span></div>
+    </div>
+    <div class="card-body" style="padding:12px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:8px;overflow:hidden;">
+        <!-- Q1: High P, High I → Critical -->
+        <div class="matrix-cell" style="border-bottom:1px solid var(--line);">
+          <div class="matrix-cell-title" style="color:var(--red);"><i class="fa-solid fa-circle-xmark"></i> KRITIS <span style="font-weight:400;color:var(--muted);">P≥3 &amp; I≥3</span></div>
+          {% if matrix.q1 %}
+            {% for r in matrix.q1[:4] %}
+            <div class="matrix-item" style="border-color:var(--red2);">{{ r.elemen or r.wbs_id }} · {{ r.risk_score|int }}</div>
+            {% endfor %}
+            {% if matrix.q1|length > 4 %}<div style="font-size:10px;color:var(--muted);padding:2px 8px;">+{{ matrix.q1|length - 4 }} lainnya</div>{% endif %}
+          {% else %}<div style="font-size:11px;color:var(--muted);padding:4px;">-</div>{% endif %}
+        </div>
+        <!-- Q2: Low P, High I → Monitor -->
+        <div class="matrix-cell" style="border-bottom:1px solid var(--line);">
+          <div class="matrix-cell-title" style="color:var(--orange);"><i class="fa-solid fa-eye"></i> MONITOR <span style="font-weight:400;color:var(--muted);">P&lt;3 &amp; I≥3</span></div>
+          {% if matrix.q3 %}
+            {% for r in matrix.q3[:4] %}
+            <div class="matrix-item" style="border-color:var(--orange2);">{{ r.elemen or r.wbs_id }} · {{ r.risk_score|int }}</div>
+            {% endfor %}
+          {% else %}<div style="font-size:11px;color:var(--muted);padding:4px;">-</div>{% endif %}
+        </div>
+        <!-- Q3: High P, Low I → Inspect -->
+        <div class="matrix-cell">
+          <div class="matrix-cell-title" style="color:var(--blue2);"><i class="fa-solid fa-magnifying-glass"></i> INSPEKSI <span style="font-weight:400;color:var(--muted);">P≥3 &amp; I&lt;3</span></div>
+          {% if matrix.q2 %}
+            {% for r in matrix.q2[:4] %}
+            <div class="matrix-item" style="border-color:var(--blue2);">{{ r.elemen or r.wbs_id }} · {{ r.risk_score|int }}</div>
+            {% endfor %}
+          {% else %}<div style="font-size:11px;color:var(--muted);padding:4px;">-</div>{% endif %}
+        </div>
+        <!-- Q4: Low P, Low I → Routine -->
+        <div class="matrix-cell">
+          <div class="matrix-cell-title" style="color:var(--green);"><i class="fa-solid fa-circle-check"></i> RUTIN <span style="font-weight:400;color:var(--muted);">P&lt;3 &amp; I&lt;3</span></div>
+          {% if matrix.q4 %}
+            {% for r in matrix.q4[:4] %}
+            <div class="matrix-item" style="border-color:var(--green2);">{{ r.elemen or r.wbs_id }} · {{ r.risk_score|int }}</div>
+            {% endfor %}
+          {% else %}<div style="font-size:11px;color:var(--muted);padding:4px;">-</div>{% endif %}
+        </div>
+      </div>
+      <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:10px;color:var(--muted);text-align:center;">
+        <div style="padding:4px;background:var(--bg);border-radius:5px;">← Probability Rendah · Tinggi →</div>
+        <div style="padding:4px;background:var(--bg);border-radius:5px;">↑ Impact Tinggi · Rendah ↓</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Radar Chart -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-spider-web card-icon"></i>
+      <h3>Health Radar 6D</h3>
+    </div>
+    <div class="card-body" style="height:300px;display:flex;align-items:center;justify-content:center;padding:8px;">
+      <canvas id="aiRadarChart"></canvas>
+      <div id="aiRadarEmpty" style="display:none;color:var(--muted);font-size:12px;text-align:center;">
+        Pilih jembatan di atas untuk melihat radar kondisi
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Row 3: Top Risks + AI Reasoning Log -->
+<div class="ai-row3 section-gap">
+
+  <!-- Top Risks Sorted -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-fire card-icon"></i>
+      <h3>Top Priority - Action Required</h3>
+    </div>
+    <div style="overflow-y:auto;max-height:380px;">
+      {% if risks %}
+        {% for r in risks[:10] %}
+        <div style="padding:12px 16px;border-bottom:1px solid var(--line);{% if loop.first %}background:linear-gradient(to right,#fff5f5,transparent);{% endif %}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:5px;">
+            <div style="font-size:12px;font-weight:700;flex:1;">
+              <span class="condition-dot {% if r.prioritas == 'P1' %}dot-kritis{% elif r.prioritas == 'P2' %}dot-sedang{% else %}dot-ringan{% endif %}"></span>
+              {{ r.jembatan_nama or r.id_jembatan }} - {{ r.elemen or '-' }}
+            </div>
+            <div style="display:flex;gap:4px;flex-shrink:0;">
+              <span class="kpi-badge {% if r.prioritas=='P1' %}badge-red{% elif r.prioritas=='P2' %}badge-orange{% else %}badge-blue{% endif %}" style="font-size:10px;">{{ r.prioritas }}</span>
+              <span style="font-size:12px;font-weight:800;color:{% if r.risk_level=='Tinggi' %}var(--red){% elif r.risk_level=='Sedang' %}var(--orange){% else %}var(--green){% endif %};">{{ r.risk_score|int }}</span>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);">{{ r.jenis_kerusakan }} · S{{ r.severity }}×P{{ r.probability }}×I{{ r.impact }}</div>
+          <div style="font-size:11px;margin-top:4px;padding:4px 8px;background:var(--bg);border-radius:5px;color:var(--text2);">➤ {{ r.penanganan }}</div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div style="padding:40px;text-align:center;color:var(--muted);">Belum ada data risiko</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- AI Reasoning Log -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-brain card-icon"></i>
+      <h3>Distribusi Penanganan</h3>
+    </div>
+    <div class="card-body">
+      {% set p1c = risks|selectattr('prioritas','equalto','P1')|list|length %}
+      {% set p2c = risks|selectattr('prioritas','equalto','P2')|list|length %}
+      {% set p3c = risks|selectattr('prioritas','equalto','P3')|list|length %}
+      {% set total_r = [risks|length, 1]|max %}
+
+      {% for label, count, color, desc in [
+        ('P1 - Penanganan Darurat', p1c, 'var(--red)', 'Intervensi segera diperlukan'),
+        ('P2 - Pemeriksaan Khusus', p2c, 'var(--orange)', 'Pemeriksaan mendalam terjadwal'),
+        ('P3 - Pemeliharaan Berkala', p3c, 'var(--blue2)', 'Masuk siklus pemeliharaan rutin'),
+      ] %}
+      <div class="trend-bar">
+        <div class="trend-name">
+          <div style="font-size:12px;font-weight:700;">{{ label.split('-')[0] }}</div>
+          <div style="font-size:10px;color:var(--muted);">{{ desc }}</div>
+        </div>
+        <div class="trend-track"><div class="trend-fill" style="width:{{ (count/total_r*100)|int }}%;background:{{ color }};"></div></div>
+        <div class="trend-val" style="color:{{ color }};">{{ count }}</div>
+      </div>
+      {% endfor %}
+
+      <div style="margin-top:16px;padding:12px;background:#f0fdf4;border-radius:8px;border:1px solid #bbf7d0;">
+        <div style="font-size:11px;font-weight:800;color:var(--green);margin-bottom:6px;"><i class="fa-solid fa-robot"></i> AI Summary</div>
+        <div style="font-size:12px;color:#14532d;line-height:1.7;">
+          Dari {{ total }} item risiko, terdapat <strong>{{ p1c }} item P1</strong> yang memerlukan intervensi segera.
+          Health index sistem:
+          <strong>{{ ((total_r - p1c - p2c) / total_r * 100)|int }}%</strong> elemen dalam kondisi dapat ditangani secara berkala.
+          {% if p1c > 0 %}Fokus utama: penanganan darurat elemen struktural kritis.{% else %}Tidak ada item darurat saat ini - pertahankan jadwal pemeliharaan berkala.{% endif %}
+        </div>
+      </div>
+
+      <div style="margin-top:12px;padding:12px;background:#eff6ff;border-radius:8px;">
+        <div style="font-size:11px;font-weight:800;color:var(--blue2);margin-bottom:6px;"><i class="fa-solid fa-chart-bar"></i> Statistik Inspeksi</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          {% set nk_kritis = inspeksi|selectattr('nk','ge',4)|list|length %}
+          {% set nk_berat = inspeksi|selectattr('nk','ge',3)|list|length %}
+          <div style="font-size:12px;"><span style="color:var(--muted);">NK 4 (Kritis)</span><br><strong style="color:var(--red);">{{ nk_kritis }} elemen</strong></div>
+          <div style="font-size:12px;"><span style="color:var(--muted);">NK 3 (Berat)</span><br><strong style="color:var(--orange);">{{ nk_berat - nk_kritis }} elemen</strong></div>
+          <div style="font-size:12px;"><span style="color:var(--muted);">Total Inspeksi</span><br><strong>{{ inspeksi|length }} rekam</strong></div>
+          <div style="font-size:12px;"><span style="color:var(--muted);">Status Open</span><br><strong style="color:var(--blue2);">{{ open }}</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static',filename='decision-lab.js') }}"></script>
+<script>
+let aiRadar = null;
+
+async function loadRadarAI() {
+  const jid = document.getElementById('aiJembatanSel').value;
+  const empty = document.getElementById('aiRadarEmpty');
+  if (!jid) { empty.style.display = 'block'; if(aiRadar)aiRadar.destroy(); return; }
+  empty.style.display = 'none';
+  try {
+    const res = await fetch(`/api/dashboard/radar?jid=${jid}`);
+    const data = await res.json();
+    if (!data.bridges || !data.bridges.length) return;
+    const b = data.bridges[0];
+    if (aiRadar) aiRadar.destroy();
+    const ctx = document.getElementById('aiRadarChart').getContext('2d');
+    aiRadar = new Chart(ctx, {
+      type: 'radar',
+      data: {
+        labels: data.labels,
+        datasets: [{
+          label: b.nama,
+          data: b.scores,
+          backgroundColor: 'rgba(37,99,235,0.12)',
+          borderColor: '#2563eb',
+          borderWidth: 2,
+          pointBackgroundColor: b.scores.map(s => s>=75?'#22c55e':s>=50?'#f59e0b':'#ef4444'),
+          pointBorderColor: '#fff', pointBorderWidth: 2, pointRadius: 5,
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: { r: { min:0,max:100,ticks:{stepSize:25,font:{size:9},color:'#94a3b8'},grid:{color:'rgba(0,0,0,.06)'},pointLabels:{font:{size:10,weight:'700'},color:'#334155'} } },
+        plugins: { legend:{display:false}, tooltip:{callbacks:{label:c=>' '+c.raw.toFixed(0)+'% health'}} }
+      }
+    });
+  } catch(e) { console.warn(e); }
+}
+</script>
+{% endblock %}

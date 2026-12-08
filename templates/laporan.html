@@ -1,0 +1,316 @@
+{% extends 'base.html' %}
+{% block title %}Laporan{% endblock %}
+{% block page_title %}Laporan{% endblock %}
+{% block page_sub %}Generate laporan inspeksi dan kondisi jembatan{% endblock %}
+
+{% block topbar_actions %}
+<div style="display:flex;gap:8px;align-items:center;">
+  <select id="laporanJid" class="form-control" style="width:200px;padding:6px 10px;font-size:12px;" onchange="loadLaporan()">
+    <option value="">-- Pilih Jembatan --</option>
+    {% for j in jembatan_list %}<option value="{{ j.id }}">{{ j.nama }}</option>{% endfor %}
+  </select>
+  <button class="topbar-btn primary" onclick="printReport()" id="btnPrint" style="display:none;">Print / PDF</button>
+  <button class="topbar-btn" onclick="exportExcel()" id="btnExcel" style="display:none;">Export Excel</button>
+</div>
+{% endblock %}
+
+{% block head %}
+<style>
+  #laporanEmpty { padding:60px 24px; text-align:center; color:var(--muted); }
+  #laporanContent { display:none; }
+
+  /* Print styles */
+  @media print {
+    .v2-sidebar, .sidebar, .topbar, .workspace-footer, #toast-container, .no-print { display:none !important; }
+    .main-wrap { margin-left:0 !important; }
+    .page-content { padding:0 !important; }
+    #laporanContent { display:block !important; }
+    .print-page { page-break-after: always; }
+    .card { box-shadow:none !important; break-inside:avoid; }
+  }
+
+  .lap-header { background:var(--navy); color:white; padding:24px 28px; border-radius:var(--radius); margin-bottom:20px; }
+  .lap-header h2 { font-size:20px; font-weight:800; }
+  .lap-header .meta { font-size:12px; color:#7da4cc; margin-top:4px; }
+  .lap-header .meta span { margin-right:16px; }
+
+  .lap-kpi { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin-bottom:20px; }
+  .lap-kpi-card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; text-align:center; }
+  .lap-kpi-card .n { font-size:26px; font-weight:800; }
+  .lap-kpi-card .l { font-size:10px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+
+  .section-title {
+    font-size:11px; font-weight:800; color:var(--blue2);
+    text-transform:uppercase; letter-spacing:.07em;
+    padding-bottom:8px; border-bottom:2px solid #dbeafe;
+    margin-bottom:14px; display:flex; align-items:center; gap:8px;
+  }
+
+  .elemen-table td, .elemen-table th { padding:8px 12px; font-size:12px; }
+
+  .nk-pill {
+    display:inline-block; padding:2px 8px; border-radius:99px;
+    font-size:11px; font-weight:700;
+  }
+  .nk-0{background:#dcfce7;color:#15803d} .nk-1{background:#dbeafe;color:#1d4ed8}
+  .nk-2{background:#fef3c7;color:#b45309} .nk-3{background:#fee2e2;color:#b91c1c} .nk-4{background:#7f1d1d;color:#fff}
+
+  @media (max-width:768px) {
+    .lap-kpi { grid-template-columns: repeat(2,1fr); }
+    .lap-header { padding:16px; }
+    .lap-header h2 { font-size:16px; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div id="laporanEmpty">
+  <div style="margin-bottom:12px;"><i class="fa-solid fa-file-lines" style="font-size:44px;color:var(--blue2);"></i></div>
+  <div style="font-size:16px;font-weight:700;margin-bottom:6px;">Pilih jembatan untuk generate laporan</div>
+  <p style="font-size:13px;">Laporan mencakup ringkasan kondisi, inspeksi, dan risk register dalam format siap cetak.</p>
+</div>
+
+<div id="laporanContent">
+
+  <!-- Cover / Header -->
+  <div class="lap-header no-print-style">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#7da4cc;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;">Laporan Inspeksi & Kondisi Jembatan</div>
+        <h2 id="lapJudulJembatan">-</h2>
+        <div class="meta" id="lapMetaJembatan"></div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:11px;color:#7da4cc;">Tanggal Cetak</div>
+        <div style="font-size:13px;font-weight:700;" id="lapTanggalCetak"></div>
+        <div style="font-size:11px;color:#7da4cc;margin-top:4px;">Digenerate oleh</div>
+        <div style="font-size:12px;font-weight:600;">BrIMMS AI System</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI Summary -->
+  <div class="lap-kpi section-gap">
+    <div class="lap-kpi-card">
+      <div class="n" id="lapTotalInspeksi">-</div>
+      <div class="l">Total Inspeksi</div>
+    </div>
+    <div class="lap-kpi-card">
+      <div class="n" style="color:var(--red);" id="lapRisikoTinggi">-</div>
+      <div class="l">Risiko Tinggi</div>
+    </div>
+    <div class="lap-kpi-card">
+      <div class="n" style="color:var(--orange);" id="lapNkMax">-</div>
+      <div class="l">NK Tertinggi</div>
+    </div>
+    <div class="lap-kpi-card">
+      <div class="n" style="color:var(--blue2);" id="lapRiskOpen">-</div>
+      <div class="l">Risk Open</div>
+    </div>
+  </div>
+
+  <!-- Kondisi Elemen -->
+  <div class="card section-gap">
+    <div class="card-body">
+      <div class="section-title">Kondisi Elemen Jembatan</div>
+      <div class="table-wrap">
+        <table class="elemen-table" style="width:100%;">
+          <thead>
+            <tr>
+              <th>WBS ID</th><th>Nama Elemen</th><th>NK</th><th>Kondisi</th><th>Kerusakan Terakhir</th><th>Sumber</th>
+            </tr>
+          </thead>
+          <tbody id="lapElemenTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inspeksi Terbaru -->
+  <div class="card section-gap">
+    <div class="card-body">
+      <div class="section-title">Rekaman Inspeksi</div>
+      <div class="table-wrap">
+        <table style="width:100%;">
+          <thead>
+            <tr><th>Tanggal</th><th>Tipe</th><th>Elemen</th><th>Jenis Kerusakan</th><th>NK</th><th>Risk Score</th><th>Inspector</th></tr>
+          </thead>
+          <tbody id="lapInspeksiTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Risk Register -->
+  <div class="card section-gap">
+    <div class="card-body">
+      <div class="section-title">Risk Register</div>
+      <div class="table-wrap">
+        <table style="width:100%;">
+          <thead>
+            <tr><th>Elemen</th><th>Kerusakan</th><th>Risk Score</th><th>Level</th><th>Prioritas</th><th>Penanganan</th><th>Status</th></tr>
+          </thead>
+          <tbody id="lapRiskTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rekomendasi AI -->
+  <div class="card section-gap">
+    <div class="card-body">
+      <div class="section-title">Rekomendasi Tindakan</div>
+      <div id="lapAIRekomen"></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;color:var(--muted);font-size:11px;padding:20px 0;border-top:1px solid var(--line);margin-top:8px;">
+    Dokumen ini digenerate secara otomatis oleh BrIMMS AI Bridge E-Maintenance System ·
+    <span id="lapFooterDate"></span>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const NK_LBL = {0:'Baik',1:'Rusak Ringan',2:'Rusak Sedang',3:'Rusak Berat',4:'Kritis'};
+const NK_CLS = {0:'nk-0',1:'nk-1',2:'nk-2',3:'nk-3',4:'nk-4'};
+
+async function loadLaporan() {
+  const jid = document.getElementById('laporanJid').value;
+  if (!jid) {
+    document.getElementById('laporanEmpty').style.display = 'block';
+    document.getElementById('laporanContent').style.display = 'none';
+    document.getElementById('btnPrint').style.display = 'none';
+    document.getElementById('btnExcel').style.display = 'none';
+    return;
+  }
+
+  try {
+    const res = await fetch(`/api/laporan/${jid}`);
+    const data = await res.json();
+    if (!data.bridge) return;
+
+    const b = data.bridge;
+    const now = new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+
+    document.getElementById('lapJudulJembatan').textContent = b.nama;
+    document.getElementById('lapMetaJembatan').innerHTML =
+      `<span><i class="fa-solid fa-location-dot"></i> ${b.lokasi}</span><span><i class="fa-solid fa-ruler-horizontal"></i> ${b.panjang}m × ${b.lebar}m</span><span><i class="fa-solid fa-bridge"></i> ${b.tipe}</span><span><i class="fa-solid fa-calendar-days"></i> Dibangun ${b.tahun_bangun}</span>`;
+    document.getElementById('lapTanggalCetak').textContent = now;
+    document.getElementById('lapFooterDate').textContent = now;
+
+    const insp = data.inspeksi || [];
+    const risks = data.risks || [];
+    const elemen = data.elemen || [];
+
+    document.getElementById('lapTotalInspeksi').textContent = insp.length;
+    document.getElementById('lapRisikoTinggi').textContent = risks.filter(r=>r.risk_level==='Tinggi').length;
+    document.getElementById('lapNkMax').textContent = insp.length ? Math.max(...insp.map(i=>i.nk||0)) : 0;
+    document.getElementById('lapRiskOpen').textContent = risks.filter(r=>r.status==='Open').length;
+
+    // Elemen table
+    // Build latest inspeksi per wbs_id
+    const inspMap = {};
+    insp.forEach(i => { if(i.wbs_id && !inspMap[i.wbs_id]) inspMap[i.wbs_id] = i; });
+
+    document.getElementById('lapElemenTbody').innerHTML = elemen.map(el => {
+      const ins = inspMap[el.wbs_id];
+      const nk = ins ? ins.nk : el.nk;
+      return `<tr>
+        <td style="font-family:monospace;font-size:11px;">${el.wbs_id}</td>
+        <td style="font-weight:600;">${el.nama}</td>
+        <td><span class="nk-pill ${NK_CLS[nk]||''}">NK ${nk}</span></td>
+        <td>${NK_LBL[nk]||'-'}</td>
+        <td style="font-size:11px;color:var(--text2);">${ins ? ins.jenis_kerusakan||'-' : '-'}</td>
+        <td><span class="kpi-badge ${ins?'badge-blue':'badge-gray'}" style="font-size:10px;">${ins?'Inspeksi':'Data Awal'}</span></td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px;">Tidak ada data elemen</td></tr>';
+
+    // Inspeksi table
+    const NK_C = {0:'badge-green',1:'badge-blue',2:'badge-orange',3:'badge-red',4:'badge-red'};
+    document.getElementById('lapInspeksiTbody').innerHTML = insp.length
+      ? insp.map(i=>`<tr>
+          <td style="white-space:nowrap;font-size:11px;">${i.tanggal}</td>
+          <td><span class="kpi-badge badge-blue" style="font-size:10px;">${i.tipe_inspeksi}</span></td>
+          <td style="font-size:12px;">${i.elemen||'-'}</td>
+          <td style="font-size:12px;">${i.jenis_kerusakan||'-'}</td>
+          <td><span class="kpi-badge ${NK_C[i.nk]||''}" style="font-size:10px;">NK ${i.nk}</span></td>
+          <td><strong>${(i.severity||1)*(i.probability||1)*(i.impact||1)}</strong></td>
+          <td style="font-size:11px;color:var(--muted);">${i.inspector||'-'}</td>
+        </tr>`).join('')
+      : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">Belum ada rekaman inspeksi</td></tr>';
+
+    // Risk table
+    const lvlC = {Tinggi:'badge-red',Sedang:'badge-orange',Rendah:'badge-green'};
+    const priC = {P1:'badge-red',P2:'badge-orange',P3:'badge-blue'};
+    document.getElementById('lapRiskTbody').innerHTML = risks.length
+      ? risks.map(r=>`<tr>
+          <td style="font-size:12px;font-weight:600;">${r.elemen||'-'}</td>
+          <td style="font-size:12px;">${r.jenis_kerusakan||'-'}</td>
+          <td><strong>${Math.round(r.risk_score)}</strong></td>
+          <td><span class="kpi-badge ${lvlC[r.risk_level]||'badge-gray'}" style="font-size:10px;">${r.risk_level}</span></td>
+          <td><span class="kpi-badge ${priC[r.prioritas]||'badge-gray'}" style="font-size:10px;">${r.prioritas}</span></td>
+          <td style="font-size:11px;">${r.penanganan||'-'}</td>
+          <td><span class="kpi-badge badge-gray" style="font-size:10px;">${r.status}</span></td>
+        </tr>`).join('')
+      : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">Tidak ada data risiko</td></tr>';
+
+    // AI Recommendations
+    const p1 = risks.filter(r=>r.prioritas==='P1');
+    const p2 = risks.filter(r=>r.prioritas==='P2');
+    const totalR = risks.length || 1;
+    document.getElementById('lapAIRekomen').innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+        <div style="padding:14px;background:#fee2e2;border-radius:10px;border-left:3px solid var(--red);">
+          <div style="font-size:12px;font-weight:800;color:var(--red);margin-bottom:6px;"><i class="fa-solid fa-circle-xmark"></i> Penanganan Darurat (P1)</div>
+          ${p1.length ? p1.map(r=>`<div style="font-size:11px;margin-bottom:3px;">• ${r.elemen||r.wbs_id} - ${r.penanganan}</div>`).join('') : '<div style="font-size:11px;color:var(--muted);">Tidak ada item P1</div>'}
+        </div>
+        <div style="padding:14px;background:#fef3c7;border-radius:10px;border-left:3px solid var(--orange);">
+          <div style="font-size:12px;font-weight:800;color:var(--orange);margin-bottom:6px;"><i class="fa-solid fa-eye"></i> Pemeriksaan Khusus (P2)</div>
+          ${p2.length ? p2.map(r=>`<div style="font-size:11px;margin-bottom:3px;">• ${r.elemen||r.wbs_id} - ${r.penanganan}</div>`).join('') : '<div style="font-size:11px;color:var(--muted);">Tidak ada item P2</div>'}
+        </div>
+        <div style="padding:14px;background:#eff6ff;border-radius:10px;border-left:3px solid var(--blue2);">
+          <div style="font-size:12px;font-weight:800;color:var(--blue2);margin-bottom:6px;"><i class="fa-solid fa-heart-pulse"></i> Health Index</div>
+          <div style="font-size:22px;font-weight:800;">${Math.round((totalR-p1.length-p2.length)/totalR*100)}%</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">Elemen dalam kondisi dapat dikelola secara berkala</div>
+        </div>
+      </div>`;
+
+    document.getElementById('laporanEmpty').style.display = 'none';
+    document.getElementById('laporanContent').style.display = 'block';
+    document.getElementById('btnPrint').style.display = 'flex';
+    document.getElementById('btnExcel').style.display = 'flex';
+
+  } catch(e) {
+    showToast('Gagal memuat laporan: ' + e.message, 'error');
+  }
+}
+
+function printReport() {
+  window.print();
+}
+
+function exportExcel() {
+  const jid = document.getElementById('laporanJid').value;
+  if (!jid) { showToast('Pilih jembatan terlebih dahulu', 'error'); return; }
+  const btn = document.getElementById('btnExcel');
+  const orig = btn.textContent;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengunduh...'; btn.disabled = true;
+  window.location.href = `/api/laporan/${jid}/export`;
+  setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 2000);
+}
+
+// Auto-load ?jid= query parameter if provided
+(function() {
+  const qJid = new URLSearchParams(window.location.search).get('jid');
+  const sel = document.getElementById('laporanJid');
+  if (qJid && sel && [...sel.options].some(o => o.value === qJid)) {
+    sel.value = qJid;
+    loadLaporan();
+  }
+})();
+</script>
+{% endblock %}

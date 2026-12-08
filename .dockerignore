@@ -1,0 +1,14 @@
+.git
+.gitignore
+__pycache__/
+*.pyc
+venv/
+.env
+data/bridge.db
+data/sessions/*
+!data/sessions/.gitkeep
+static/uploads/*
+!static/uploads/.gitkeep
+*.log
+docs/
+README.md

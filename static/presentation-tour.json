@@ -1,0 +1,213 @@
+{
+  "version": "IBME-Tour-0.6",
+  "steps": [
+    {
+      "path": "/agent-office",
+      "target": "#scene",
+      "title": "Selamat datang di IBME",
+      "body": "Tur ini membuka modul aplikasi secara berurutan dan menyorot bagian yang sedang dijelaskan. Gunakan Jeda saat menjawab pertanyaan; Keluar demo mengembalikan kontrol halaman.",
+      "talk": "Hari ini saya menunjukkan alur dari bukti inspeksi hingga keputusan, rencana pemeliharaan dan pembuktian inovasi.",
+      "example": null
+    },
+    {
+      "path": "/dashboard",
+      "target": ".page-content",
+      "title": "Ringkasan kondisi aset",
+      "body": "Dashboard merangkum kondisi, inspeksi dan risiko yang tersimpan. Angka pada halaman mengikuti database kerja, sedangkan contoh di popup demo diberi label skenario.",
+      "talk": "Mulai dari gambaran umum: elemen mana yang membutuhkan perhatian dan bukti apa yang sudah tersedia.",
+      "example": null
+    },
+    {
+      "path": "/database",
+      "target": ".page-content",
+      "title": "Pustaka dokumen dan WBS",
+      "body": "Dokumen, kebijakan, SOP dan struktur WBS menjadi dasar penelusuran pekerjaan. Kesesuaian kode SOP dengan elemen aset perlu dikonfirmasi.",
+      "talk": "WBS mengikat bukti, penilaian, metode dan paket pekerjaan pada aset yang sama.",
+      "example": null
+    },
+    {
+      "path": "/bim",
+      "target": "#viewerPanel",
+      "title": "BIM dan model jembatan",
+      "body": "Viewer menghubungkan konteks geometri dengan identitas elemen. Tampilan 3D konseptual tersedia; model Autodesk mengikuti konfigurasi dan akses model yang tersedia.",
+      "talk": "Temuan dapat dijelaskan dalam konteks lokasi elemen jembatan, bukan hanya sebagai foto terpisah.",
+      "example": null
+    },
+    {
+      "path": "/bim",
+      "target": "#wbsPanel",
+      "title": "Identitas elemen",
+      "body": "Panel WBS membantu menelusuri komponen jembatan. GUID dari model lapangan harus dipadankan dengan WBS saat bukti dimasukkan.",
+      "talk": "Identitas elemen yang konsisten memungkinkan temuan dan tindak lanjut ditelusuri sepanjang siklus pemeliharaan.",
+      "example": null
+    },
+    {
+      "path": "/drone-route",
+      "target": ".page-content",
+      "title": "Perencanaan akuisisi UAV",
+      "body": "Modul drone menampilkan perencanaan rute akuisisi. Tur ini tidak menerbangkan UAV atau menjalankan misi perangkat.",
+      "talk": "Akuisisi citra diarahkan ke kebutuhan pemeriksaan elemen. Eksekusi fisik memerlukan perangkat dan persetujuan operasi.",
+      "example": null
+    },
+    {
+      "path": "/laser-scanner",
+      "target": ".page-content",
+      "title": "Konteks geometri dan scanner",
+      "body": "Visualisasi scanner mewakili konteks pengukuran geometri. Point cloud ilustratif tidak boleh disampaikan sebagai hasil pemindaian lapangan.",
+      "talk": "Citra dan geometri saling melengkapi untuk memahami lokasi dan cakupan indikasi kerusakan.",
+      "example": null
+    },
+    {
+      "path": "/inspeksi",
+      "target": "#inspeksiTableWrap",
+      "title": "Catatan inspeksi",
+      "body": "Daftar inspeksi menyimpan riwayat pada aplikasi. Penilaian detail berpedoman yang baru berada pada modul Bukti & Penilaian; skor legacy tetap terpisah.",
+      "talk": "Riwayat pemeriksaan menjadi dasar perubahan kondisi dan tindak lanjut, dengan metode penilaian yang harus disebutkan secara jelas.",
+      "example": null
+    },
+    {
+      "path": "/agent-office",
+      "target": "#scene",
+      "title": "Agen berkoordinasi",
+      "body": "Karakter merepresentasikan pembagian tugas: koordinasi, BIM/WBS, akuisisi, penilaian serta metode-biaya-jadwal. Animasi membantu menjelaskan alur kerja.",
+      "talk": "Kantor agen membuat koordinasi proses lebih mudah dipahami oleh operator dan pemeriksa.",
+      "example": null
+    },
+    {
+      "path": "/agent-office",
+      "target": ".ao-draft",
+      "title": "Draft temuan",
+      "body": "Input jenis kerusakan, bukti dan parameter membentuk draft yang masih harus ditinjau manusia. Pada tur, formulir hanya diperlihatkan; tidak dikirim otomatis.",
+      "talk": "Usulan sistem belum menjadi keputusan terverifikasi sebelum pemeriksa menilai kecukupan buktinya.",
+      "example": null
+    },
+    {
+      "path": "/agent-office",
+      "target": ".ao-review",
+      "title": "Human in the loop",
+      "body": "Pemeriksa dapat menyetujui atau meminta bukti tambahan dengan alasan. Revisi menjaga hubungan dengan temuan sebelumnya.",
+      "talk": "Di sini manusia dapat menghentikan alur, meminta klarifikasi, dan mempertanggungjawabkan keputusan.",
+      "example": "review"
+    },
+    {
+      "path": "/ai-decision",
+      "target": "#dlCanvas",
+      "title": "Bukti visual dan anotasi",
+      "body": "Workbench menerima foto dan anotasi area temuan. Analisis luminans yang tersedia belum merupakan model deteksi kerusakan terlatih.",
+      "talk": "Foto merupakan bukti yang perlu ditinjau; hasil analisis visual tidak otomatis menentukan keselamatan struktur.",
+      "example": "photo"
+    },
+    {
+      "path": "/ai-decision",
+      "target": ".dl-fields",
+      "title": "Estimasi biaya dan durasi",
+      "body": "Volume, harga, produktivitas, mobilisasi dan cadangan membentuk estimasi. Parameter contoh di popup bukan tarif resmi atau biaya realisasi.",
+      "talk": "Keputusan dihubungkan dengan kebutuhan sumber daya dan biaya yang sumbernya dapat ditelusuri.",
+      "example": "cost"
+    },
+    {
+      "path": "/evidence-lab",
+      "target": ".research-card",
+      "title": "Pedoman dan lingkup penilaian",
+      "body": "Pedoman Jasa Marga untuk jembatan dan lereng tersedia sebagai referensi. Metode lereng terpisah; penilaian elemen baru tidak mengubah skor inspeksi legacy.",
+      "talk": "Setiap aturan keputusan harus jelas sumber, versi dan lingkup penerapannya.",
+      "example": null
+    },
+    {
+      "path": "/evidence-lab",
+      "target": "#assessmentForm",
+      "title": "Penilaian detail elemen",
+      "body": "Bukti ditautkan ke WBS, lokasi, tanggal, asal pengamatan dan faktor S/R/K/F/P. Hasil masih menunggu review; agregasi kondisi seluruh jembatan tidak dilakukan otomatis.",
+      "talk": "Kita dapat menelusuri alasan setiap faktor, kemudian reviewer memutuskan apakah bukti sudah cukup.",
+      "example": null
+    },
+    {
+      "path": "/evidence-lab",
+      "target": "#packageForm",
+      "title": "Metode, biaya dan kesiapan",
+      "body": "Paket menyimpan dasar metode, harga, dependensi aktivitas, sumber daya dan kriteria QA. Kesiapan akses, keselamatan serta metode ditinjau sebelum persetujuan.",
+      "talk": "Rekomendasi berkembang menjadi paket kegiatan yang bisa diperiksa kelayakannya, bukan sekadar daftar tindakan.",
+      "example": null
+    },
+    {
+      "path": "/evidence-lab",
+      "target": "#outcomeForm",
+      "title": "Tutup siklus dengan inspeksi ulang",
+      "body": "Hasil pekerjaan mencatat realisasi, QA dan assessment ulang pada elemen yang sama. QA gagal dan pembelajaran tetap dicatat.",
+      "talk": "Kondisi tidak otomatis dianggap membaik setelah pekerjaan dibayar; bukti hasil dan pemeriksaan ulang harus tersedia.",
+      "example": null
+    },
+    {
+      "path": "/risk-register",
+      "target": ".page-content",
+      "title": "Prioritas dan risiko",
+      "body": "Risk Register menampilkan prioritas dari data aplikasi. Daftar operasional yang kosong tidak diisi dengan hasil demo.",
+      "talk": "Tim dapat menelusuri risiko dan menentukan tindak lanjut, sambil mempertahankan hubungan dengan sumber inspeksinya.",
+      "example": null
+    },
+    {
+      "path": "/year-simulation",
+      "target": "#ysSetup",
+      "title": "Tetapkan tahun virtual",
+      "body": "Atur baseline kondisi, strategi, peluang deteriorasi, biaya, anggaran, jumlah tim, jeda review dan seed. Tur tidak membuat run kerja baru.",
+      "talk": "Simulasi menguji konsekuensi keputusan selama satu tahun; parameter dan asumsi dibekukan agar hasil dapat ditelusuri.",
+      "example": "baseline"
+    },
+    {
+      "path": "/prototype-guide",
+      "target": "#scene",
+      "title": "Demo dinamis satu tahun",
+      "body": "Pada halaman ini kita tampilkan cuplikan skenario baca saja: alokasi, pengamatan dan forecast. Popup berikut menggunakan hasil mesin demo, bukan data penelitian.",
+      "talk": "Persetujuan mengalokasikan anggaran terlebih dahulu; efek tindakan baru dicatat setelah pekerjaan dan QA virtual.",
+      "example": "allocation"
+    },
+    {
+      "path": "/prototype-guide",
+      "target": "#pgOutput",
+      "title": "Forecast dan alternatif strategi",
+      "body": "Contoh akhir tahun membandingkan tiga strategi menggunakan kejadian eksternal yang dipasangkan. Hasilnya bersyarat asumsi dan memakai pemeriksa virtual.",
+      "talk": "Kita membandingkan biaya, kondisi akhir serta kebutuhan tindak lanjut dari alternatif keputusan.",
+      "example": "comparison"
+    },
+    {
+      "path": "/innovation-evaluation",
+      "target": "#protocolForm",
+      "title": "Bekukan protokol before–after",
+      "body": "Tetapkan kasus, bukti, harga dan alat baseline yang sama. Workflow pembanding dapat berupa aplikasi lama Anda, bukan harus proses kertas.",
+      "talk": "Nilai tambah inovasi diuji terhadap cara kerja yang memang digunakan saat ini.",
+      "example": null
+    },
+    {
+      "path": "/innovation-evaluation",
+      "target": "#sessionForm",
+      "title": "Tugas peserta dan urutan seimbang",
+      "body": "Setiap peserta mengerjakan kasus pada mode baseline dan IBME. Waktu serta keputusan dicatat. Sesi latihan atau demonstrasi dikecualikan dari ringkasan penelitian.",
+      "talk": "Kecepatan perlu dinilai bersama kualitas keputusan; efek latihan dan urutan juga perlu diperhatikan.",
+      "example": null
+    },
+    {
+      "path": "/innovation-evaluation",
+      "target": "#referenceForm",
+      "title": "Acuan ahli dan penilaian keluaran",
+      "body": "Acuan ditetapkan sebelum sesi dimulai. Penilai melihat keluaran tanpa label mode; kompetensi dan independensi profesional perlu diverifikasi peneliti.",
+      "talk": "Kita memeriksa kesesuaian keputusan, keterlacakan dan kelayakan melalui instrumen yang disepakati.",
+      "example": null
+    },
+    {
+      "path": "/laporan",
+      "target": ".page-content",
+      "title": "Laporan dan keluaran penelitian",
+      "body": "Laporan merangkum data aplikasi. Ekspor jejak bukti dan hasil berpasangan tersedia pada modul terkait untuk analisis penelitian. Tur tidak menekan tombol unduh otomatis.",
+      "talk": "Keluaran akhir harus dapat diperiksa ulang: bukti, alasan, reviewer, parameter dan hasilnya.",
+      "example": null
+    },
+    {
+      "path": "/prototype-guide",
+      "target": "#pgDemo",
+      "title": "Presentasi selesai",
+      "body": "Seluruh modul utama sudah diperlihatkan. Gunakan Ulang untuk mengulang tur, Sebelumnya untuk meninjau, atau Keluar demo untuk mencoba aplikasi sendiri. Demo rinci 29 tahap juga tersedia pada halaman ini.",
+      "talk": "IBME menghubungkan bukti, manusia, keputusan dan pembelajaran; validasi lapangan serta komponen AI tetap membutuhkan pengujian penelitian.",
+      "example": "complete"
+    }
+  ]
+}

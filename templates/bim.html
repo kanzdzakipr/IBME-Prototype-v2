@@ -1,0 +1,1900 @@
+{% extends 'base.html' %}
+{% block title %}BIM & 3D Visualisasi{% endblock %}
+{% block page_title %}BIM & 3D Visualisasi{% endblock %}
+{% block page_sub %}Model lokal / Autodesk APS, elemen WBS, dan riwayat kondisi{% endblock %}
+
+{% block topbar_actions %}
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+  <div id="forgeStatus" style="font-size:11px;padding:4px 10px;border-radius:6px;background:#f1f5f9;color:var(--muted);display:flex;align-items:center;gap:5px;">
+    <span id="forgeStatusDot" style="width:7px;height:7px;border-radius:50%;background:#cbd5e1;display:inline-block;"></span>
+    <span id="forgeStatusText">Memuat...</span>
+  </div>
+  <div id="modeSwitcher" style="display:none;background:#f1f5f9;border-radius:8px;padding:2px;display:flex;gap:2px;">
+    <button id="btnModeForge" onclick="switchViewerMode('forge')" class="mode-btn"><i class="fa-solid fa-building"></i> Autodesk BIM</button>
+    <button id="btnModeThree" onclick="switchViewerMode('threejs')" class="mode-btn"><i class="fa-solid fa-cube"></i> 3D Viewer</button>
+  </div>
+  <button id="btnSetToken" onclick="showTokenModal()" style="display:none;padding:5px 12px;background:#1e40af;color:white;border:none;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;"><i class="fa-solid fa-key"></i> Token APS</button>
+  <select id="jembatanSelector" class="form-control" style="width:270px;padding:7px 12px;font-size:12.5px;" onchange="switchBridge(this.value)">
+    {% set req_jid = request.args.get('jid', '') %}
+    {% for j in jembatan_list %}
+    <option value="{{ j.id }}" {% if (req_jid and j.id == req_jid) or (not req_jid and loop.first) %}selected{% endif %}>{{ j.id }} · {{ j.nama }} [{{ j.kategori_aset or 'Jembatan' }}]</option>
+    {% endfor %}
+  </select>
+</div>
+{% endblock %}
+
+{% block head %}
+<style>
+  .page-content { padding: 0 !important; }
+  .mode-btn {
+    padding: 4px 12px; border-radius: 6px; border: none; cursor: pointer;
+    font-size: 11px; font-weight: 600; font-family: inherit;
+    background: transparent; color: var(--muted); transition: all .15s;
+  }
+  .mode-btn.active { background: white; color: var(--navy); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+
+  .bim-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr 300px;
+    height: calc(100vh - var(--topbar-h));
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* WBS Panel */
+  .wbs-panel { background: var(--navy); border-right: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; overflow: hidden; }
+  .wbs-header { padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 11px; font-weight: 700; color: #7da4cc; text-transform: uppercase; letter-spacing: .06em; display: flex; align-items: center; gap: 8px; }
+  .wbs-scroll { flex: 1; overflow-y: auto; padding: 8px; }
+  .wbs-scroll::-webkit-scrollbar { width: 4px; }
+  .wbs-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 2px; }
+  .wbs-node { display: flex; align-items: center; gap: 7px; padding: 7px 8px; border-radius: 7px; cursor: pointer; font-size: 12px; color: #9abcd6; margin-bottom: 2px; transition: all .15s; border: 1px solid transparent; }
+  .wbs-node:hover { background: rgba(255,255,255,.07); color: #fff; }
+  .wbs-node.selected { background: rgba(37,99,235,.35); color: #93c5fd; border-color: rgba(37,99,235,.5); }
+  .wbs-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .wbs-label { flex: 1; line-height: 1.3; }
+  .wbs-nk { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; flex-shrink: 0; font-family: monospace; }
+  .nk-0{background:rgba(34,197,94,.25);color:#86efac} .nk-1{background:rgba(14,165,233,.25);color:#7dd3fc}
+  .nk-2{background:rgba(245,158,11,.25);color:#fcd34d} .nk-3{background:rgba(239,68,68,.25);color:#fca5a5}
+  .nk-4{background:rgba(220,38,38,.4);color:#fca5a5}
+
+  /* Viewer */
+  .viewer-panel { position: relative; background: #0a1628; overflow: hidden; }
+  #forgeViewerCt, #threeViewerCt { width: 100%; height: 100%; position: absolute; inset: 0; }
+  #forgeViewerCt .adsk-viewing-viewer { border-radius: 0 !important; }
+
+  /* Toolbar overlay */
+  .viewer-toolbar { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; z-index: 100; background: rgba(7,24,47,.9); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 5px; }
+  .view-btn { padding: 6px 14px; border-radius: 7px; border: none; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; color: #7da4cc; transition: all .15s; font-family: inherit; white-space: nowrap; }
+  .view-btn.active { background: var(--blue2); color: white; }
+  .view-btn:hover:not(.active) { background: rgba(255,255,255,.08); color: white; }
+
+  /* Legend */
+  .viewer-legend { position: absolute; bottom: 60px; right: 14px; z-index: 100; background: rgba(7,24,47,.9); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 12px 14px; display: none; }
+  .viewer-legend-title { font-size: 10px; font-weight: 700; color: #7da4cc; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #9abcd6; margin-bottom: 5px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+  /* Loading overlay */
+  .viewer-loading { position: absolute; inset: 0; background: #0a1628; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 200; transition: opacity .5s ease; }
+  .viewer-loading.hide { opacity: 0; pointer-events: none; }
+  .loading-spinner { width: 44px; height: 44px; border: 3px solid rgba(37,99,235,.2); border-top-color: var(--blue2); border-radius: 50%; animation: spin .8s linear infinite; margin-bottom: 14px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Token modal */
+  .token-modal { position: absolute; inset: 0; background: rgba(7,24,47,.95); display: flex; align-items: center; justify-content: center; z-index: 300; }
+  .token-card { background: #112244; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 28px; max-width: 500px; width: 90%; }
+  .token-card h3 { color: white; font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .token-card p { color: #7da4cc; font-size: 13px; line-height: 1.6; margin-bottom: 14px; }
+  .token-card label { font-size: 11px; font-weight: 700; color: #7da4cc; display: block; margin-bottom: 6px; }
+  .token-card textarea { width: 100%; height: 80px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 8px; color: white; padding: 8px 10px; font-size: 11px; font-family: monospace; resize: none; outline: none; box-sizing: border-box; }
+  .token-card textarea:focus { border-color: var(--blue2); }
+  .btn-token-primary { width: 100%; padding: 11px; background: var(--blue2); color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; margin-top: 10px; }
+  .btn-token-secondary { width: 100%; padding: 9px; background: rgba(255,255,255,.07); color: #7da4cc; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; margin-top: 8px; }
+  .token-hint { font-size: 11px; color: #4d7aaa; margin-top: 10px; text-align: center; }
+  .token-steps { background: rgba(0,0,0,.3); border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; }
+  .token-steps li { font-size: 11px; color: #7da4cc; margin-bottom: 4px; }
+
+  /* Info Panel */
+  .info-panel { background: var(--card); border-left: 1px solid var(--line); display: flex; flex-direction: column; overflow: hidden; }
+  .info-panel-header { padding: 14px 16px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .info-panel-scroll { flex: 1; overflow-y: auto; }
+  .info-section { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .info-section-title { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 10px; }
+  .info-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; gap: 8px; }
+  .info-label { font-size: 11px; color: var(--muted); flex-shrink: 0; }
+  .info-value { font-size: 12px; font-weight: 600; color: var(--text); text-align: right; }
+  .nk-bar-track { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 8px; }
+  .nk-bar-fill { height: 100%; border-radius: 3px; transition: width .5s ease; }
+  .riwayat-row { padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: 12px; }
+  .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; text-align: center; color: var(--muted); flex: 1; }
+  .empty-state .es-icon { font-size: 36px; margin-bottom: 10px; opacity: .5; }
+  .three-label {
+    position: absolute; background: rgba(7,24,47,.9); color: #93c5fd;
+    padding: 3px 8px; border-radius: 5px; font-size: 10px; font-weight: 700;
+    pointer-events: none; display: none; z-index: 50; border: 1px solid rgba(37,99,235,.3);
+  }
+  .bim-model-hud {
+    position: absolute; left: 14px; bottom: 14px; z-index: 100;
+    background: rgba(7,24,47,.9); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.14); border-radius: 10px;
+    padding: 9px 12px; max-width: 540px; color: #e2e8f0;
+  }
+  .bim-arch-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+  .bim-arch-chip {
+    border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06);
+    color: #cbd5e1; border-radius: 999px; padding: 3px 8px; font-size: 10px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: all .14s;
+  }
+  .bim-arch-chip:hover { background: rgba(59,130,246,.3); color: #fff; border-color: #60a5fa; }
+  .bim-arch-chip.active { background: #2563eb; color: #fff; border-color: #60a5fa; }
+
+  @media (max-width: 1024px) {
+    .bim-layout { grid-template-columns: 1fr; }
+    .wbs-panel { display: none; } .info-panel { display: none; }
+  }
+  @media (max-width: 768px) {
+    #jembatanSelector { width: 120px !important; font-size: 11px; padding: 5px 8px; }
+    .bim-btn-text { display: none; }
+    .viewer-toolbar {
+      left: 0; right: 0; transform: none;
+      border-radius: 0 0 10px 10px;
+      border-left: none; border-right: none;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      justify-content: flex-start;
+    }
+    .view-btn { font-size: 11px; padding: 5px 10px; white-space: nowrap; }
+  }
+  @media (max-width: 480px) {
+    #btnSetToken  { display: none !important; }
+    #forgeStatus  { display: none !important; }
+    #jembatanSelector { width: 100px !important; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ibme-bim-workspace" id="bimWorkspace">
+<div class="ibme-view-tabs" aria-label="Tampilan ruang kerja">
+<button class="ibme-view-tab is-active" type="button" data-bim-action="model">BIM 3D</button>
+<button class="ibme-view-tab" type="button" data-bim-action="map">Peta / GPS + BIM</button>
+<button class="ibme-view-tab" type="button" data-bim-dock="/evidence-lab">Foto & bukti</button>
+<button class="ibme-view-tab" type="button" data-bim-dock="/laser-scanner">Point cloud / TLS</button>
+<button class="ibme-view-tab" type="button" data-bim-dock="/agent-office">Kantor Agen</button>
+<span class="view-spacer"></span><span class="ibme-method-note">Warna BIM: NK legacy 0–4</span>
+</div>
+<div class="bim-layout">
+
+  <!-- LEFT: WBS Tree -->
+  <div class="wbs-panel">
+    <div class="wbs-header"><i class="fa-solid fa-sitemap" style="color:#60a5fa;"></i> WBS Elemen</div>
+    <div class="wbs-scroll" id="wbsPanel">
+      <div style="padding:20px;text-align:center;color:#4d7aaa;font-size:12px;">Memuat WBS...</div>
+    </div>
+  </div>
+
+  <!-- CENTER: Viewer -->
+  <div class="ibme-bim-stage">
+  <section class="ibme-map-frame"><span class="ibme-frame-label">Koordinat aset / rencana UAV <button type="button" data-bim-action="model" aria-label="Tutup peta">×</button></span><iframe id="bimMapFrame" title="Peta koordinat aset dan rencana UAV" loading="lazy" referrerpolicy="same-origin"></iframe></section>
+  <div class="viewer-panel" id="viewerPanel">
+
+    <!-- Loading overlay -->
+    <div class="viewer-loading" id="viewerLoading">
+      <div class="loading-spinner"></div>
+      <div style="color:#7da4cc;font-size:14px;font-weight:600;">Memuat Visualisasi</div>
+      <div style="color:#4d7aaa;font-size:12px;margin-top:6px;" id="loadingStatus">Menginisialisasi...</div>
+    </div>
+
+    <!-- Token input modal -->
+    <div class="token-modal" id="tokenModal" style="display:none;">
+      <div class="token-card">
+        <h3><i class="fa-solid fa-key"></i> Token Autodesk Platform Services</h3>
+        <p>Token APS diperlukan untuk membuka model BIM di Autodesk Viewer. Tanpa token, tampilan 3D Viewer (Three.js) tetap tersedia.</p>
+
+        <!-- Tab selector -->
+        <div style="display:flex;gap:4px;margin-bottom:12px;">
+          <button onclick="switchTokenTab('bookmarklet')" id="tabBookmarklet" style="flex:1;padding:7px;background:#1e40af;color:white;border:none;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;">Cara Cepat (Bookmarklet)</button>
+          <button onclick="switchTokenTab('manual')" id="tabManual" style="flex:1;padding:7px;background:rgba(255,255,255,.07);color:#7da4cc;border:1px solid rgba(255,255,255,.1);border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;">Manual (DevTools)</button>
+        </div>
+
+        <!-- Bookmarklet tab -->
+        <div id="panelBookmarklet">
+          <ol class="token-steps">
+            <li>Drag tombol di bawah ke <strong>Bookmarks Bar</strong> browser kamu</li>
+            <li>Buka <a href="https://viewer.autodesk.com/id/dXJuOmFkc2sub2JqZWN0czpvcy5vYmplY3Q6YTM2MHZpZXdlci1wcm90ZWN0ZWQvdDE3ODE3MTI4MzJfOWU2ODFiYzYtMzJkMS00YzJlLThlYjAtNTAxZjM5MGM4ZGFkLnJ2dA" target="_blank" style="color:#60a5fa;">Autodesk Viewer</a>, tunggu model load</li>
+            <li>Klik bookmark <strong>"BrIMMS Token"</strong> → token otomatis terisi di sini</li>
+          </ol>
+          <div style="text-align:center;margin:12px 0;">
+            <a id="bookmarkletLink" href="#" onclick="return false;" draggable="true"
+               style="display:inline-block;padding:8px 18px;background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:white;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;cursor:grab;border:2px dashed rgba(255,255,255,.3);">
+              &#128279; BrIMMS Token - drag ke Bookmarks Bar
+            </a>
+          </div>
+          <p style="font-size:10px;color:#4d7aaa;text-align:center;">Setelah drag, klik bookmark itu saat sedang buka viewer.autodesk.com</p>
+        </div>
+
+        <!-- Manual tab -->
+        <div id="panelManual" style="display:none;">
+          <ol class="token-steps">
+            <li>Buka <a href="https://viewer.autodesk.com/id/dXJuOmFkc2sub2JqZWN0czpvcy5vYmplY3Q6YTM2MHZpZXdlci1wcm90ZWN0ZWQvdDE3ODE3MTI4MzJfOWU2ODFiYzYtMzJkMS00YzJlLThlYjAtNTAxZjM5MGM4ZGFkLnJ2dA" target="_blank" style="color:#60a5fa;">Autodesk Viewer</a>, tunggu model load</li>
+            <li>Tekan <strong>F12</strong> → tab <em>Network</em> → filter: <code>token</code></li>
+            <li>Reload halaman (Ctrl+R) → klik request <code>oauth/token</code></li>
+            <li>Tab <em>Response</em> → copy nilai <code>access_token</code></li>
+          </ol>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <label style="margin:0;">Access Token (Bearer)</label>
+          <button onclick="pasteToken()" style="padding:3px 10px;background:rgba(255,255,255,.08);color:#7da4cc;border:1px solid rgba(255,255,255,.15);border-radius:5px;font-size:10px;font-weight:600;cursor:pointer;font-family:inherit;">&#128203; Paste dari Clipboard</button>
+        </div>
+        <textarea id="tokenInput" placeholder="eyJhbGciOiJSUzI1NiIs..." oninput="validateToken(this)"></textarea>
+        <div id="tokenStatus" style="font-size:10px;color:#4d7aaa;margin-bottom:8px;"></div>
+        <button class="btn-token-primary" onclick="applyToken()">Muat Autodesk BIM →</button>
+        <button class="btn-token-secondary" onclick="closeTokenModal()">Gunakan 3D Viewer (Three.js)</button>
+        <p class="token-hint">Token berlaku ±1 jam. Server-side OAuth tersedia jika env <code>FORGE_CLIENT_ID</code> / <code>FORGE_CLIENT_SECRET</code> diset.</p>
+      </div>
+    </div>
+
+    <!-- Forge Viewer container -->
+    <div id="forgeViewerCt" style="display:none;"></div>
+
+    <!-- Three.js Viewer container -->
+    <div id="threeViewerCt">
+      <canvas id="threeCanvas" style="width:100%;height:100%;display:block;"></canvas>
+      <div class="three-label" id="threeLabel"></div>
+      <div class="bim-model-hud" id="bimModelHud">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="bimArchBadge" style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:#2563eb;color:#fff;">Model BIM 3D</span>
+          <span id="bimArchDims" style="font-size:11px;font-weight:700;color:#93c5fd;">Memuat tipe struktur...</span>
+        </div>
+        <div id="bimArchDesc" style="font-size:10.5px;color:#cbd5e1;margin-top:3px;line-height:1.35;"></div>
+        <div class="bim-arch-chips" id="bimArchChips" title="Klik untuk langsung lompat ke contoh jembatan tiap tipe BIM 3D">
+          <button type="button" class="bim-arch-chip" data-arch="overpass" onclick="jumpToArchetype('overpass')">Overpass PC-I</button>
+          <button type="button" class="bim-arch-chip" data-arch="interchange" onclick="jumpToArchetype('interchange')">Box Girder</button>
+          <button type="button" class="bim-arch-chip" data-arch="jpo" onclick="jumpToArchetype('jpo')">JPO Truss</button>
+          <button type="button" class="bim-arch-chip" data-arch="sungai" onclick="jumpToArchetype('sungai')">Sungai Cutwater</button>
+          <button type="button" class="bim-arch-chip" data-arch="local_road" onclick="jumpToArchetype('local_road')">Local T-Beam</button>
+          <button type="button" class="bim-arch-chip" data-arch="box_culvert" onclick="jumpToArchetype('box_culvert')">Box Culvert</button>
+          <button type="button" class="bim-arch-chip" data-arch="flyover" onclick="jumpToArchetype('flyover')">Flyover Rel KA</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- View Mode Toolbar -->
+    <div class="viewer-toolbar">
+      <button class="view-btn active" onclick="setViewMode('default',this)">Normal</button>
+      <button class="view-btn" onclick="setViewMode('wireframe',this)">Wireframe</button>
+      <button class="view-btn" onclick="setViewMode('kondisi',this)">BIM Kondisi</button>
+      <button class="view-btn" onclick="setViewMode('heatmap',this)">Heatmap</button>
+      <button class="view-btn" onclick="setViewMode('ghost',this)">X-Ray</button>
+      <div style="width:1px;background:rgba(255,255,255,.15);margin:2px 5px;align-self:stretch;"></div>
+      <button class="view-btn" id="btnPC" onclick="togglePC(this)" title="Simulasi TLS LiDAR Point Cloud"><i class="fa-solid fa-satellite-dish"></i> TLS Cloud</button>
+    </div>
+
+    <!-- Legend -->
+    <div class="viewer-legend" id="viewerLegend">
+      <div class="viewer-legend-title">Kondisi Elemen</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#22c55e;"></div> NK 0 - Baik</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#0ea5e9;"></div> NK 1 - Rusak Ringan</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#f59e0b;"></div> NK 2 - Rusak Sedang</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ef4444;"></div> NK 3 - Rusak Berat</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#7f1d1d;"></div> NK 4 - Kritis</div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Info Panel -->
+  </div><!-- /ibme-bim-stage -->
+  <div class="info-panel">
+    <div class="info-panel-header">
+      <i class="fa-solid fa-circle-info" style="color:var(--blue2);"></i> Info Objek
+      <span id="infoBadge" style="margin-left:auto;"></span>
+    </div>
+    <div class="info-panel-scroll" id="infoContent">
+      <div class="empty-state">
+        <div class="es-icon"><i class="fa-solid fa-bridge"></i></div>
+        <p>Klik elemen pada model 3D atau pilih node WBS untuk melihat detail komponen</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+<section class="ibme-module-dock" id="bimModuleDock" hidden aria-label="Panel kerja terintegrasi">
+<div class="ibme-dock-bar">
+{% for route,label in [('/evidence-lab','Bukti & assessment'),('/drone-route','GPS / UAV'),('/laser-scanner','Scanner TLS'),('/agent-office','Agen'),('/ai-decision','Biaya & WBS'),('/risk-register','Risiko'),('/year-simulation','Simulasi'),('/innovation-evaluation','Penelitian'),('/laporan','Laporan')] %}<button class="ibme-dock-tab" type="button" data-bim-dock="{{route}}">{{label}}</button>{% endfor %}
+<div class="ibme-dock-actions"><label title="Tinggi panel">Tinggi <input id="bimDockHeight" type="range" min="220" max="600" value="320" aria-label="Tinggi panel kerja"></label><a id="bimDockOpenFull" href="/evidence-lab" target="_top">Buka penuh</a><button type="button" id="bimDockClose" aria-label="Tutup panel kerja">×</button></div>
+</div><iframe id="bimDockFrame" class="ibme-dock-frame" title="Modul kerja IBME" loading="lazy" referrerpolicy="same-origin"></iframe>
+</section></div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Three.js ES module via importmap -->
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+</script>
+
+<script>
+// ── CONSTANTS ──
+const BRIDGES_DATA = {{ bridges | safe }};
+const NK_COLOR_HEX = {0:'#22c55e',1:'#0ea5e9',2:'#f59e0b',3:'#ef4444',4:'#7f1d1d'};
+const NK_LABEL = {0:'Baik',1:'Rusak Ringan',2:'Rusak Sedang',3:'Rusak Berat',4:'Kritis'};
+const PENANGANAN = {0:'Pemeliharaan Rutin',1:'Pemeliharaan Berkala',2:'Pemeliharaan Berkala',3:'Pemeriksaan Khusus (P2)',4:'Penanganan Darurat (P1)'};
+const NK_BADGE = {0:'badge-green',1:'badge-blue',2:'badge-orange',3:'badge-red',4:'badge-red'};
+// URN model Autodesk (set sesuai model yang telah diupload ke APS)
+const FORGE_URN = 'dXJuOmFkc2sub2JqZWN0czpvcy5vYmplY3Q6YnJpbW1zLWJyaWRnZS1tb2RlbHMvQklNJTIwUDEucnZ0';
+
+// ── STATE ──
+let viewerMode = 'threejs'; // 'forge' | 'threejs'
+let forgeViewer = null;
+let kondisiData = [];
+let currentBridgeId = null;
+let viewMode = 'default';
+
+// ── UI HELPERS ──
+function setStatus(text, color='#94a3b8') {
+  document.getElementById('forgeStatusText').textContent = text;
+  document.getElementById('forgeStatusDot').style.background = color;
+}
+function setLoadingStatus(t) { document.getElementById('loadingStatus').textContent = t; }
+function showLoading(v) {
+  const el = document.getElementById('viewerLoading');
+  if (v) el.classList.remove('hide'); else el.classList.add('hide');
+}
+function showTokenModal() {
+  document.getElementById('tokenModal').style.display = 'flex';
+  initBookmarklet();
+}
+function switchTokenTab(tab) {
+  const isBm = tab === 'bookmarklet';
+  document.getElementById('panelBookmarklet').style.display = isBm ? '' : 'none';
+  document.getElementById('panelManual').style.display = isBm ? 'none' : '';
+  document.getElementById('tabBookmarklet').style.background = isBm ? '#1e40af' : 'rgba(255,255,255,.07)';
+  document.getElementById('tabBookmarklet').style.color = isBm ? 'white' : '#7da4cc';
+  document.getElementById('tabManual').style.background = isBm ? 'rgba(255,255,255,.07)' : '#1e40af';
+  document.getElementById('tabManual').style.color = isBm ? '#7da4cc' : 'white';
+}
+function initBookmarklet() {
+  // Bookmarklet: jalankan di viewer.autodesk.com, extract token, copy ke clipboard
+  const bm = `javascript:(function(){
+    function copyAndNotify(token){
+      navigator.clipboard.writeText(token).then(function(){
+        var d=document.createElement('div');
+        d.style.cssText='position:fixed;top:16px;right:16px;z-index:99999;background:#1e40af;color:white;padding:12px 18px;border-radius:10px;font-family:sans-serif;font-size:13px;font-weight:700;box-shadow:0 4px 20px rgba(0,0,0,.4);';
+        d.innerHTML='&#128279; Token disalin! Kembali ke BrIMMS &rarr; Paste di kotak token &rarr; Muat BIM';
+        document.body.appendChild(d);
+        setTimeout(function(){d.remove();},5000);
+      }).catch(function(){prompt('Copy token ini (Ctrl+A, Ctrl+C):',token);});
+    }
+    var token='';
+    try{
+      if(window.Autodesk&&window.Autodesk.Viewing&&window.Autodesk.Viewing.Private){
+        var p=window.Autodesk.Viewing.Private;
+        if(p.token&&p.token.accessToken)token=p.token.accessToken;
+        else if(p.getParameterByName)token=p.getParameterByName('access_token')||'';
+      }
+      if(!token&&window.NOP_VIEWER&&window.NOP_VIEWER.impl){
+        var m=window.NOP_VIEWER.impl;
+        if(m.loader&&m.loader.svfLoader&&m.loader.svfLoader.loading3D){
+          var a=m.loader.svfLoader.loading3D.accessToken;
+          if(a)token=a;
+        }
+      }
+    }catch(e){}
+    if(token){copyAndNotify(token);return;}
+    var banner=document.createElement('div');
+    banner.style.cssText='position:fixed;top:16px;right:16px;z-index:99999;background:#0f766e;color:white;padding:12px 18px;border-radius:10px;font-family:sans-serif;font-size:13px;font-weight:700;box-shadow:0 4px 20px rgba(0,0,0,.4);';
+    banner.textContent='Menunggu token... Reload halaman ini (Ctrl+R)';
+    document.body.appendChild(banner);
+    var origFetch=window.fetch;
+    window.fetch=function(url,opts){
+      var p=origFetch.apply(this,arguments);
+      if(url&&typeof url==='string'&&url.includes('token')){
+        p.then(function(r){
+          return r.clone().json().then(function(d){
+            if(d&&d.access_token){
+              window.fetch=origFetch;
+              banner.remove();
+              copyAndNotify(d.access_token);
+            }
+          }).catch(function(){});
+        }).catch(function(){});
+      }
+      return p;
+    };
+    var origXHR=window.XMLHttpRequest.prototype.open;
+    window.XMLHttpRequest.prototype.open=function(m,u){
+      if(u&&u.includes('token')){
+        this.addEventListener('load',function(){
+          try{
+            var d=JSON.parse(this.responseText);
+            if(d&&d.access_token){
+              window.XMLHttpRequest.prototype.open=origXHR;
+              window.fetch=origFetch;
+              banner.remove();
+              copyAndNotify(d.access_token);
+            }
+          }catch(e){}
+        });
+      }
+      return origXHR.apply(this,arguments);
+    };
+  })();`;
+  const el = document.getElementById('bookmarkletLink');
+  if (el) el.href = bm;
+}
+async function pasteToken() {
+  try {
+    const text = await navigator.clipboard.readText();
+    if (text && text.startsWith('ey')) {
+      document.getElementById('tokenInput').value = text;
+      validateToken(document.getElementById('tokenInput'));
+    } else {
+      showToast && showToast('Clipboard tidak berisi token yang valid', 'error');
+    }
+  } catch(e) {
+    showToast && showToast('Izin clipboard ditolak browser - paste manual (Ctrl+V)', 'warn');
+  }
+}
+function validateToken(el) {
+  const v = el.value.trim();
+  const status = document.getElementById('tokenStatus');
+  if (!v) { status.textContent = ''; return; }
+  if (v.startsWith('ey') && v.length > 100) {
+    status.textContent = 'Token terdeteksi valid (format JWT)';
+    status.style.color = '#22c55e';
+  } else {
+    status.textContent = 'Format tidak dikenali - pastikan copy access_token yang benar';
+    status.style.color = '#f59e0b';
+  }
+}
+function closeTokenModal() {
+  document.getElementById('tokenModal').style.display = 'none';
+  if (viewerMode !== 'threejs') switchViewerMode('threejs');
+}
+function updateModeButtons() {
+  document.getElementById('btnModeForge').classList.toggle('active', viewerMode === 'forge');
+  document.getElementById('btnModeThree').classList.toggle('active', viewerMode === 'threejs');
+}
+
+// ── MAIN INIT ──
+async function initPage() {
+  currentBridgeId = document.getElementById('jembatanSelector').value;
+  setLoadingStatus('Memuat data kondisi...');
+  await loadKondisi(currentBridgeId);
+
+  setLoadingStatus('Memeriksa status Autodesk token...');
+  let status = null;
+  try { status = await fetch('/api/forge/status').then(r => r.json()); } catch {}
+
+  const modeSwitcher = document.getElementById('modeSwitcher');
+  modeSwitcher.style.display = 'flex';
+
+  if (status && (status.mode === 'server' || status.has_token)) {
+    // Server auto-token (production) atau token client sudah ada - coba Forge dulu
+    await startForgeViewer();
+  } else {
+    // Tidak ada token - langsung Three.js
+    startThreeViewer();
+    if (status && status.needs_token) {
+      document.getElementById('btnSetToken').style.display = 'block';
+    }
+  }
+}
+
+// ── FORGE VIEWER ──
+function loadForgeSDK() {
+  return new Promise((resolve, reject) => {
+    if (window.Autodesk) { resolve(); return; }
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://developer.api.autodesk.com/modelderivative/v2/viewers/7.*/style.min.css';
+    document.head.appendChild(link);
+    const script = document.createElement('script');
+    script.src = 'https://developer.api.autodesk.com/modelderivative/v2/viewers/7.*/viewer3D.min.js';
+    script.onload = resolve;
+    script.onerror = () => reject(new Error('Gagal memuat Forge SDK'));
+    document.head.appendChild(script);
+  });
+}
+
+async function startForgeViewer() {
+  viewerMode = 'forge';
+  updateModeButtons();
+  document.getElementById('forgeViewerCt').style.display = 'block';
+  document.getElementById('threeViewerCt').style.display = 'none';
+  showLoading(true);
+  setLoadingStatus('Memuat Autodesk Viewer SDK...');
+  setStatus('Memuat SDK...', '#f59e0b');
+
+  try {
+    await loadForgeSDK();
+    const tokenResp = await fetch('/api/forge/token');
+    const tokenData = await tokenResp.json();
+    if (tokenData.error) throw new Error(tokenData.message || tokenData.error);
+    await initForge(tokenData.access_token);
+  } catch (err) {
+    console.warn('[BIM] Forge gagal:', err.message);
+    setStatus('Forge tidak tersedia', '#ef4444');
+    showLoading(false);
+    // Fallback ke Three.js
+    startThreeViewer();
+  }
+}
+
+async function initForge(token) {
+  setLoadingStatus('Menginisialisasi Forge Viewer...');
+  const options = {
+    env: 'AutodeskProduction2',
+    api: 'streamingV2',
+    getAccessToken: (cb) => cb(token, 3600)
+  };
+
+  return new Promise((resolve, reject) => {
+    Autodesk.Viewing.Initializer(options, () => {
+      setLoadingStatus('Memuat model BIM...');
+      const container = document.getElementById('forgeViewerCt');
+      forgeViewer = new Autodesk.Viewing.GuiViewer3D(container, {
+        extensions: [
+          'Autodesk.DefaultTools.NavTools',
+          'Autodesk.Viewing.MarkupsCore',
+          'Autodesk.Viewing.MarkupsGui',
+          'Autodesk.Section',
+          'Autodesk.Explode',
+          'Autodesk.Measure'
+        ],
+        theme: 'dark-theme'
+      });
+      forgeViewer.start();
+
+      Autodesk.Viewing.Document.load(`urn:${FORGE_URN}`,
+        (doc) => {
+          const viewable = doc.getRoot().getDefaultGeometry();
+          forgeViewer.loadDocumentNode(doc, viewable).then(() => {
+            showLoading(false);
+            setStatus('Autodesk BIM Aktif', '#22c55e');
+            forgeViewer.addEventListener(Autodesk.Viewing.SELECTION_CHANGED_EVENT, onForgeSelection);
+            startForgeDrone();
+            // Property database (dipakai getStructuralBBox utk cari elemen jembatan) dimuat
+            // async setelah geometri di model besar - re-run begitu benar-benar siap.
+            forgeViewer.addEventListener(Autodesk.Viewing.OBJECT_TREE_CREATED_EVENT, () => startForgeDrone());
+            resolve();
+          });
+        },
+        (err) => {
+          console.warn('[BIM] Model load error:', err);
+          setStatus('Model tidak tersedia', '#ef4444');
+          showLoading(false);
+          // Fallback
+          startThreeViewer();
+          reject(new Error('Model BIM tidak bisa dimuat'));
+        }
+      );
+    });
+  });
+}
+
+function onForgeSelection(e) {
+  const dbIds = e.dbIdArray;
+  if (!dbIds || !dbIds.length) return;
+  forgeViewer.getProperties(dbIds[0], (props) => {
+    const wbs_id = forgeWbsFromProps(props);
+    const matched = wbs_id && kondisiData.find(el => el.wbs_id === wbs_id);
+    highlightWBSNode(wbs_id);
+    if (matched) showInfoPanel(matched, props);
+    else showRawProps(props);
+  });
+}
+
+// ── FORGE DRONE OVERLAY - UAV inspeksi terbang mengelilingi model RVT asli ──
+const FORGE_DRONE_OVERLAY = 'brimms-drone-overlay';
+let forgeDroneGroup = null;
+let forgeDroneRotors = [];
+let forgeDroneBeacon = null;
+let forgeDroneAnimId = null;
+let forgeDroneParams = null;
+
+function buildForgeDrone(T) {
+  // NB: Forge Viewer bundles THREE.js r71 (no MeshStandardMaterial/MathUtils) - pakai API lama.
+  // NB2: overlay scene Forge terpisah dari scene utama & TIDAK ikut kena lighting model -
+  // wajib pakai material unlit (MeshBasicMaterial), MeshPhongMaterial akan render gelap/tak terlihat.
+  const g = new T.Group();
+  const mat = (color) => new T.MeshBasicMaterial({color: new T.Color(color)});
+
+  g.add(new T.Mesh(new T.BoxGeometry(0.55,0.2,0.55), mat(0xf5f5f5)));
+
+  const armGeo = new T.BoxGeometry(1.3,0.05,0.08);
+  const armMat = mat(0xe8eaed);
+  [Math.PI/4, -Math.PI/4].forEach(rad => {
+    const arm = new T.Mesh(armGeo, armMat);
+    arm.rotation.y = rad;
+    g.add(arm);
+  });
+
+  const rotorMat = new T.MeshBasicMaterial({color: new T.Color(0x0f172a), transparent:true, opacity:0.55});
+  const rotorGeo = new T.CylinderGeometry(0.3,0.3,0.02,16);
+  forgeDroneRotors = [];
+  [[0.58,0.58],[-0.58,0.58],[0.58,-0.58],[-0.58,-0.58]].forEach(([x,z]) => {
+    const rotor = new T.Mesh(rotorGeo, rotorMat);
+    rotor.position.set(x, 0.12, z);
+    g.add(rotor);
+    forgeDroneRotors.push(rotor);
+  });
+
+  g.add(new T.Mesh(new T.SphereGeometry(0.11,8,8), mat(0x0ea5e9)));
+
+  const beaconMat = new T.MeshBasicMaterial({color: new T.Color(0xff2d2d)});
+  const beacon = new T.Mesh(new T.SphereGeometry(0.045,6,6), beaconMat);
+  beacon.position.set(0,0.13,0);
+  g.add(beacon);
+  forgeDroneBeacon = beacon;
+
+  return g;
+}
+
+function searchCategoryDbIds(catName) {
+  return new Promise((resolve) => {
+    try {
+      forgeViewer.search(catName, (ids) => resolve(ids || []), () => resolve([]), ['Category']);
+    } catch { resolve([]); }
+  });
+}
+
+async function boxFromDbIds(dbIds) {
+  const T = window.THREE;
+  const tree = forgeViewer.model.getInstanceTree();
+  if (!dbIds.length || !tree) return null;
+
+  // Ambil box + dims tiap elemen dulu (belum digabung) - beberapa model menyisipkan elemen
+  // marker/terrain raksasa yang bisa menarik bbox gabungan jauh dari jembatan.
+  const arr = new Array(6);
+  const items = [];
+  dbIds.forEach(id => {
+    try {
+      tree.getNodeBox(id, arr);
+      const dx = arr[3]-arr[0], dy = arr[4]-arr[1], dz = arr[5]-arr[2];
+      if (![dx,dy,dz].every(Number.isFinite)) return;
+      const dims = [dx, dy, dz].sort((a,b) => b-a);
+      const span = dims[0];
+      const elong = dims[0] / Math.max(dims[1], 0.5);
+      items.push({
+        min: [arr[0], arr[1], arr[2]],
+        max: [arr[3], arr[4], arr[5]],
+        center: [(arr[0]+arr[3])/2, (arr[1]+arr[4])/2, (arr[2]+arr[5])/2],
+        span, elong,
+      });
+    } catch {}
+  });
+  if (!items.length) return null;
+
+  // Seed: elemen memanjang (elong >= 3, khas gelagar/dek jembatan) dengan span terbesar.
+  // Terrain besar tapi lebar di dua sumbu (elong rendah) tidak akan terpilih jadi seed.
+  const elongated = items.filter(it => it.elong >= 3);
+  const seed = (elongated.length ? elongated : items)
+    .reduce((a, b) => (b.span > a.span ? b : a));
+
+  // Kumpulkan elemen di sekitar seed: center dalam box seed+padding, DAN span-nya tidak
+  // jauh lebih besar dari seed - terrain/jalan approach raksasa tetap tertolak walau
+  // centernya kebetulan dekat dengan pusat jembatan.
+  const pad = Math.max(seed.span * 0.15, 8);
+  const spanCap = seed.span * 1.5;
+  const seedBoxMin = seed.min.map(v => v - pad);
+  const seedBoxMax = seed.max.map(v => v + pad);
+  const near = items.filter(it =>
+    it.span <= spanCap &&
+    it.center.every((c, ax) => c >= seedBoxMin[ax] && c <= seedBoxMax[ax])
+  );
+  const use = near.length ? near : [seed];
+
+  const box = new T.Box3();
+  use.forEach(it => {
+    box.expandByPoint(new T.Vector3(it.min[0], it.min[1], it.min[2]));
+    box.expandByPoint(new T.Vector3(it.max[0], it.max[1], it.max[2]));
+  });
+
+  // Guard: kalau cluster masih menyerap outlier walau sudah diperketat (dimensi terbesar
+  // box jauh melebihi span seed), mundur ke box seed+padding saja.
+  const guardDims = box.getSize(new T.Vector3()).toArray().sort((a,b) => b-a);
+  if (guardDims[0] > seed.span * 1.6) {
+    box.makeEmpty();
+    box.expandByPoint(new T.Vector3(seedBoxMin[0], seedBoxMin[1], seedBoxMin[2]));
+    box.expandByPoint(new T.Vector3(seedBoxMax[0], seedBoxMax[1], seedBoxMax[2]));
+  }
+
+  // Sanity check - kalau match sedikit/aneh (indexing belum siap sepenuhnya) bisa hasilkan
+  // box nyaris nol; tolak dan biarkan fallback daripada drone diam di satu titik.
+  const dims = box.getSize(new T.Vector3()).toArray().sort((a,b) => b-a);
+  if (dims[1] < 5) return null;
+  return box;
+}
+
+// Telusuri instance tree langsung dan kumpulkan SEMUA dbId leaf (elemen tanpa anak).
+// Tidak butuh property/search index - cuma butuh tree yang sudah terbentuk.
+function collectAllLeafDbIds() {
+  const tree = forgeViewer.model.getInstanceTree();
+  if (!tree) return [];
+  const leaves = [];
+  const walk = (id) => {
+    let hasChildren = false;
+    try {
+      tree.enumNodeChildren(id, (childId) => { hasChildren = true; walk(childId); }, false);
+    } catch {}
+    if (!hasChildren) leaves.push(id);
+  };
+  try { walk(tree.getRootId()); } catch {}
+  return leaves;
+}
+
+// Nama node instance tree terbukti reliable di model ini walau property search index
+// kosong (panel Info Objek resolve nama elemen lewat tree). Saring leaf pakai nama
+// komponen jembatan, bukan kategori.
+const BRIDGE_NAME_RE = /floor|slab|deck|girder|gelagar|framing|beam|railing|bearing|elastomer|abutment|pier|pilecap|pile|diafragma|diaphragm|wing\s*wall|kerb|curb|parapet|expansion|siar/i;
+
+function collectBridgeLeafDbIds() {
+  const tree = forgeViewer.model.getInstanceTree();
+  if (!tree) return [];
+  const all = collectAllLeafDbIds();
+  const matched = all.filter(id => {
+    let name = '';
+    try { name = tree.getNodeName(id) || ''; } catch {}
+    return BRIDGE_NAME_RE.test(name);
+  });
+  return matched.length >= 5 ? matched : all;
+}
+
+async function getStructuralBBox(retry = true) {
+  try {
+    // Prioritas utama: tree-walk dengan filter nama komponen jembatan (category search
+    // gagal total di model ini - property "Category" tidak terindeks untuk full-text search).
+    const tree = forgeViewer.model.getInstanceTree();
+    if (tree) {
+      const nameBox = await boxFromDbIds(collectBridgeLeafDbIds());
+      if (nameBox) return nameBox;
+    }
+
+    // Fallback: category search (dibiarkan - model lain mungkin punya property index yang jalan).
+    for (const cat of ['Structural Framing', 'Floors']) {
+      const ids = await searchCategoryDbIds(cat);
+      if (ids.length) {
+        const box = await boxFromDbIds(ids);
+        if (box) return box;
+      }
+    }
+
+    const cats = [...new Set(Object.values(WBS_TO_REVIT_CATEGORY))];
+    const results = await Promise.all(cats.map(searchCategoryDbIds));
+    const dbIds = [...new Set(results.flat())];
+    if (dbIds.length) {
+      const blended = await boxFromDbIds(dbIds);
+      if (blended) return blended;
+    } else if (retry) {
+      // property database mungkin belum selesai diindeks tepat setelah load - coba sekali lagi
+      await new Promise(r => setTimeout(r, 1500));
+      return getStructuralBBox(false);
+    }
+
+    // Terakhir: semua leaf tanpa filter nama (jaring pengaman).
+    return tree ? await boxFromDbIds(collectAllLeafDbIds()) : null;
+  } catch (e) { console.warn('[drone-bbox] error', e); return null; }
+}
+
+async function startForgeDrone() {
+  if (!forgeViewer || !window.THREE) return;
+  stopForgeDrone();
+
+  let bbox = await getStructuralBBox();
+  if (viewerMode !== 'forge' || !forgeViewer) return; // mode berpindah selagi search berjalan
+  const structuralFound = !!bbox;
+  if (!bbox) {
+    try { bbox = forgeViewer.model.getBoundingBox(); } catch { return; }
+  }
+  if (!bbox) return;
+  const T = window.THREE;
+  const center = bbox.getCenter(new T.Vector3());
+  const size = bbox.getSize(new T.Vector3());
+  const AX = ['x','y','z'];
+
+  // Model RVT asli bisa Z-up (konvensi Revit) atau Y-up - deteksi dari viewer, jangan asumsi tetap.
+  let upAxis = 'y';
+  try {
+    const up = forgeViewer.navigation.getWorldUpVector();
+    const comp = [Math.abs(up.x), Math.abs(up.y), Math.abs(up.z)];
+    upAxis = AX[comp.indexOf(Math.max(...comp))];
+  } catch {}
+  const [h1, h2] = AX.filter(a => a !== upAxis);
+  const spanAxis = size[h1] >= size[h2] ? h1 : h2;   // sapuan sepanjang bentang (sumbu horizontal terpanjang)
+  const widthAxis = spanAxis === h1 ? h2 : h1;        // radius orbit arah lebar
+
+  // Kalau bbox structural (jembatan) ketemu, lepas cap jangkauan supaya drone menyapu
+  // seluruh bentang. Kalau jatuh ke fallback bbox seluruh model/site, cap tetap dipasang
+  // supaya drone tidak "berpatroli" sejauh seluruh terrain.
+  forgeDroneParams = {
+    upAxis, spanAxis, widthAxis,
+    cSpan: center[spanAxis], cWidth: center[widthAxis], cUp: center[upAxis],
+    rangeSpan: structuralFound ? size[spanAxis] * 0.42 : Math.min(size[spanAxis] * 0.42, 30),
+    orbitRadiusWidth: structuralFound ? size[widthAxis] * 0.55 + 1 : Math.min(size[widthAxis] * 0.55 + 1, 10),
+    orbitRadiusUp: Math.min(size[upAxis] * 0.65 + 1, structuralFound ? 25 : 12),
+  };
+
+  forgeDroneGroup = buildForgeDrone(T);
+  // Skala drone dibesarkan supaya tetap kelihatan sebagai penanda visual - ukuran drone
+  // asli (~1m) jadi nyaris sub-pixel di model site yang bentangnya ratusan meter.
+  forgeDroneGroup.scale.set(6, 6, 6);
+  forgeViewer.impl.createOverlayScene(FORGE_DRONE_OVERLAY);
+  forgeViewer.impl.addOverlay(FORGE_DRONE_OVERLAY, forgeDroneGroup);
+
+  const startT = performance.now();
+  function tick() {
+    forgeDroneAnimId = requestAnimationFrame(tick);
+    const t = (performance.now() - startT) / 1000;
+    const p = forgeDroneParams;
+    const spanPos = p.cSpan + Math.sin(t * 0.12) * p.rangeSpan;
+    const dir = Math.cos(t * 0.12);
+    const phi = t * 0.6;
+    const widthPos = p.cWidth + Math.sin(phi) * p.orbitRadiusWidth;
+    const upPos = p.cUp - Math.cos(phi) * p.orbitRadiusUp;
+
+    const pos = {x:0, y:0, z:0};
+    pos[p.spanAxis] = spanPos;
+    pos[p.widthAxis] = widthPos;
+    pos[p.upAxis] = upPos;
+    forgeDroneGroup.position.set(pos.x, pos.y, pos.z);
+
+    // Drone geometry dibuat dengan asumsi lokal Y-up; rotasikan group ke sumbu vertikal dunia yang sebenarnya.
+    forgeDroneGroup.rotation.set(0, 0, 0);
+    if (p.upAxis === 'z') {
+      forgeDroneGroup.rotation.x = Math.PI/2 + Math.cos(phi) * 0.22;
+      forgeDroneGroup.rotation.z = dir >= 0 ? 0 : Math.PI;
+      forgeDroneGroup.rotation.y = Math.sin(phi) * -0.35;
+    } else if (p.upAxis === 'x') {
+      forgeDroneGroup.rotation.z = Math.PI/2 + Math.cos(phi) * 0.22;
+      forgeDroneGroup.rotation.x = dir >= 0 ? 0 : Math.PI;
+      forgeDroneGroup.rotation.y = Math.sin(phi) * -0.35;
+    } else {
+      forgeDroneGroup.rotation.y = dir >= 0 ? Math.PI/2 : -Math.PI/2;
+      forgeDroneGroup.rotation.z = Math.sin(phi) * -0.35;
+      forgeDroneGroup.rotation.x = Math.cos(phi) * 0.22;
+    }
+
+    forgeDroneRotors.forEach(r => { r.rotation.y += 1.1; });
+    if (forgeDroneBeacon) {
+      const i = 0.4 + Math.sin(t * 6) * 0.6;
+      forgeDroneBeacon.material.color.setRGB(i, 0.176*i, 0.176*i);
+    }
+
+    forgeViewer.impl.invalidate(true, true, true);
+  }
+  tick();
+}
+
+function stopForgeDrone() {
+  if (forgeDroneAnimId) { cancelAnimationFrame(forgeDroneAnimId); forgeDroneAnimId = null; }
+  if (forgeViewer && forgeDroneGroup) {
+    try { forgeViewer.impl.removeOverlay(FORGE_DRONE_OVERLAY, forgeDroneGroup); } catch {}
+  }
+  forgeDroneGroup = null;
+  forgeDroneRotors = [];
+  forgeDroneBeacon = null;
+}
+
+// ── THREE.JS VIEWER ──
+function getActiveBridgeMeta() {
+  return BRIDGES_DATA.find(b => b.id === currentBridgeId) || BRIDGES_DATA[0] || null;
+}
+
+function jumpToArchetype(archKey) {
+  const sampleMap = {
+    overpass: 'BUJT-A01',
+    interchange: 'BUJT-A13',
+    jpo: 'BUJT-A05',
+    sungai: 'BUJT-A10',
+    local_road: 'BUJT-A02',
+    box_culvert: 'BUJT-A35',
+    flyover: 'BUJT-A33',
+  };
+  let targetId = sampleMap[archKey];
+  if (!BRIDGES_DATA.some(b => b.id === targetId)) {
+    const first = BRIDGES_DATA.find(b => window.ThreeViewer && window.ThreeViewer.detectArchetype && window.ThreeViewer.detectArchetype(b) === archKey);
+    if (first) targetId = first.id;
+  }
+  if (!targetId) return;
+  const sel = document.getElementById('jembatanSelector');
+  if (sel) sel.value = targetId;
+  switchBridge(targetId);
+}
+
+function startThreeViewer() {
+  viewerMode = 'threejs';
+  updateModeButtons();
+  document.getElementById('forgeViewerCt').style.display = 'none';
+  document.getElementById('threeViewerCt').style.display = 'block';
+  showLoading(false);
+  setStatus('3D Viewer Aktif (7 Model BIM)', '#22c55e');
+
+  const _canvas = document.getElementById('threeCanvas');
+  const _bridgeMeta = getActiveBridgeMeta();
+  if (window._threeViewerReady) {
+    requestAnimationFrame(() =>
+      window.ThreeViewer.init(_canvas, kondisiData, onThreeElementSelected, _bridgeMeta)
+    );
+  } else {
+    window._pendingThreeStart = { canvas: _canvas, kondisiData, cb: onThreeElementSelected, bridgeMeta: _bridgeMeta };
+  }
+}
+
+function onThreeElementSelected(wbs_id) {
+  highlightWBSNode(wbs_id);
+  const el = kondisiData.find(k => k.wbs_id === wbs_id);
+  if (el) showInfoPanel(el, null);
+}
+
+// ── MODE SWITCH ──
+async function switchViewerMode(mode) {
+  if (mode === viewerMode) return;
+
+  if (mode === 'forge') {
+    // Coba ambil token dulu
+    const tokenResp = await fetch('/api/forge/token').catch(() => null);
+    if (!tokenResp || !tokenResp.ok) {
+      showTokenModal();
+      return;
+    }
+    const tokenData = await tokenResp.json();
+    if (tokenData.error) { showTokenModal(); return; }
+
+    // Pause Three.js
+    if (window.ThreeViewer) window.ThreeViewer.pause();
+    await startForgeViewer();
+  } else {
+    // Switch ke Three.js
+    stopForgeDrone();
+    if (forgeViewer) {
+      try { forgeViewer.finish(); } catch {}
+      forgeViewer = null;
+    }
+    document.getElementById('forgeViewerCt').innerHTML = '';
+    startThreeViewer();
+  }
+}
+
+// ── TOKEN APPLY ──
+async function applyToken() {
+  const token = document.getElementById('tokenInput').value.trim();
+  if (!token) { showToast && showToast('Masukkan token dulu', 'error'); return; }
+
+  const resp = await fetch('/api/forge/token', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ access_token: token, expires_in: 3600 })
+  });
+  const data = await resp.json();
+  if (!data.success) { alert('Gagal menyimpan token'); return; }
+
+  document.getElementById('tokenModal').style.display = 'none';
+  document.getElementById('btnSetToken').style.display = 'block';
+  document.getElementById('btnSetToken').innerHTML = '<i class="fa-solid fa-key"></i> Update Token';
+
+  // Pause Three.js dan init Forge
+  if (window.ThreeViewer) window.ThreeViewer.pause();
+  viewerMode = 'threejs'; // reset agar startForgeViewer bisa jalan
+  await startForgeViewer();
+}
+
+// ── VIEW MODES ──
+function setViewMode(mode, btn) {
+  viewMode = mode;
+  document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const legend = document.getElementById('viewerLegend');
+
+  if (viewerMode === 'forge' && forgeViewer) {
+    forgeViewer.clearThemingColors();
+    forgeViewer.setGhosting(false);
+    forgeViewer.setDisplayEdges(false);
+    switch(mode) {
+      case 'default': legend.style.display='none'; break;
+      case 'wireframe': legend.style.display='none'; forgeViewer.setDisplayEdges(true); break;
+      case 'kondisi': case 'heatmap': legend.style.display='block'; forgeApplyNK(mode==='heatmap'); break;
+      case 'ghost': legend.style.display='none'; forgeViewer.setGhosting(true); break;
+    }
+  } else if (window.ThreeViewer) {
+    switch(mode) {
+      case 'default': legend.style.display='none'; window.ThreeViewer.resetColors(); break;
+      case 'wireframe': legend.style.display='none'; window.ThreeViewer.setWireframe(true); break;
+      case 'kondisi': legend.style.display='block'; window.ThreeViewer.applyNK(kondisiData, false); break;
+      case 'heatmap': legend.style.display='block'; window.ThreeViewer.applyNK(kondisiData, true); break;
+      case 'ghost': legend.style.display='none'; window.ThreeViewer.setGhost(true); break;
+    }
+  }
+}
+
+function forgeApplyNK(isHeatmap) {
+  if (!forgeViewer || !kondisiData.length) return;
+  kondisiData.forEach(el => {
+    const hex = NK_COLOR_HEX[el.nk];
+    const r = parseInt(hex.slice(1,3),16)/255, g = parseInt(hex.slice(3,5),16)/255, b = parseInt(hex.slice(5,7),16)/255;
+    // THREE is exposed globally by Forge SDK when loaded
+    const Vec4 = window.THREE && window.THREE.Vector4;
+    if (!Vec4) return;
+    const color = new Vec4(r, g, b, isHeatmap ? 0.75 : 1.0);
+    const revitCat = WBS_TO_REVIT_CATEGORY[el.wbs_id];
+    if (revitCat) {
+      forgeViewer.search(revitCat, (ids) => {
+        ids.forEach(id => forgeViewer.setThemingColor(id, color));
+      }, ()=>{}, ['Category']);
+    }
+  });
+}
+
+// ── DATA LOADING ──
+async function loadKondisi(jid) {
+  try {
+    const res = await fetch(`/api/bim/${jid}/kondisi`);
+    kondisiData = await res.json();
+  } catch { kondisiData = []; }
+  buildWBSPanel(kondisiData);
+  const bridge = BRIDGES_DATA.find(b => b.id === jid);
+  if (bridge) {
+    document.getElementById('infoContent').innerHTML = `
+      <div class="empty-state">
+        <div class="es-icon"><i class="fa-solid fa-bridge"></i></div>
+        <p><strong>${bridge.nama}</strong><br>
+        ${bridge.panjang}m × ${bridge.lebar}m · ${bridge.tahun_bangun}<br><br>
+        Klik elemen pada model atau WBS tree</p>
+      </div>`;
+  }
+}
+
+// ── FORGE CATEGORY ↔ WBS MAPPING ──
+// Mapping Revit category → WBS ID (berdasarkan model BIM P1.rvt)
+const CATEGORY_TO_WBS = {
+  // CategoryId → wbs_id (prioritas utama - stabil)
+  '-2000032': 'WBS-2-2-1',   // Revit Floors → Struktur Lantai
+  '-2001':    'WBS-2-1-1',   // Structural Framing → Gelagar Utama
+  '-2005':    'WBS-1-1-1',   // Structural Foundations → Fondasi Tiang
+  '-2000011': 'WBS-1-2-1',   // Walls → Dinding Pier + Abutment
+  '-2000126': 'WBS-3-1-1',   // Railings → Railing
+  '-2000080': 'WBS-2-3-1',   // Structural Connections → Siar Muai
+  '-2000170': 'WBS-2-4-1',   // Structural Stiffeners → Elastomer/Bearing
+};
+// Category name fallback (case-insensitive substring match)
+const CATEGORY_NAME_TO_WBS = [
+  { key: 'floor',       wbs: 'WBS-2-2-1' },
+  { key: 'framing',     wbs: 'WBS-2-1-1' },
+  { key: 'foundation',  wbs: 'WBS-1-1-1' },
+  { key: 'wall',        wbs: 'WBS-1-2-1' },
+  { key: 'railing',     wbs: 'WBS-3-1-1' },
+  { key: 'stair',       wbs: 'WBS-2-2-3' },
+  { key: 'generic',     wbs: 'WBS-2-1-2' },
+  { key: 'site',        wbs: null },
+  { key: 'topo',        wbs: null },
+];
+// WBS → Revit Category name (untuk search dari WBS panel ke Forge)
+const WBS_TO_REVIT_CATEGORY = {
+  'WBS-1-1-1': 'Structural Foundations',
+  'WBS-1-1-2': 'Structural Foundations',
+  'WBS-1-2-1': 'Walls',
+  'WBS-1-3-2': 'Walls',
+  'WBS-2-1-1': 'Structural Framing',
+  'WBS-2-1-2': 'Structural Framing',
+  'WBS-2-2-1': 'Floors',
+  'WBS-2-2-2': 'Floors',
+  'WBS-2-2-3': 'Stairs',
+  'WBS-2-3-1': 'Structural Connections',
+  'WBS-2-4-1': 'Generic Models',
+  'WBS-3-1-1': 'Railings',
+};
+
+function forgeWbsFromProps(props) {
+  // 1. Try CategoryId (most reliable)
+  const catIdProp = props.properties && props.properties.find(p => p.attributeName === 'CategoryId');
+  if (catIdProp && CATEGORY_TO_WBS[String(catIdProp.displayValue)]) {
+    return CATEGORY_TO_WBS[String(catIdProp.displayValue)];
+  }
+  // 2. Try category name from props
+  const catProp = props.properties && props.properties.find(p =>
+    p.attributeName === 'Category' || p.attributeName === 'category'
+  );
+  const catName = (catProp && catProp.displayValue) || '';
+  if (catName) {
+    const lower = catName.toLowerCase();
+    for (const {key, wbs} of CATEGORY_NAME_TO_WBS) {
+      if (lower.includes(key)) return wbs;
+    }
+  }
+  // 3. Fallback: element name heuristic
+  const name = (props.name || '').toLowerCase();
+  for (const {key, wbs} of CATEGORY_NAME_TO_WBS) {
+    if (name.includes(key)) return wbs;
+  }
+  return null;
+}
+
+// ── WBS PANEL ──
+const WBS_GROUPS = {
+  'Bangunan Bawah': [
+    {wbs_id:'WBS-1-1-1',nama:'Fondasi Tiang'},
+    {wbs_id:'WBS-1-1-2',nama:'Pilecap'},
+    {wbs_id:'WBS-1-2-1',nama:'Dinding Pier + Abutment'},
+    {wbs_id:'WBS-1-3-2',nama:'Wing Wall'},
+  ],
+  'Bangunan Atas': [
+    {wbs_id:'WBS-2-1-1',nama:'Gelagar Utama'},
+    {wbs_id:'WBS-2-1-2',nama:'Diafragma'},
+    {wbs_id:'WBS-2-2-1',nama:'Struktur Lantai'},
+    {wbs_id:'WBS-2-2-2',nama:'Lapis Permukaan'},
+    {wbs_id:'WBS-2-2-3',nama:'Trotoar & Kerb'},
+    {wbs_id:'WBS-2-3-1',nama:'Siar Muai'},
+    {wbs_id:'WBS-2-4-1',nama:'Elastomer/Bearing'},
+  ],
+  'Perlengkapan': [
+    {wbs_id:'WBS-3-1-1',nama:'Railing'},
+  ],
+};
+
+function buildWBSPanel(kondisi) {
+  let html = '';
+  for (const [group, items] of Object.entries(WBS_GROUPS)) {
+    html += `<div style="font-size:10px;font-weight:700;color:#4d7aaa;text-transform:uppercase;letter-spacing:.06em;padding:8px 8px 4px;">${group}</div>`;
+    items.forEach(item => {
+      const el = kondisi.find(k => k.wbs_id === item.wbs_id);
+      const nk = el ? el.nk : 0;
+      html += `<div class="wbs-node" data-wbs="${item.wbs_id}" onclick="selectFromWBS('${item.wbs_id}')">
+        <div class="wbs-dot" style="background:${NK_COLOR_HEX[nk]};"></div>
+        <span class="wbs-label">${item.nama}</span>
+        <span class="wbs-nk nk-${nk}">NK${nk}</span>
+      </div>`;
+    });
+  }
+  document.getElementById('wbsPanel').innerHTML = html;
+}
+
+function highlightWBSNode(wbs_id) {
+  document.querySelectorAll('.wbs-node').forEach(n => n.classList.remove('selected'));
+  if (!wbs_id) return;
+  const node = document.querySelector(`[data-wbs="${wbs_id}"]`);
+  if (node) { node.classList.add('selected'); node.scrollIntoView({block:'nearest'}); }
+}
+
+function selectFromWBS(wbs_id) {
+  highlightWBSNode(wbs_id);
+  const el = kondisiData.find(k => k.wbs_id === wbs_id);
+  if (el) showInfoPanel(el, null);
+
+  if (viewerMode === 'forge' && forgeViewer && el) {
+    const revitCat = WBS_TO_REVIT_CATEGORY[wbs_id];
+    if (revitCat) {
+      forgeViewer.search(revitCat, (ids) => {
+        if (ids.length) { forgeViewer.select(ids); forgeViewer.fitToView(ids); }
+      }, ()=>{}, ['Category']);
+    }
+  } else if (window.ThreeViewer) {
+    window.ThreeViewer.selectByWbs(wbs_id);
+  }
+}
+
+async function switchBridge(jid) {
+  currentBridgeId = jid;
+  await loadKondisi(jid);
+  // Reset point cloud state
+  _pcActive = false;
+  const pcBtn = document.getElementById('btnPC');
+  if (pcBtn) pcBtn.classList.remove('active');
+  document.getElementById('viewerLegend').style.display = 'none';
+
+  // Bangun ulang model BIM 3D sesuai tipe/geometri jembatan yang baru dipilih!
+  const bridgeMeta = getActiveBridgeMeta();
+  if (window.ThreeViewer && viewerMode === 'threejs') {
+    if (window.ThreeViewer.loadBridge) {
+      window.ThreeViewer.loadBridge(bridgeMeta, kondisiData);
+    }
+    if (viewMode !== 'default') {
+      const btn = document.querySelector('.view-btn.active');
+      if (btn) setViewMode(viewMode, btn);
+    }
+  }
+}
+
+// ── INFO PANEL ──
+function showRawProps(props) {
+  // Filter properti yang relevan - buang internal Revit
+  const SKIP = new Set(['parent','viewable_in','CategoryId','Export to IFC','IfcGUID','externalId']);
+  const SHOW_ATTRS = ['Category','Level','Family','Type','Material','Mark','Comments','Length','Area','Volume'];
+  const allProps = props.properties || [];
+  const relevant = allProps.filter(p =>
+    SHOW_ATTRS.includes(p.attributeName) ||
+    SHOW_ATTRS.some(a => p.displayName && p.displayName.includes(a))
+  ).slice(0, 8);
+
+  const catProp = allProps.find(p => p.attributeName === 'Category');
+  const category = catProp ? catProp.displayValue : '';
+  // Coba hint WBS dari category
+  const hintWbs = category ? (() => {
+    const lower = category.toLowerCase().replace('revit ','');
+    for (const {key, wbs} of CATEGORY_NAME_TO_WBS) {
+      if (lower.includes(key) && wbs) {
+        const el = kondisiData.find(k => k.wbs_id === wbs);
+        return el ? `<div style="background:rgba(37,99,235,.15);border:1px solid rgba(37,99,235,.3);border-radius:6px;padding:8px 10px;margin-bottom:8px;font-size:11px;color:#93c5fd;">
+          <i class="fa-solid fa-link" style="margin-right:4px;"></i>Elemen ini kemungkinan bagian dari <strong>${el.nama}</strong>
+          <button onclick="selectFromWBS('${wbs}')" style="display:block;width:100%;margin-top:6px;padding:4px;background:rgba(37,99,235,.4);color:white;border:none;border-radius:4px;font-size:10px;cursor:pointer;font-family:inherit;">Lihat Detail WBS →</button>
+        </div>` : '';
+      }
+    }
+    return '';
+  })() : '';
+
+  document.getElementById('infoBadge').innerHTML = '';
+  document.getElementById('infoContent').innerHTML = `
+    <div class="info-section">
+      <div class="info-section-title">Elemen BIM</div>
+      <div class="info-row"><span class="info-label">Nama</span><span class="info-value">${props.name}</span></div>
+      ${category ? `<div class="info-row"><span class="info-label">Kategori</span><span class="info-value">${category.replace('Revit ','')}</span></div>` : ''}
+      ${relevant.map(p =>
+        `<div class="info-row"><span class="info-label">${p.displayName}</span><span class="info-value">${p.displayValue}</span></div>`
+      ).join('')}
+    </div>
+    ${hintWbs ? `<div class="info-section">${hintWbs}</div>` : ''}
+    <div class="info-section">
+      <div style="font-size:10px;color:#4d7aaa;margin-bottom:6px;">Elemen ini belum terpetakan ke WBS inspeksi</div>
+      <a href="/inspeksi" class="btn btn-primary btn-sm"><i class="fa-solid fa-clipboard-list"></i> Input Inspeksi</a>
+    </div>`;
+}
+
+async function showInfoPanel(el, props) {
+  const nkPct = (el.nk / 4) * 100;
+  document.getElementById('infoBadge').innerHTML = `<span class="kpi-badge ${NK_BADGE[el.nk]}">NK ${el.nk}</span>`;
+
+  const komponen = el.wbs_id.startsWith('WBS-1') ? 'Bangunan Bawah' : el.wbs_id.startsWith('WBS-2') ? 'Bangunan Atas' : 'Perlengkapan';
+
+  let html = `
+    <div class="info-section">
+      <div class="info-section-title">Identitas Elemen</div>
+      <div class="info-row"><span class="info-label">Nama</span><span class="info-value">${el.nama}</span></div>
+      <div class="info-row"><span class="info-label">WBS ID</span><span class="info-value font-mono" style="font-size:10px;">${el.wbs_id}</span></div>
+      ${props ? `<div class="info-row"><span class="info-label">BIM Name</span><span class="info-value" style="font-size:11px;">${props.name}</span></div>` : ''}
+      <div class="info-row"><span class="info-label">Komponen</span><span class="info-value">${komponen}</span></div>
+    </div>
+    <div class="info-section">
+      <div class="info-section-title">Kondisi & Risiko</div>
+      <div class="info-row">
+        <span class="info-label">Nilai Kondisi</span>
+        <span class="info-value" style="color:${NK_COLOR_HEX[el.nk]};font-size:22px;font-weight:800;">${el.nk}</span>
+      </div>
+      <div class="info-row"><span class="info-label">Kondisi</span><span class="info-value" style="color:${NK_COLOR_HEX[el.nk]};">${el.kondisi}</span></div>
+      <div style="padding:0 0 8px;">
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:4px;"><span>Baik</span><span>Kritis</span></div>
+        <div class="nk-bar-track"><div class="nk-bar-fill" style="width:${nkPct}%;background:${NK_COLOR_HEX[el.nk]};"></div></div>
+      </div>
+      ${el.jenis_kerusakan&&el.jenis_kerusakan!=='-'?`<div class="info-row"><span class="info-label">Kerusakan</span><span class="info-value">${el.jenis_kerusakan}</span></div>`:''}
+      <div class="info-row"><span class="info-label">Rekomendasi</span><span class="info-value" style="color:${NK_COLOR_HEX[el.nk]};">${PENANGANAN[el.nk]}</span></div>
+      <div class="info-row"><span class="info-label">Sumber Data</span><span class="info-value">${el.dari_inspeksi?'<i class="fa-solid fa-circle-check" style="color:var(--green);"></i> Inspeksi':'<i class="fa-solid fa-clipboard-list" style="color:var(--blue2);"></i> Data Awal'}</span></div>
+      ${el.tanggal&&el.tanggal!=='-'?`<div class="info-row"><span class="info-label">Tgl Inspeksi</span><span class="info-value">${el.tanggal}</span></div>`:''}
+    </div>
+    ${el.deskripsi&&el.deskripsi!=='-'?`<div class="info-section"><div class="info-section-title">Catatan</div><p style="font-size:12px;color:var(--text2);line-height:1.6;">${el.deskripsi}</p></div>`:''}
+    <div class="info-section">
+      <div class="info-section-title">Riwayat Inspeksi</div>
+      <div id="riwayatContent"><div style="text-align:center;color:var(--muted);font-size:12px;padding:12px;">Memuat...</div></div>
+    </div>
+    <div class="info-section">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="/inspeksi" class="btn btn-primary btn-sm"><i class="fa-solid fa-clipboard-list"></i> Input Inspeksi Elemen Ini</a>
+        <button class="btn btn-outline btn-sm" onclick="isolateElement('${el.wbs_id}',${props?props.dbId:0})"><i class="fa-solid fa-magnifying-glass"></i> Isolasi Elemen</button>
+      </div>
+    </div>`;
+
+  document.getElementById('infoContent').innerHTML = html;
+
+  const jid = document.getElementById('jembatanSelector').value;
+  try {
+    const res = await fetch(`/api/bim/${jid}/riwayat/${el.wbs_id}`);
+    const riwayat = await res.json();
+    const rc = document.getElementById('riwayatContent');
+    if (!rc) return;
+    if (!riwayat.length) {
+      rc.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:12px;padding:8px;">Belum ada riwayat</div>';
+      return;
+    }
+    const nkC = {0:'badge-green',1:'badge-blue',2:'badge-orange',3:'badge-red',4:'badge-red'};
+    rc.innerHTML = riwayat.map(r => `
+      <div class="riwayat-row">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+          <span style="font-weight:700;">${r.tanggal}</span>
+          <span class="kpi-badge ${nkC[r.nk]}" style="font-size:10px;">NK${r.nk}</span>
+        </div>
+        <div style="color:var(--muted);font-size:11px;">${r.tipe_inspeksi} · ${r.inspector}</div>
+        ${r.jenis_kerusakan?`<div style="font-size:11px;margin-top:2px;">${r.jenis_kerusakan}</div>`:''}
+      </div>`).join('');
+  } catch {}
+}
+
+function isolateElement(wbs_id, dbId) {
+  if (viewerMode === 'forge' && forgeViewer && dbId) {
+    forgeViewer.isolate([dbId]);
+    setTimeout(() => forgeViewer.fitToView([dbId]), 300);
+  } else if (window.ThreeViewer) {
+    window.ThreeViewer.isolate(wbs_id);
+  }
+}
+
+// ── TLS POINT CLOUD TOGGLE ──
+let _pcActive = false;
+function togglePC(btn) {
+  if (viewerMode !== 'threejs' || !window.ThreeViewer) {
+    showToast && showToast('TLS Point Cloud hanya tersedia di mode 3D Viewer', 'info');
+    return;
+  }
+  _pcActive = !_pcActive;
+  btn.classList.toggle('active', _pcActive);
+  window.ThreeViewer.togglePointCloud(kondisiData);
+
+  const legend = document.getElementById('viewerLegend');
+  if (_pcActive) {
+    legend.style.display = 'block';
+    legend.innerHTML = `
+      <div class="viewer-legend-title"><i class="fa-solid fa-satellite-dish"></i> TLS Point Cloud</div>
+      <div style="font-size:10px;color:#7da4cc;margin-bottom:8px;">Simulasi LiDAR scan - kepadatan titik berbanding NK</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#22c55e;border-radius:50%;"></div> NK 0 - Baik (titik jarang)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#0ea5e9;border-radius:50%;"></div> NK 1 - Rusak Ringan</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#f59e0b;border-radius:50%;"></div> NK 2 - Rusak Sedang</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ef4444;border-radius:50%;"></div> NK 3 - Rusak Berat</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#7f1d1d;border-radius:50%;"></div> NK 4 - Kritis (titik padat)</div>`;
+  } else {
+    legend.style.display = 'none';
+  }
+}
+
+// Start on load
+window.addEventListener('load', initPage);
+</script>
+
+<!-- Three.js Bridge Viewer Module (Multi-Archetype Parametric BIM) -->
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { buildParametricBridge, detectArchetype, ARCHETYPE_META } from '/static/js/bim-bridge-models.js';
+
+const NK_HEX = {0:0x22c55e, 1:0x0ea5e9, 2:0xf59e0b, 3:0xef4444, 4:0x7f1d1d};
+const NK_ALPHA = {0:1.0, 1:1.0, 2:1.0, 3:1.0, 4:1.0};
+
+// Element default colors
+const DEFAULT_COLORS = {
+  'WBS-1-1-1': 0x8B7355, 'WBS-1-1-2': 0x9E9E9E, 'WBS-1-2-1': 0xB0BEC5,
+  'WBS-1-3-2': 0xB0C4DE, 'WBS-2-1-1': 0x78909C, 'WBS-2-1-2': 0x607D8B,
+  'WBS-2-2-1': 0xCFD8DC, 'WBS-2-2-2': 0x37474F, 'WBS-2-2-3': 0xBDBDBD,
+  'WBS-2-3-1': 0xFFA000, 'WBS-2-4-1': 0x2D4A6E, 'WBS-3-1-1': 0x546E7A,
+};
+
+let scene, camera, renderer, controls, raycaster, mouse;
+let bridgeRoot = null;    // Group menampung seluruh mesh jembatan aktif agar mudah diganti
+let elementGroups = {};   // wbs_id → [Mesh, ...]
+let selectedWbs = null;
+let onSelectCb = null;
+let animId = null;
+let paused = false;
+let currentCanvas = null;
+let wireframeMode = false;
+let ghostMode = false;
+let pointCloudMesh = null;
+let pointCloudVisible = false;
+let droneGroup = null;
+let droneRotors = [];
+let droneBeacon = null;
+let DRONE_RANGE = 34;        // disesuaikan dinamis mengikuti bentang jembatan aktif
+let ORBIT_RADIUS_Z = 9;
+let ORBIT_Y_CENTER = 9.5;
+let ORBIT_RADIUS_Y = 8;
+
+function makeMat(color, roughness=0.8, metalness=0) {
+  return new THREE.MeshStandardMaterial({color: new THREE.Color(color), roughness, metalness});
+}
+
+function addWbsMesh(geo, mat, pos, wbs_id, rot=null) {
+  const meshMat = mat.clone();
+  const m = new THREE.Mesh(geo, meshMat);
+  m.position.set(...pos);
+  if (rot) m.rotation.set(...rot);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  m.userData.wbs_id = wbs_id;
+  m.userData.origColor = meshMat.color ? meshMat.color.clone() : new THREE.Color(DEFAULT_COLORS[wbs_id] || 0x888888);
+  m.userData.origOpacity = typeof meshMat.opacity === 'number' ? meshMat.opacity : 1.0;
+  m.userData.origTransparent = !!meshMat.transparent;
+  if (wbs_id) {
+    if (!elementGroups[wbs_id]) elementGroups[wbs_id] = [];
+    elementGroups[wbs_id].push(m);
+  }
+  (bridgeRoot || scene).add(m);
+  return m;
+}
+
+function addEnvObj(obj) {
+  (bridgeRoot || scene).add(obj);
+  return obj;
+}
+
+function disposeGroup(group) {
+  if (!group) return;
+  group.traverse(obj => {
+    if (obj.geometry) obj.geometry.dispose();
+    if (obj.material) {
+      if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+      else obj.material.dispose();
+    }
+  });
+}
+
+function updateArchetypeHud(bridgeMeta, res) {
+  const badge = document.getElementById('bimArchBadge');
+  const dims = document.getElementById('bimArchDims');
+  const desc = document.getElementById('bimArchDesc');
+  if (badge) {
+    badge.textContent = res.meta.label;
+    badge.style.background = res.meta.accent;
+  }
+  if (dims) {
+    const p = bridgeMeta?.panjang || '-';
+    const l = bridgeMeta?.lebar || '-';
+    dims.textContent = `${bridgeMeta?.id || ''} · ${p}m × ${l}m · ${res.spanCount} Bentang/Sel`;
+  }
+  if (desc) {
+    desc.textContent = res.meta.structureDesc;
+  }
+  document.querySelectorAll('#bimArchChips .bim-arch-chip').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.arch === res.archetype);
+  });
+}
+
+function loadBridge(bridgeMeta, kondisiData) {
+  if (!scene) return;
+  // Bersihkan model & point cloud lama
+  if (bridgeRoot) {
+    scene.remove(bridgeRoot);
+    disposeGroup(bridgeRoot);
+  }
+  if (pointCloudMesh) {
+    scene.remove(pointCloudMesh);
+    if (pointCloudMesh.geometry) pointCloudMesh.geometry.dispose();
+    if (pointCloudMesh.material) pointCloudMesh.material.dispose();
+    pointCloudMesh = null;
+    pointCloudVisible = false;
+  }
+  elementGroups = {};
+  selectedWbs = null;
+  bridgeRoot = new THREE.Group();
+  scene.add(bridgeRoot);
+
+  const res = buildParametricBridge(THREE, bridgeMeta, {
+    addWbsMesh, addEnvObj, makeMat, DEFAULT_COLORS
+  });
+
+  // Sesuaikan lintasan drone & posisi kamera dengan dimensi jembatan
+  DRONE_RANGE = res.droneBounds.rangeX;
+  ORBIT_RADIUS_Z = res.droneBounds.radiusZ;
+  ORBIT_Y_CENTER = res.droneBounds.centerY;
+  ORBIT_RADIUS_Y = res.droneBounds.radiusY;
+
+  if (camera && controls) {
+    camera.position.set(...res.camPos);
+    controls.target.set(...res.camTarget);
+    controls.update();
+  }
+
+  updateArchetypeHud(bridgeMeta, res);
+}
+
+// ── DRONE - UAV inspeksi bolak-balik di sepanjang jembatan ──
+function createDrone() {
+  const g = new THREE.Group();
+
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.55,0.2,0.55), makeMat(0xf5f5f5,0.35,0.1));
+  g.add(body);
+
+  const armGeo = new THREE.BoxGeometry(1.3,0.05,0.08);
+  const armMat = makeMat(0xe8eaed,0.35,0.15);
+  [45,-45].forEach(deg => {
+    const arm = new THREE.Mesh(armGeo, armMat);
+    arm.rotation.y = THREE.MathUtils.degToRad(deg);
+    g.add(arm);
+  });
+
+  const rotorMat = new THREE.MeshStandardMaterial({color:0x0f172a, roughness:0.3, metalness:0.6, transparent:true, opacity:0.55});
+  const rotorGeo = new THREE.CylinderGeometry(0.3,0.3,0.02,16);
+  [[0.58,0.58],[-0.58,0.58],[0.58,-0.58],[-0.58,-0.58]].forEach(([x,z]) => {
+    const rotor = new THREE.Mesh(rotorGeo, rotorMat);
+    rotor.position.set(x, 0.12, z);
+    g.add(rotor);
+    droneRotors.push(rotor);
+  });
+
+  // Gimbal kamera
+  const cam = new THREE.Mesh(new THREE.SphereGeometry(0.11,8,8), makeMat(0x0ea5e9,0.3,0.7));
+  cam.position.set(0,-0.16,0);
+  g.add(cam);
+
+  // Lampu beacon berkedip
+  const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.045,6,6),
+    new THREE.MeshStandardMaterial({color:0xff2d2d, emissive:0xff2d2d, emissiveIntensity:1}));
+  beacon.position.set(0,0.13,0);
+  g.add(beacon);
+  droneBeacon = beacon;
+
+  g.castShadow = true;
+  return g;
+}
+
+function updateDrone(t) {
+  if (!droneGroup) return;
+  // Sapuan sepanjang bentang jembatan (bolak-balik)
+  const x = Math.sin(t * 0.12) * DRONE_RANGE;
+  const dir = Math.cos(t * 0.12); // >0 bergerak ke +X, <0 ke -X
+
+  // Lintasan memutar (corkscrew) mengelilingi penampang jembatan:
+  // phi=0 → di bawah jembatan, phi=π → di atas jembatan, lalu turun lagi
+  const phi = t * 0.6;
+  const z = Math.sin(phi) * ORBIT_RADIUS_Z;
+  const y = ORBIT_Y_CENTER - Math.cos(phi) * ORBIT_RADIUS_Y;
+
+  droneGroup.position.set(x, y, z);
+  droneGroup.rotation.y = dir >= 0 ? Math.PI/2 : -Math.PI/2;
+  droneGroup.rotation.z = Math.sin(phi) * -0.35; // bank mengikuti arah memutar
+  droneGroup.rotation.x = Math.cos(phi) * 0.22;  // pitch naik/turun
+  droneRotors.forEach(r => { r.rotation.y += 1.1; });
+  if (droneBeacon) droneBeacon.material.emissiveIntensity = 0.4 + Math.sin(t * 6) * 0.6;
+}
+
+function init(canvas, kondisiData, selectCb, bridgeMeta=null) {
+  if (animId) { cancelAnimationFrame(animId); animId = null; }
+  currentCanvas = canvas;
+  onSelectCb = selectCb;
+  elementGroups = {};
+  bridgeRoot = null;
+  paused = false;
+  pointCloudMesh = null;
+  pointCloudVisible = false;
+  droneRotors = [];
+  droneBeacon = null;
+
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xe8eef1);
+  scene.fog = new THREE.Fog(0xe8eef1, 120, 320);
+
+  // Lighting
+  const ambient = new THREE.AmbientLight(0xffffff, 0.75);
+  scene.add(ambient);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x839197, 0.8);
+  scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.4);
+  sun.position.set(45, 75, 50);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048,2048);
+  sun.shadow.camera.far = 260;
+  sun.shadow.camera.left = -110; sun.shadow.camera.right = 110;
+  sun.shadow.camera.top = 90; sun.shadow.camera.bottom = -40;
+  scene.add(sun);
+  const fill = new THREE.DirectionalLight(0x4488aa, 0.35);
+  fill.position.set(-30, 25, -40);
+  scene.add(fill);
+
+  // Camera
+  camera = new THREE.PerspectiveCamera(50, W/H, 0.1, 700);
+  camera.position.set(55, 35, 55);
+  camera.lookAt(0, 5, 0);
+
+  // Renderer
+  renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false});
+  renderer.setPixelRatio(window.devicePixelRatio);
+  renderer.setSize(W, H);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+
+  // Controls
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.07;
+  controls.minDistance = 10;
+  controls.maxDistance = 240;
+  controls.maxPolarAngle = Math.PI / 2.08;
+  controls.target.set(0, 5, 0);
+
+  // Raycaster
+  raycaster = new THREE.Raycaster();
+  mouse = new THREE.Vector2();
+
+  // Build bridge geometry matching selected bridge archetype!
+  loadBridge(bridgeMeta, kondisiData);
+
+  // Drone inspeksi - terbang bolak-balik di sepanjang bentang jembatan
+  droneGroup = createDrone();
+  scene.add(droneGroup);
+
+  // Events - track mousedown position to distinguish click vs drag
+  canvas.addEventListener('mousedown', onCanvasMouseDown);
+  canvas.addEventListener('click', onCanvasClick);
+  canvas.addEventListener('mousemove', onCanvasHover);
+  window.addEventListener('resize', onResize);
+
+  // Render loop
+  function animate() {
+    animId = requestAnimationFrame(animate);
+    if (paused) return;
+    controls.update();
+    updateDrone(performance.now() / 1000);
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
+let _mouseDownX = 0, _mouseDownY = 0;
+function onCanvasMouseDown(e) { _mouseDownX = e.clientX; _mouseDownY = e.clientY; }
+
+function onCanvasClick(e) {
+  // Ignore if mouse moved more than 5px - it was a drag/orbit, not a click
+  if (Math.abs(e.clientX - _mouseDownX) > 5 || Math.abs(e.clientY - _mouseDownY) > 5) return;
+
+  const rect = currentCanvas.getBoundingClientRect();
+  mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(mouse, camera);
+
+  const meshes = [];
+  Object.values(elementGroups).flat().forEach(m => meshes.push(m));
+  const hits = raycaster.intersectObjects(meshes, false);
+  if (!hits.length) return;
+
+  const wbs = hits[0].object.userData.wbs_id;
+  if (!wbs) return;
+  selectByWbs(wbs);
+  if (onSelectCb) onSelectCb(wbs);
+}
+
+let hoverWbs = null;
+function onCanvasHover(e) {
+  const rect = currentCanvas.getBoundingClientRect();
+  mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(mouse, camera);
+
+  const meshes = Object.values(elementGroups).flat();
+  const hits = raycaster.intersectObjects(meshes, false);
+  const lbl = document.getElementById('threeLabel');
+  if (!lbl) return;
+
+  if (hits.length) {
+    const wbs = hits[0].object.userData.wbs_id;
+    const wbsMap = {};
+    Object.entries(window._wbsGroups||{}).forEach(([g,items]) => items.forEach(i => wbsMap[i.wbs_id]=i.nama));
+    const name = wbsMap[wbs] || wbs;
+    lbl.textContent = name;
+    lbl.style.display = 'block';
+    lbl.style.left = (e.clientX - rect.left + 12) + 'px';
+    lbl.style.top = (e.clientY - rect.top - 28) + 'px';
+    currentCanvas.style.cursor = 'pointer';
+    if (wbs !== hoverWbs) {
+      if (hoverWbs && hoverWbs !== selectedWbs) setEmissive(hoverWbs, 0x000000);
+      if (wbs !== selectedWbs) setEmissive(wbs, 0x112233);
+      hoverWbs = wbs;
+    }
+  } else {
+    lbl.style.display = 'none';
+    currentCanvas.style.cursor = 'default';
+    if (hoverWbs && hoverWbs !== selectedWbs) { setEmissive(hoverWbs, 0x000000); hoverWbs = null; }
+  }
+}
+
+function setEmissive(wbs_id, hexColor) {
+  (elementGroups[wbs_id]||[]).forEach(m => {
+    if (m.material) m.material.emissive = new THREE.Color(hexColor);
+  });
+}
+
+function selectByWbs(wbs_id) {
+  if (selectedWbs) setEmissive(selectedWbs, 0x000000);
+  selectedWbs = wbs_id;
+  if (wbs_id) {
+    setEmissive(wbs_id, 0x2255aa);
+    const meshes = elementGroups[wbs_id] || [];
+    if (meshes.length) {
+      const box3 = new THREE.Box3();
+      meshes.forEach(m => box3.expandByObject(m));
+      const center = box3.getCenter(new THREE.Vector3());
+      const size = box3.getSize(new THREE.Vector3()).length();
+      const dir = camera.position.clone().sub(controls.target).normalize();
+
+      // Preserve user zoom level: only adjust camera if element wouldn't be visible
+      const currentDist = camera.position.distanceTo(controls.target);
+      const minVisible = size * 1.2 + 4;  // minimum distance to see full element
+      // Never push camera farther than it already is - only pull in if too close
+      const newDist = currentDist < minVisible ? minVisible : currentDist;
+
+      controls.target.copy(center);
+      camera.position.copy(center.clone().add(dir.multiplyScalar(newDist)));
+    }
+  }
+}
+
+function applyNK(kondisiData, heatmap) {
+  resetColors();
+  (kondisiData||[]).forEach(el => {
+    const meshes = elementGroups[el.wbs_id] || [];
+    const color = new THREE.Color(NK_HEX[el.nk] || NK_HEX[0]);
+    meshes.forEach(m => {
+      if (m.material) {
+        m.material = m.material.clone();
+        m.material.color = color;
+        if (heatmap) {
+          m.material.opacity = Math.min(0.75, m.userData.origOpacity ?? 0.75);
+          m.material.transparent = true;
+        } else if (m.userData.origTransparent) {
+          m.material.opacity = Math.max(0.45, m.userData.origOpacity ?? 0.5);
+          m.material.transparent = true;
+        }
+      }
+    });
+  });
+}
+
+function resetColors() {
+  Object.entries(elementGroups).forEach(([wbs_id, meshes]) => {
+    const fallbackColor = new THREE.Color(DEFAULT_COLORS[wbs_id] || 0x888888);
+    meshes.forEach(m => {
+      if (m.material) {
+        m.material = m.material.clone();
+        m.material.color = m.userData.origColor ? m.userData.origColor.clone() : fallbackColor.clone();
+        m.material.opacity = m.userData.origOpacity ?? 1.0;
+        m.material.transparent = !!m.userData.origTransparent;
+        m.material.emissive = new THREE.Color(0x000000);
+        m.material.wireframe = false;
+      }
+    });
+  });
+}
+
+function setWireframe(on) {
+  resetColors();
+  Object.values(elementGroups).flat().forEach(m => {
+    if (m.material) m.material.wireframe = on;
+  });
+}
+
+function setGhost(on) {
+  resetColors();
+  Object.values(elementGroups).flat().forEach(m => {
+    if (m.material) {
+      m.material = m.material.clone();
+      m.material.opacity = on ? 0.2 : 1.0;
+      m.material.transparent = on;
+    }
+  });
+}
+
+function isolate(wbs_id) {
+  Object.entries(elementGroups).forEach(([wid, meshes]) => {
+    const visible = wid === wbs_id;
+    meshes.forEach(m => { m.visible = visible; });
+  });
+  setTimeout(() => {
+    // Show all after 3s
+    Object.values(elementGroups).flat().forEach(m => { m.visible = true; });
+  }, 3000);
+  if (wbs_id) selectByWbs(wbs_id);
+}
+
+// ── TLS POINT CLOUD SIMULATION ──
+// Sampling dilakukan per-mesh individual (bukan per bounding-box gabungan satu WBS group) -
+// kalau digabung, elemen yang tersebar (mis. 6 tiang pancang di sepanjang bentang) menghasilkan
+// satu bounding box raksasa dan titik-titik jatuh di ruang kosong antar elemen, bukan menempel
+// di permukaannya. Density dihitung dari luas permukaan tiap mesh supaya rapat merata seperti
+// hasil scan TLS sungguhan (padat, hampir tanpa celah).
+function buildPointCloud(kondisiData) {
+  const allPos = [];
+  const allCol = [];
+  const tmpBox = new THREE.Box3();
+  const tmpSize = new THREE.Vector3();
+  const tmpCenter = new THREE.Vector3();
+
+  Object.entries(elementGroups).forEach(([wbs_id, meshes]) => {
+    if (!meshes.length) return;
+    const el = (kondisiData || []).find(k => k.wbs_id === wbs_id);
+    const nk = el ? el.nk : 0;
+
+    const hex = NK_HEX[nk] || NK_HEX[0];
+    const c = new THREE.Color(hex);
+    const density = 160 + nk * 120; // titik per unit² permukaan - makin rusak, makin padat
+
+    meshes.forEach(m => {
+      tmpBox.setFromObject(m);
+      tmpBox.getSize(tmpSize);
+      tmpBox.getCenter(tmpCenter);
+
+      const surfaceArea = 2 * (tmpSize.x*tmpSize.y + tmpSize.y*tmpSize.z + tmpSize.x*tmpSize.z);
+      const count = Math.max(800, Math.min(32000, Math.round(surfaceArea * density)));
+      const jitter = 0.014;
+
+      for (let i = 0; i < count; i++) {
+        const rx = (Math.random() - 0.5);
+        const ry = (Math.random() - 0.5);
+        const rz = (Math.random() - 0.5);
+
+        // Bias titik ke permukaan mesh (collapse satu sumbu ke tepi ±0.5)
+        const axis = Math.floor(Math.random() * 3);
+        const px = tmpCenter.x + (axis === 0 ? (rx > 0 ? 0.5 : -0.5) : rx) * tmpSize.x + (Math.random() - 0.5) * jitter;
+        const py = tmpCenter.y + (axis === 1 ? (ry > 0 ? 0.5 : -0.5) : ry) * tmpSize.y + (Math.random() - 0.5) * jitter;
+        const pz = tmpCenter.z + (axis === 2 ? (rz > 0 ? 0.5 : -0.5) : rz) * tmpSize.z + (Math.random() - 0.5) * jitter;
+
+        allPos.push(px, py, pz);
+        allCol.push(c.r, c.g, c.b);
+      }
+    });
+  });
+
+  if (!allPos.length) return null;
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(allPos, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(allCol, 3));
+
+  const mat = new THREE.PointsMaterial({
+    size: 0.085,
+    vertexColors: true,
+    sizeAttenuation: true,
+    opacity: 0.95,
+    transparent: true,
+  });
+
+  return new THREE.Points(geo, mat);
+}
+
+function togglePointCloud(kondisiData) {
+  if (!scene) return;
+  if (!pointCloudMesh) {
+    pointCloudMesh = buildPointCloud(kondisiData);
+    if (pointCloudMesh) scene.add(pointCloudMesh);
+  }
+  if (pointCloudMesh) {
+    pointCloudVisible = !pointCloudVisible;
+    pointCloudMesh.visible = pointCloudVisible;
+  }
+}
+
+function pauseViewer() { paused = true; }
+
+function onResize() {
+  if (!currentCanvas || !camera || !renderer) return;
+  const container = currentCanvas.parentElement;
+  const W = container.clientWidth, H = container.clientHeight;
+  if (!W || !H) return;
+  camera.aspect = W/H; camera.updateProjectionMatrix();
+  renderer.setSize(W, H);
+}
+
+// Export to window
+window.ThreeViewer = { init, loadBridge, detectArchetype, ARCHETYPE_META, applyNK, resetColors, setWireframe, setGhost, selectByWbs, isolate, pause: pauseViewer, togglePointCloud };
+window._threeViewerReady = true;
+window._wbsGroups = {
+  'Bangunan Bawah':[
+    {wbs_id:'WBS-1-1-1',nama:'Fondasi Tiang'},
+    {wbs_id:'WBS-1-1-2',nama:'Pilecap'},
+    {wbs_id:'WBS-1-2-1',nama:'Dinding Pier + Abutment'},
+    {wbs_id:'WBS-1-3-2',nama:'Wing Wall'},
+  ],
+  'Bangunan Atas':[
+    {wbs_id:'WBS-2-1-1',nama:'Gelagar Utama'},
+    {wbs_id:'WBS-2-1-2',nama:'Diafragma'},
+    {wbs_id:'WBS-2-2-1',nama:'Struktur Lantai'},
+    {wbs_id:'WBS-2-2-2',nama:'Lapis Permukaan'},
+    {wbs_id:'WBS-2-2-3',nama:'Trotoar & Kerb'},
+    {wbs_id:'WBS-2-3-1',nama:'Siar Muai'},
+    {wbs_id:'WBS-2-4-1',nama:'Elastomer/Bearing'},
+  ],
+  'Perlengkapan':[{wbs_id:'WBS-3-1-1',nama:'Railing'}],
+};
+
+// If Three.js init was requested before module loaded
+if (window._pendingThreeStart) {
+  const p = window._pendingThreeStart;
+  window._pendingThreeStart = null;
+  requestAnimationFrame(() => init(p.canvas, p.kondisiData || [], p.cb || null, p.bridgeMeta || null));
+}
+</script>
+{% endblock %}

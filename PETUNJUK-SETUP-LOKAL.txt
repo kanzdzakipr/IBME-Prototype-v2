@@ -1,0 +1,86 @@
+====================================================================
+ BrIMMS AI - Petunjuk Setup & Jalankan di Komputer Lokal (Windows)
+====================================================================
+
+Panduan ini untuk menjalankan aplikasi di komputer sendiri (tanpa
+perlu VPS/hosting) - cukup diakses lewat browser di komputer yang
+sama.
+
+--------------------------------------------------------------------
+1. INSTALL PYTHON
+--------------------------------------------------------------------
+- Download Python di https://www.python.org/downloads/
+  (pilih versi 3.11 atau yang terbaru, untuk Windows)
+- Jalankan installer-nya. PENTING: di layar pertama installer,
+  centang dulu kotak "Add python.exe to PATH" di bagian bawah,
+  baru klik "Install Now".
+- Setelah selesai, cek berhasil dengan buka Command Prompt (search
+  "cmd" di Start Menu) lalu ketik:
+    python --version
+  Kalau muncul angka versi (mis. "Python 3.11.9"), berarti sudah
+  benar terinstall.
+
+--------------------------------------------------------------------
+2. SIAPKAN FOLDER PROJECT
+--------------------------------------------------------------------
+- Copy/extract folder project ini (bridge-maintenance-deploy) ke
+  lokasi mana saja di komputer, misalnya Desktop atau D:\.
+- File .env di dalam folder ini SUDAH TERISI kredensial yang
+  dibutuhkan (SECRET_KEY, akses Autodesk Forge untuk BIM Viewer) -
+  tidak perlu diisi/diedit apa pun.
+
+--------------------------------------------------------------------
+3. JALANKAN APLIKASI
+--------------------------------------------------------------------
+- Buka folder project, cari file "start.bat"
+- Double-click file tersebut
+- Tunggu sebentar - script ini OTOMATIS akan:
+    - membuat virtual environment Python
+    - menginstall semua dependency yang dibutuhkan
+    - membuat folder data yang diperlukan
+    - menjalankan server aplikasinya
+  (proses ini cuma lama di percobaan pertama, run berikutnya lebih
+  cepat karena dependency sudah terinstall)
+- Kalau muncul jendela "Windows protected your PC" / Windows
+  Defender SmartScreen, klik "More info" lalu "Run anyway" (ini
+  wajar untuk file .bat yang belum dikenal Windows, bukan tanda
+  file berbahaya).
+
+--------------------------------------------------------------------
+4. BUKA APLIKASINYA
+--------------------------------------------------------------------
+- Setelah muncul tulisan "Menjalankan server..." di jendela hitam
+  (Command Prompt), buka browser (Chrome/Edge/dst)
+- Ketik di address bar: http://localhost:5000
+- Login pakai salah satu akun berikut:
+
+    Admin      : admin / admin123
+    Inspector  : pemeriksa / periksa123
+    Viewer     : viewer / viewer123
+
+- SEGERA ganti password default setelah login pertama kali, lewat
+  menu Settings -> Password.
+
+--------------------------------------------------------------------
+5. MENGHENTIKAN / MENJALANKAN ULANG
+--------------------------------------------------------------------
+- Untuk menghentikan server: klik jendela hitam (Command Prompt)
+  tadi, tekan Ctrl+C, lalu tekan Y kalau diminta konfirmasi.
+- Untuk menjalankan lagi kapan pun: double-click "start.bat" lagi.
+- Data (jembatan, hasil inspeksi, foto) tersimpan otomatis di folder
+  "data" dan "static/uploads" - tetap ada walau aplikasi dimatikan
+  dan dinyalakan lagi.
+
+--------------------------------------------------------------------
+CATATAN
+--------------------------------------------------------------------
+- Selama aplikasi dijalankan seperti ini, hanya bisa diakses dari
+  komputer yang sama (lewat http://localhost:5000). Kalau nanti
+  perlu diakses dari HP/laptop lain di jaringan yang sama (WiFi
+  sama), kasih tahu dulu - ada sedikit setting tambahan (buka
+  firewall Windows untuk port 5000 dan akses pakai alamat IP
+  komputer, bukan "localhost").
+- BIM 3D Viewer tetap butuh koneksi internet aktif di komputer ini
+  (untuk memuat model 3D dari layanan Autodesk cloud) - bukan untuk
+  diakses dari luar, jadi aman dipakai di jaringan rumah/kantor
+  biasa.

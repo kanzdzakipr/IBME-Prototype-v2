@@ -1,0 +1,43 @@
+{% set section = 'BIM' if request.path == '/bim' else 'Peta & UAV' if request.path == '/drone-route' else 'Scanner TLS' if request.path == '/laser-scanner' else 'Pemeriksaan' if request.path in ['/evidence-lab','/inspeksi'] else 'Pemeliharaan' if request.path in ['/ai-decision','/risk-register'] else 'Agen' if request.path == '/agent-office' else 'Simulasi' if request.path == '/year-simulation' else 'Penelitian' if request.path == '/innovation-evaluation' else 'Laporan' if request.path == '/laporan' else 'Panduan' if request.path in ['/prototype-guide','/testing-guide'] else 'Berkas' if request.path in ['/database','/settings'] else 'Ringkasan' %}
+{% set groups = [
+ ('Berkas','/database','folder-open',[('/database','Data & dokumen','Dokumen, SOP, organisasi, WBS dan knowledge base')]),
+ ('Ringkasan','/dashboard','gauge-high',[('/dashboard','Ringkasan aset','Kondisi, risiko, grafik dan peta sebaran'),('/dashboard#mapContainer','Peta jembatan','Koordinat aset tersimpan')]),
+ ('BIM','/bim','cubes',[('/bim','Model BIM & 3D','Viewer lokal dan Autodesk APS')]),
+ ('Peta & UAV','/drone-route','location-dot',[('/drone-route','Rencana UAV','Koordinat GPS aset, parameter misi, peta, waypoint dan preview 3D'),('/dashboard#mapContainer','Peta sebaran aset','Lokasi jembatan berdasarkan koordinat tersimpan')]),
+ ('Scanner TLS','/laser-scanner','satellite-dish',[('/laser-scanner','Point cloud & deviasi','Simulasi scanner dan detail elemen')]),
+ ('Pemeriksaan','/evidence-lab','clipboard-check',[('/evidence-lab','Bukti & assessment','S–R–K–F–P, review, revisi dan jejak bukti'),('/inspeksi','Form inspeksi legacy','SPI, NK legacy, inventarisasi dan pemeliharaan')]),
+ ('Pemeliharaan','/ai-decision','screwdriver-wrench',[('/ai-decision','Rekomendasi & biaya','Foto/ROI, metode, volume, biaya dan kalender'),('/evidence-lab','Paket kerja & QA','Assessment, kesiapan, dependensi dan hasil pekerjaan'),('/risk-register','Daftar risiko','Prioritas dan tindak lanjut')]),
+ ('Agen','/agent-office','people-group',[('/agent-office','Ruang Agen','Karakter agen, pemeriksa, tugas dan keputusan')]),
+ ('Simulasi','/year-simulation','calendar-days',[('/year-simulation','Simulasi 12 bulan','Baseline, anggaran, tim, forecast dan strategi')]),
+ ('Penelitian','/innovation-evaluation','flask',[('/innovation-evaluation','Evaluasi manual–IBME','Protokol, acuan ahli, sesi dan hasil berpasangan'),('/testing-guide','Uji fungsi sistem','Sembilan kasus fungsi dan ekspor hasil')]),
+ ('Laporan','/laporan','file-lines',[('/laporan','Laporan & ekspor','Laporan Excel dan ringkasan pemeliharaan')]),
+ ('Panduan','/prototype-guide','circle-question',[('/prototype-guide','Alur & demonstrasi','Flowchart dan demonstrasi skenario'),('/testing-guide','Panduan pengujian','Prosedur uji dan bukti eksekusi')])
+] %}
+<header class="workspace-titlebar">
+  <a class="workspace-brand" href="/dashboard" aria-label="IBME, buka ringkasan"><img src="{{url_for('static',filename='brand/ibme-mark.svg')}}" alt="Logo IBME" width="34" height="34"><span><strong>IBME</strong><small>Bridge Maintenance Workspace</small></span></a>
+  <span class="workspace-project">Intelligent Bridge Maintenance Ecosystem</span>
+  <div class="workspace-title-actions">
+    <button id="workspaceSearchOpen" type="button" class="workspace-search-button" aria-label="Cari fitur dan modul"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>Cari fitur</span><kbd>Ctrl K</kbd></button>
+    <button type="button" class="workspace-icon-button" data-workspace-action="focus" aria-label="Mode fokus" title="Mode fokus"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></button>
+    <button type="button" class="workspace-icon-button" data-workspace-action="fullscreen" aria-label="Layar penuh" title="Layar penuh"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+    <span class="workspace-account">{{session.nama}}<small>{{'Admin' if session.role=='admin' else 'Pemeriksa' if session.role=='inspector' else 'Viewer'}}</small></span>
+    {% if session.role=='admin' %}<a href="{{url_for('settings.settings')}}" class="workspace-icon-button" title="Pengaturan" aria-label="Pengaturan"><i class="fa-solid fa-gear" aria-hidden="true"></i></a>{% endif %}
+    <a href="{{url_for('auth.logout')}}" class="workspace-icon-button" title="Keluar" aria-label="Keluar"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i></a>
+  </div>
+</header>
+<nav class="workspace-tabs" aria-label="Modul utama">
+{% for name,href,icon,links in groups %}<a href="{{href}}" data-workspace-link class="workspace-tab {{'is-active' if section==name}}" {{'aria-current=page' if section==name}}>{{name}}</a>{% endfor %}
+</nav>
+<div class="workspace-ribbon" aria-label="Alat {{section}}">
+  {% if section=='BIM' %}
+  <div class="workspace-tool-group"><a data-workspace-link class="workspace-tool" href="/database"><i class="fa-regular fa-folder-open" aria-hidden="true"></i><span>Data & dokumen</span></a><a data-workspace-link class="workspace-tool" href="/evidence-lab"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span>Bukti & assessment</span></a><small>Data aset</small></div>
+  <div class="workspace-tool-group workspace-model-group"><div id="workspaceBimTools"></div><small>Tampilan model / metode legacy</small></div>
+  <div class="workspace-tool-group"><button type="button" class="workspace-tool" data-bim-action="map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><span>Peta / GPS + BIM</span></button><button type="button" class="workspace-tool" data-bim-dock="/laser-scanner"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i><span>Scanner TLS</span></button><button type="button" class="workspace-tool" data-bim-dock="/agent-office"><i class="fa-solid fa-people-group" aria-hidden="true"></i><span>Ruang Agen</span></button><small>Konteks dan layer</small></div>
+  <div class="workspace-tool-group"><button type="button" class="workspace-tool" data-panel-toggle="browser" aria-pressed="true"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span>Elemen</span></button><button type="button" class="workspace-tool" data-panel-toggle="properties" aria-pressed="true"><i class="fa-solid fa-list" aria-hidden="true"></i><span>Properti</span></button><button type="button" class="workspace-tool" data-panel-toggle="dock" aria-pressed="false"><i class="fa-solid fa-table-list" aria-hidden="true"></i><span>Panel kerja</span></button><small>Tata letak</small></div>
+  {% else %}
+  {% for name,href,icon,links in groups if name==section %}<div class="workspace-tool-group">{% for url,label,hint in links %}{% if url!='/inspeksi' or session.role in ['admin','inspector'] %}<a href="{{url}}" data-workspace-link class="workspace-tool" title="{{hint}}"><i class="fa-solid fa-{{icon}}" aria-hidden="true"></i><span>{{label}}</span></a>{% endif %}{% endfor %}<small>{{section}}</small></div>{% endfor %}
+  <div class="workspace-ribbon-help"><strong>{{section}}</strong><span>{{'Peta memakai koordinat aset dan rencana waypoint, bukan GPS perangkat langsung.' if section=='Peta & UAV' else 'Buka modul yang terkait tanpa kehilangan akses ke fitur lainnya.'}}</span></div>
+  <div class="workspace-tool-group"><a data-workspace-link class="workspace-tool" href="/bim"><i class="fa-solid fa-cubes" aria-hidden="true"></i><span>Ruang BIM</span></a><a data-workspace-link class="workspace-tool" href="/prototype-guide"><i class="fa-solid fa-route" aria-hidden="true"></i><span>Alur & demo</span></a><small>Ruang kerja</small></div>
+  {% endif %}
+</div>
+<div class="workspace-search-catalog" hidden aria-hidden="true">{% for name,href,icon,links in groups %}{% for url,label,hint in links %}{% if url!='/inspeksi' or session.role in ['admin','inspector'] %}<a data-workspace-link href="{{url}}">{{label}} — {{hint}}</a>{% endif %}{% endfor %}{% endfor %}</div>

@@ -1,0 +1,1192 @@
+{% extends 'base.html' %}
+{% block title %}Standar BMS & AI Rekomendasi{% endblock %}
+{% block page_title %}Workspace Standar BMS (Bina Marga){% endblock %}
+{% block page_sub %}Kebijakan Utama Disertasi (Pedoman, SOP, SMK3/SMKK, SMM) · Inventarisasi · Pemeriksaan · Penanganan (Rutin, Berkala, Rehabilitasi) · AI Rekomendasi ({{ counts.policies }} Kebijakan & Regulasi){% endblock %}
+
+{% block topbar_actions %}
+<button type="button" class="topbar-btn" onclick="switchBmsTab('disertasi')" style="margin-right:6px;">
+  <i class="fa-solid fa-graduation-cap"></i> Kebijakan Disertasi ({{ counts.dissertation_policies }})
+</button>
+<button type="button" class="topbar-btn primary" onclick="switchBmsTab('ai')">
+  <i class="fa-solid fa-wand-magic-sparkles"></i> AI Rekomendasi BMS
+</button>
+{% endblock %}
+
+{% block head %}
+<style>
+  /* BMS STANDARD SEGMENTED BAR + PENANGANAN DROPDOWN (Mengacu referensi UI BMS) */
+  .bms-bar-wrap {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    margin-bottom: 18px;
+  }
+  .bms-seg-bar {
+    display: inline-flex; align-items: center; background: #fff;
+    border: 1px solid var(--line2); border-radius: 12px; padding: 5px;
+    box-shadow: var(--shadow-sm); position: relative; flex-wrap: wrap; gap: 4px;
+  }
+  .bms-tab-btn {
+    position: relative; display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: 9px; border: 0; background: transparent;
+    color: var(--text2); font-size: 13px; font-weight: 700; cursor: pointer;
+    font-family: inherit; transition: all 0.16s ease;
+  }
+  .bms-tab-btn:hover { background: #f1f5f9; color: var(--navy); }
+  .bms-tab-btn.active { background: #0a4287; color: #fff; box-shadow: 0 4px 12px rgba(10,66,135,0.24); }
+  .bms-tab-divider { width: 1px; height: 22px; background: var(--line); margin: 0 2px; }
+  .bms-count-dot {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 22px; height: 20px; padding: 0 6px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; background: #ef4444; color: #fff;
+  }
+  .bms-count-dot.blue { background: #e0f2fe; color: #0369a1; }
+  .bms-tab-btn.active .bms-count-dot.blue { background: rgba(255,255,255,0.22); color: #fff; }
+  .bms-count-dot.ai { background: #ede9fe; color: #6d28d9; }
+  .bms-tab-btn.active .bms-count-dot.ai { background: rgba(255,255,255,0.22); color: #fff; }
+
+  /* Floating Dropdown Menu Penanganan */
+  .bms-dd-wrap { position: relative; display: inline-flex; }
+  .bms-dd-menu {
+    position: absolute; top: calc(100% + 8px); left: 0; min-width: 255px;
+    background: #fff; border: 1px solid var(--line2); border-radius: 12px;
+    padding: 6px; box-shadow: 0 18px 40px rgba(11,25,44,0.18);
+    z-index: 120; display: none; flex-direction: column; gap: 3px;
+  }
+  .bms-dd-menu.open { display: flex; }
+  .bms-dd-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 13px; border-radius: 8px; border: 0; background: transparent;
+    color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+    font-family: inherit; text-align: left; transition: all 0.14s;
+  }
+  .bms-dd-item:hover { background: #eff6ff; color: #0a4287; }
+  .bms-dd-item.active { background: #bae6fd; color: #0b192c; font-weight: 700; }
+  .bms-dd-item .dd-cnt {
+    font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    background: #f1f5f9; color: var(--text2);
+  }
+  .bms-dd-item.active .dd-cnt { background: #0a4287; color: #fff; }
+
+  .bms-pane { display: none; }
+  .bms-pane.active { display: block; }
+
+  /* Sub-pills for Penanganan & Inspeksi */
+  .sub-nav-strip {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid var(--line);
+  }
+  .sub-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sub-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line2);
+    background: #fff; color: var(--text2); font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: all 0.14s;
+  }
+  .sub-pill:hover { border-color: var(--blue2); color: var(--blue2); }
+  .sub-pill.active { background: #0a4287; border-color: #0a4287; color: #fff; }
+  .sub-pill.active.rutin { background: #0284c7; border-color: #0284c7; }
+  .sub-pill.active.berkala { background: #7c3aed; border-color: #7c3aed; }
+  .sub-pill.active.rehab { background: #d97706; border-color: #d97706; }
+  .sub-pill.active.darurat { background: #dc2626; border-color: #dc2626; }
+
+  /* Policy Scope Banner */
+  .scope-banner {
+    padding: 16px 20px; border-radius: 12px; border: 1px solid var(--line);
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    margin-bottom: 16px;
+  }
+  .scope-banner.berkala { background: linear-gradient(135deg, #faf5ff 0%, #ede9fe 100%); border-color: #ddd6fe; }
+  .scope-banner.rehab { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-color: #fde68a; }
+  .scope-list { margin: 8px 0 0 18px; font-size: 12.5px; color: var(--text2); display: grid; gap: 4px; }
+
+  /* Inspection type cards */
+  .insp-type-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .insp-type-card {
+    background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px;
+    cursor: pointer; transition: all 0.16s;
+  }
+  .insp-type-card:hover { border-color: var(--blue2); transform: translateY(-1px); }
+  .insp-type-card.active { border-color: #0a4287; background: #eff6ff; box-shadow: var(--shadow-sm); }
+
+  /* AI Recommendation Panel */
+  .ai-grid { display: grid; grid-template-columns: 380px 1fr; gap: 18px; align-items: start; }
+  .srkfp-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 6px; }
+  .srkfp-toggle {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 8px 4px; border-radius: 9px; border: 1.5px solid var(--line2);
+    background: #fff; cursor: pointer; font-family: inherit; transition: all 0.14s;
+  }
+  .srkfp-toggle.on { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+  .srkfp-toggle strong { font-size: 14px; }
+  .srkfp-toggle span { font-size: 9.5px; font-weight: 700; }
+
+  .sop-step {
+    display: flex; gap: 10px; padding: 10px 12px; border-radius: 9px;
+    background: #f8fafc; border: 1px solid var(--line); margin-bottom: 8px; font-size: 12.5px;
+  }
+  .sop-num {
+    flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px;
+    background: #0a4287; color: #fff; font-size: 11px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .cite-card {
+    padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+    background: #fff; display: flex; flex-direction: column; gap: 3px;
+  }
+  .cite-code { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #0a4287; }
+
+  /* Quick AI Modal */
+  .ai-modal-bg {
+    position: fixed; inset: 0; background: rgba(11,25,44,0.48); backdrop-filter: blur(2px);
+    z-index: 350; display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .ai-modal-bg.open { display: flex; }
+  .ai-modal {
+    width: min(760px, 96vw); max-height: 88vh; background: #fff; border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(11,25,44,0.28); overflow: hidden; display: flex; flex-direction: column;
+  }
+  .ai-modal-hdr {
+    padding: 16px 20px; background: var(--navy); color: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .ai-modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
+
+  @media (max-width: 1024px) {
+    .insp-type-grid { grid-template-columns: repeat(2, 1fr); }
+    .ai-grid { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- TOP BMS STANDARD TAB BAR (Inventarisasi | Inspeksi | Penanganan Dropdown | AI Rekomendasi) -->
+<div class="bms-bar-wrap">
+  <div class="bms-seg-bar" role="tablist" aria-label="Tab Standar BMS">
+    <button type="button" class="bms-tab-btn" id="tabBtn-inventarisasi" onclick="switchBmsTab('inventarisasi')">
+      <i class="fa-solid fa-database"></i>
+      <span>Inventarisasi</span>
+      <span class="bms-count-dot">{{ counts.inventarisasi }}</span>
+    </button>
+
+    <div class="bms-tab-divider"></div>
+
+    <button type="button" class="bms-tab-btn" id="tabBtn-inspeksi" onclick="switchBmsTab('inspeksi')">
+      <i class="fa-solid fa-clipboard-check"></i>
+      <span>Inspeksi</span>
+      <span class="bms-count-dot blue">{{ counts.inspeksi }}</span>
+    </button>
+
+    <div class="bms-tab-divider"></div>
+
+    <div class="bms-dd-wrap" id="penangananDdWrap">
+      <button type="button" class="bms-tab-btn" id="tabBtn-penanganan" onclick="togglePenangananMenu(event)">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+        <span id="penangananBtnLabel">Penanganan</span>
+        <i class="fa-solid fa-chevron-down" style="font-size:10px;opacity:.85;"></i>
+      </button>
+      <div class="bms-dd-menu" id="penangananDdMenu" role="menu">
+        <button type="button" class="bms-dd-item" data-sub="rutin" onclick="selectPenanganan('rutin')">
+          <span><i class="fa-solid fa-broom" style="color:#0284c7;width:18px;"></i> Pemeliharaan Rutin</span>
+          <span class="dd-cnt">{{ counts.rutin }}</span>
+        </button>
+        <button type="button" class="bms-dd-item" data-sub="berkala" onclick="selectPenanganan('berkala')">
+          <span><i class="fa-solid fa-calendar-check" style="color:#7c3aed;width:18px;"></i> Pemeliharaan Berkala</span>
+          <span class="dd-cnt">{{ counts.berkala }}</span>
+        </button>
+        <button type="button" class="bms-dd-item" data-sub="rehabilitasi" onclick="selectPenanganan('rehabilitasi')">
+          <span><i class="fa-solid fa-helmet-safety" style="color:#d97706;width:18px;"></i> Rehabilitasi</span>
+          <span class="dd-cnt">{{ counts.rehabilitasi }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="bms-tab-divider"></div>
+
+    <button type="button" class="bms-tab-btn" id="tabBtn-ai" onclick="switchBmsTab('ai')">
+      <i class="fa-solid fa-brain"></i>
+      <span>AI Rekomendasi & Regulasi</span>
+      <span class="bms-count-dot ai">{{ counts.policies }}</span>
+    </button>
+
+    <div class="bms-tab-divider"></div>
+
+    <button type="button" class="bms-tab-btn" id="tabBtn-disertasi" onclick="switchBmsTab('disertasi')">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <span>Kebijakan Disertasi</span>
+      <span class="bms-count-dot" style="background:#0f766e;">{{ counts.dissertation_policies }}</span>
+    </button>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <span class="kpi-badge badge-blue" style="font-size:11px;cursor:pointer;" onclick="switchBmsTab('disertasi')" title="Lihat 4 Pilar Kebijakan Utama Disertasi Rev. 2025">
+      <i class="fa-solid fa-graduation-cap"></i> Tier-1 Disertasi IBME · 01/P/BM/2022 · SKh-2.10.b
+    </span>
+    <span class="kpi-badge badge-red" style="font-size:11px;cursor:pointer;" onclick="selectPenanganan('rehabilitasi', true)" title="Lihat jembatan dengan Tindakan Darurat aktif">
+      <i class="fa-solid fa-triangle-exclamation"></i> {{ counts.darurat }} Darurat Aktif
+    </span>
+  </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- TAB 1: INVENTARISASI (BMS Form I-1..I-4)                               -->
+<!-- ====================================================================== -->
+<section class="bms-pane" id="pane-inventarisasi">
+  <div class="grid g4 section-gap">
+    <div class="kpi-card" style="--kpi-accent:#0a4287;">
+      <div class="kpi-label">Total Aset Terinventarisasi</div>
+      <div class="kpi-value">{{ counts.inventarisasi }}</div>
+      <div class="kpi-sub">Koridor Tol Alpha (Teranonimisasi)</div>
+    </div>
+    <div class="kpi-card" style="--kpi-accent:#0284c7;cursor:pointer;" onclick="selectPenanganan('rutin')">
+      <div class="kpi-label">Pemeliharaan Rutin</div>
+      <div class="kpi-value" style="color:#0284c7;">{{ counts.rutin }}</div>
+      <div class="kpi-sub">Preventif & kebersihan (UPR.03.1)</div>
+    </div>
+    <div class="kpi-card" style="--kpi-accent:#7c3aed;cursor:pointer;" onclick="selectPenanganan('berkala')">
+      <div class="kpi-label">Pemeliharaan Berkala</div>
+      <div class="kpi-value" style="color:#7c3aed;">{{ counts.berkala }}</div>
+      <div class="kpi-sub">Periodik terencana NK 2 (018/BM)</div>
+    </div>
+    <div class="kpi-card" style="--kpi-accent:#d97706;cursor:pointer;" onclick="selectPenanganan('rehabilitasi')">
+      <div class="kpi-label">Rehabilitasi (Terpisah)</div>
+      <div class="kpi-value" style="color:#d97706;">{{ counts.rehabilitasi }}</div>
+      <div class="kpi-sub">Termasuk {{ counts.darurat }} status Darurat</div>
+    </div>
+  </div>
+
+  <div class="scope-banner">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <strong style="font-size:13.5px;color:var(--navy);"><i class="fa-solid fa-clipboard-list" style="color:#0a4287;margin-right:6px;"></i>Standar Inventarisasi Jembatan (BMS Form I-1 s.d. I-4)</strong>
+      <span class="kpi-badge badge-blue" style="font-size:10.5px;">Ref: Buku Saku 1 BMS 2021 (Bab 4) & No. 017/T/BNKT/1990</span>
+    </div>
+    <p style="font-size:12.5px;color:var(--text2);margin-top:6px;">
+      Mencatat identitas kode jembatan, nomor aset, ruas, STA/KM, tipe lintasan, jenis struktur utama, dimensi (P × L), tahun bangun, dan pemetaan awal klasifikasi penanganan BMS untuk seluruh 75 jembatan koridor.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="sub-nav-strip">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;flex:1;">
+        <input type="search" id="invSearch" class="form-control" style="max-width:300px;" placeholder="Cari ID, nama jembatan, STA/KM, tipe struktur..." oninput="renderInventarisasi()">
+        <select id="invCat" class="form-control" style="width:180px;" onchange="renderInventarisasi()">
+          <option value="">Semua Kategori Aset</option>
+          <option value="Overpass">Overpass</option>
+          <option value="Local Road">Local Road</option>
+          <option value="Interchange">Interchange</option>
+          <option value="Sungai / Kanal">Sungai / Kanal</option>
+          <option value="JPO">JPO</option>
+          <option value="Box Culvert">Box Culvert</option>
+          <option value="Railway / Flyover">Railway / Flyover</option>
+        </select>
+        <select id="invBucket" class="form-control" style="width:210px;" onchange="renderInventarisasi()">
+          <option value="">Semua Klasifikasi BMS</option>
+          <option value="rutin">Pemeliharaan Rutin</option>
+          <option value="berkala">Pemeliharaan Berkala</option>
+          <option value="rehabilitasi">Rehabilitasi</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <span id="invCounter" style="font-size:12px;font-weight:700;color:var(--muted);">75 aset</span>
+        <a href="{{ url_for('portfolio.export_portfolio') }}" class="btn btn-outline btn-sm"><i class="fa-solid fa-file-excel"></i> Ekspor Excel</a>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Kode & Nomor Aset</th>
+            <th>Nama Jembatan (Anonim)</th>
+            <th>Kategori & Struktur</th>
+            <th>STA / KM</th>
+            <th>Dimensi (P×L)</th>
+            <th>Thn</th>
+            <th style="text-align:center;">NK</th>
+            <th>Rekomendasi Penanganan BMS</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="invTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- TAB 2: INSPEKSI / PEMERIKSAAN (4 Jenis Resmi BMS)                      -->
+<!-- ====================================================================== -->
+<section class="bms-pane" id="pane-inspeksi">
+  <div class="insp-type-grid">
+    {% for it in kb.inspection_types %}
+    <div class="insp-type-card {% if loop.first %}active{% endif %}" data-itype="{{ it.id }}" onclick="filterInspeksiType('{{ it.id }}', this)">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;color:var(--navy);">{{ it.name }}</strong>
+        <span class="kpi-badge badge-blue" style="font-size:10px;">BMS</span>
+      </div>
+      <div style="font-size:11.5px;color:#0284c7;font-weight:700;margin-bottom:4px;"><i class="fa-regular fa-clock"></i> {{ it.cycle }}</div>
+      <div style="font-size:11.5px;color:var(--text2);line-height:1.45;">{{ it.scope }}</div>
+      <div style="font-size:10.5px;color:var(--muted);margin-top:6px;">Ref: {{ it.refs | join(' · ') }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="card">
+    <div class="sub-nav-strip">
+      <div class="sub-pills" id="inspPills">
+        <button type="button" class="sub-pill active" data-t="all" onclick="setInspFilter('all')">Semua ({{ counts.inspeksi }})</button>
+        <button type="button" class="sub-pill" data-t="Rutin" onclick="setInspFilter('Rutin')">Pemeriksaan Rutin</button>
+        <button type="button" class="sub-pill" data-t="Detail" onclick="setInspFilter('Detail')">Pemeriksaan Detail (S-R-K-F-P)</button>
+        <button type="button" class="sub-pill" data-t="Khusus" onclick="setInspFilter('Khusus')">Pemeriksaan Khusus (NDT)</button>
+        <button type="button" class="sub-pill darurat" data-t="Darurat" onclick="setInspFilter('Darurat')">Inspeksi Darurat</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input type="search" id="inspSearch" class="form-control" style="width:220px;" placeholder="Cari jembatan / elemen / kerusakan..." oninput="renderInspeksi()">
+        {% if session.role in ('admin', 'inspector') %}
+        <a href="{{ url_for('inspeksi.index') }}" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Input Inspeksi Baru</a>
+        {% endif %}
+        <a href="/evidence-lab" class="btn btn-outline btn-sm"><i class="fa-solid fa-microscope"></i> Evidence Lab</a>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Jembatan & STA</th>
+            <th>Jenis Pemeriksaan</th>
+            <th>Elemen WBS</th>
+            <th>Kerusakan</th>
+            <th style="text-align:center;">NK</th>
+            <th>Pemeriksa</th>
+            <th>AI BMS</th>
+          </tr>
+        </thead>
+        <tbody id="inspTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- TAB 3: PENANGANAN (Split Resmi: Rutin | Berkala | Rehabilitasi)        -->
+<!-- ====================================================================== -->
+<section class="bms-pane" id="pane-penanganan">
+  <!-- Sub-tab Bar Penanganan (selaras dengan dropdown Penanganan) -->
+  <div class="card section-gap">
+    <div class="sub-nav-strip">
+      <div class="sub-pills" id="penangananSubPills">
+        <button type="button" class="sub-pill rutin" data-sub="rutin" onclick="selectPenanganan('rutin')">
+          <i class="fa-solid fa-broom"></i> Pemeliharaan Rutin ({{ counts.rutin }} aset · {{ counts.pkg_rutin }} paket)
+        </button>
+        <button type="button" class="sub-pill berkala" data-sub="berkala" onclick="selectPenanganan('berkala')">
+          <i class="fa-solid fa-calendar-check"></i> Pemeliharaan Berkala ({{ counts.berkala }} aset · {{ counts.pkg_berkala }} paket)
+        </button>
+        <button type="button" class="sub-pill rehab" data-sub="rehabilitasi" onclick="selectPenanganan('rehabilitasi')">
+          <i class="fa-solid fa-helmet-safety"></i> Rehabilitasi ({{ counts.rehabilitasi }} aset · {{ counts.pkg_rehab }} paket)
+        </button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <label id="daruratToggleWrap" style="display:none;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#b91c1c;background:#fee2e2;padding:6px 11px;border-radius:999px;cursor:pointer;">
+          <input type="checkbox" id="onlyDaruratChk" onchange="renderPenanganan()"> Hanya Tindakan Darurat ({{ counts.darurat }})
+        </label>
+        <input type="search" id="penSearch" class="form-control" style="width:220px;" placeholder="Cari aset atau paket..." oninput="renderPenanganan()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Scope Banner Dinamis sesuai Sub-Tab -->
+  <div id="penScopeBanner" class="scope-banner"></div>
+
+  <!-- Dual View: Daftar Jembatan dalam Kategori + Paket Pekerjaan Terdaftar -->
+  <div class="grid g2 section-gap" style="grid-template-columns: 1.25fr 1fr; align-items:start;">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title" id="penBridgesTitle"><i class="fa-solid fa-road-bridge"></i> Daftar Jembatan Terklasifikasi</div>
+        <span id="penBridgesCount" class="kpi-badge badge-blue">0 aset</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Jembatan & STA</th>
+              <th>Kategori / Thn</th>
+              <th style="text-align:center;">NK</th>
+              <th>Alasan Klasifikasi BMS</th>
+              <th>AI SOP</th>
+            </tr>
+          </thead>
+          <tbody id="penBridgesTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title" id="penPkgTitle"><i class="fa-solid fa-list-check"></i> Paket Pekerjaan Terdaftar</div>
+        <span id="penPkgCount" class="kpi-badge badge-green">0 paket</span>
+      </div>
+      <div class="card-body" id="penPkgList" style="max-height:640px;overflow-y:auto;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- TAB 4: AI REKOMENDASI BMS & KATALOG 63 REFERENSI KEBIJAKAN             -->
+<!-- ====================================================================== -->
+<section class="bms-pane" id="pane-ai">
+  <div class="ai-grid section-gap">
+    <!-- Left Control Panel -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><i class="fa-solid fa-sliders"></i> Panel Input AI Rekomendasi BMS</div>
+      </div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="sub-pills">
+          <button type="button" class="sub-pill active" id="aiModeBridgeBtn" onclick="setAiMode('bridge')">Pilih Aset Koridor (75)</button>
+          <button type="button" class="sub-pill" id="aiModeCustomBtn" onclick="setAiMode('custom')">Simulasi S-R-K-F-P & Retak</button>
+        </div>
+
+        <!-- Mode A: Pilih Jembatan -->
+        <div id="aiModeBridgeBox">
+          <label class="form-label">Pilih Jembatan Koridor Tol Alpha</label>
+          <select id="aiBridgeSelect" class="form-control" onchange="runBridgeAi()">
+            {% for b in bridges %}
+            <option value="{{ b.id }}">{{ b.id }} — {{ b.nama }} (NK {{ b.nilai_kondisi }}{% if b.penanganan_darurat %} · DARURAT{% endif %})</option>
+            {% endfor %}
+          </select>
+          <button type="button" class="btn btn-primary" style="width:100%;margin-top:10px;justify-content:center;" onclick="runBridgeAi()">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Analisis Rekomendasi Standar BMS
+          </button>
+        </div>
+
+        <!-- Mode B: Simulasi Custom -->
+        <div id="aiModeCustomBox" style="display:none;flex-direction:column;gap:10px;">
+          <div>
+            <label class="form-label">Elemen Jembatan (Kode BMS / WBS)</label>
+            <select id="aiWbsSel" class="form-control">
+              {% for el in kb.bms_elements %}
+              <option value="{{ el.wbs_id }}">[{{ el.bms_code }}] {{ el.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Jenis & Kode Kerusakan BMS</label>
+            <select id="aiDmgSel" class="form-control">
+              {% for dr in kb.damage_rules %}
+              <option value="{{ dr.damage_code }}">Kode {{ dr.damage_code }} — {{ dr.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Parameter S–R–K–F–P (Buku Saku 2021 & 159/KPTS/2022)</label>
+            <div class="srkfp-row">
+              <button type="button" class="srkfp-toggle" data-k="S" onclick="toggleSrkfp(this)"><strong>S</strong><span>Struktur</span></button>
+              <button type="button" class="srkfp-toggle on" data-k="R" onclick="toggleSrkfp(this)"><strong>R</strong><span>Parah</span></button>
+              <button type="button" class="srkfp-toggle on" data-k="K" onclick="toggleSrkfp(this)"><strong>K</strong><span>≥30%</span></button>
+              <button type="button" class="srkfp-toggle" data-k="F" onclick="toggleSrkfp(this)"><strong>F</strong><span>Fungsi</span></button>
+              <button type="button" class="srkfp-toggle on" data-k="P" onclick="toggleSrkfp(this)"><strong>P</strong><span>Pengaruh</span></button>
+            </div>
+            <div style="font-size:11px;color:var(--muted);margin-top:5px;">Nilai Kondisi Otomatis: <strong id="srkfpTotalLbl" style="color:var(--navy);">NK 3</strong></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div>
+              <label class="form-label">Lebar Retak (mm)</label>
+              <input type="number" step="0.05" min="0" id="aiCrackMm" class="form-control" value="0.45" placeholder="mis. 0.45">
+            </div>
+            <div>
+              <label class="form-label">Luas Kerusakan (%)</label>
+              <input type="number" step="5" min="0" max="100" id="aiDmgPct" class="form-control" value="35" placeholder="mis. 35">
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#b91c1c;cursor:pointer;">
+            <input type="checkbox" id="aiEmgChk"> Kondisi Membahayakan / Pasca Bencana (Aktifkan Tabel A.20)
+          </label>
+          <button type="button" class="btn btn-primary" style="width:100%;justify-content:center;" onclick="runCustomAi()">
+            <i class="fa-solid fa-robot"></i> Generate Rekomendasi AI BMS
+          </button>
+        </div>
+
+        <div style="padding:11px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;font-size:11.5px;color:var(--text2);">
+          <strong style="color:#0a4287;"><i class="fa-solid fa-graduation-cap"></i> Basis Kebijakan 2 Tingkat (IBME 2.0):</strong><br>
+          <strong>Tier-1 Utama:</strong> {{ counts.dissertation_policies }} Dokumen Disertasi (Pedoman WBS, SOP 133 Komponen, SMK3/SMKK, SMM Rev. 2025).<br>
+          <strong>Tier-2 Regulasi:</strong> 70 Regulasi Nasional & BUJT (01/P/BM/2022, 005-02/03/P/BM/2011, 018/BM/2011, 020/BM/2009, SKh-2.10.b, Permen PUPR 10/2021, SHMS, BIM).
+        </div>
+      </div>
+    </div>
+
+    <!-- Right AI Result Canvas -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><i class="fa-solid fa-sparkles"></i> Hasil Analisis & SOP Penanganan Standar BMS</div>
+        <div id="aiHeaderActions"></div>
+      </div>
+      <div class="card-body" id="aiResultCanvas">
+        <div style="text-align:center;padding:42px;color:var(--muted);">
+          <i class="fa-solid fa-spinner fa-spin"></i> Memuat rekomendasi AI BMS...
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Katalog 76 Referensi Kebijakan (Tier-1 Disertasi + Tier-2 Nasional/BUJT) -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title"><i class="fa-solid fa-books"></i> Katalog Referensi Kebijakan Terintegrasi ({{ counts.policies }} Dokumen: {{ counts.dissertation_policies }} Utama Disertasi + 70 Regulasi)</div>
+      <span class="kpi-badge badge-green" style="font-size:11px;">Tier-1 Disertasi Rev. 2025 · Celah ZIP kosong terpenuhi dari 0. Acuan Regulasi</span>
+    </div>
+    <div class="sub-nav-strip">
+      <div class="sub-pills" id="refPhasePills">
+        <button type="button" class="sub-pill active" data-p="all" onclick="filterRefs('all')">Semua ({{ counts.policies }})</button>
+        <button type="button" class="sub-pill" data-p="Kebijakan Utama Disertasi" onclick="filterRefs('Kebijakan Utama Disertasi')" style="border-color:#0f766e;color:#0f766e;">★ Kebijakan Disertasi ({{ counts.dissertation_policies }})</button>
+        <button type="button" class="sub-pill" data-p="Inventarisasi" onclick="filterRefs('Inventarisasi')">Inventarisasi</button>
+        <button type="button" class="sub-pill" data-p="Pemeriksaan" onclick="filterRefs('Pemeriksaan')">Pemeriksaan</button>
+        <button type="button" class="sub-pill" data-p="Pemeliharaan Rutin" onclick="filterRefs('Pemeliharaan Rutin')">Pemeliharaan Rutin</button>
+        <button type="button" class="sub-pill" data-p="Pemeliharaan Berkala" onclick="filterRefs('Pemeliharaan Berkala')">Pemeliharaan Berkala</button>
+        <button type="button" class="sub-pill" data-p="Rehabilitasi" onclick="filterRefs('Rehabilitasi')">Rehabilitasi</button>
+        <button type="button" class="sub-pill" data-p="Darurat & K3/Lalin" onclick="filterRefs('Darurat & K3/Lalin')">Darurat & K3</button>
+        <button type="button" class="sub-pill" data-p="SHMS, BIM & WIM" onclick="filterRefs('SHMS, BIM & WIM')">SHMS, BIM & WIM</button>
+        <button type="button" class="sub-pill" data-p="Biaya & HPS" onclick="filterRefs('Biaya & HPS')">Biaya & HPS</button>
+      </div>
+      <input type="search" id="refSearch" class="form-control" style="width:240px;" placeholder="Cari IBME / nomor SE / KPTS / judul..." oninput="renderRefs()">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Kode Standar</th>
+            <th>Judul Dokumen Referensi</th>
+            <th>Tingkat / Fase BMS</th>
+            <th>Sumber</th>
+            <th>Tahun</th>
+            <th>File / Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="refTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- TAB 5: KEBIJAKAN UTAMA DISERTASI (TIER-1 REV. 2025 — PEDOMAN, SOP, SMK3, SMM) -->
+<!-- ====================================================================== -->
+<section class="bms-pane" id="pane-disertasi">
+  <div class="scope-banner" style="background:linear-gradient(135deg,#0b192c 0%,#0a4287 100%);color:#fff;border-color:#0a4287;">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:.08em;color:#7dd3fc;text-transform:uppercase;">KEBIJAKAN REFERENSI UTAMA (TIER-1) — DISERTASI PROGRAM DOKTOR TEKNIK SIPIL UI</div>
+        <h2 style="font-size:19px;font-weight:800;margin-top:4px;color:#fff;">4 Pilar Kebijakan Disertasi IBME 2.0 (Pembaruan Revisi 2.0 — 2025)</h2>
+      </div>
+      <a href="/bms/policy-doc/ibme-pol-00/download" class="btn btn-sm" style="background:#fff;color:#0a4287;font-weight:800;">
+        <i class="fa-solid fa-file-word"></i> Unduh Dokumen Induk (IBME-POL-00)
+      </a>
+    </div>
+    <p style="font-size:12.5px;color:#e2e8f0;margin-top:8px;line-height:1.55;">
+      Seluruh dokumen <strong>Pedoman WBS (Struktur Atas & Bawah)</strong>, <strong>SOP Proses Bisnis (10+1 Fase termasuk Darurat) & 133 SOP Komponen (1.330 sheet)</strong>, <strong>SMK3/SMKK (Safety Plan, Resource & 9 Komponen Cost)</strong>, dan <strong>SMM ISO 9001:2015</strong> telah dimutakhirkan penuh terhadap <strong>70 dokumen regulasi nasional & BUJT</strong> (termasuk Pedoman 01/P/BM/2022, 005-02 & 005-03/P/BM/2011, 018/BM/2011, 020/BM/2009, Divisi 10.b SKh-2.10.b, Permen PUPR 10/2021, SE 24/SE/M/2015 SHMS, SE 11/SE/Db/2021 BIM & KPTS 238/2024) dan menjadi basis aturan utama mesin AI Web IBME 2.0.
+    </p>
+  </div>
+
+  <!-- 6 Master Policy Cards -->
+  <div class="grid g2 section-gap" style="gap:14px;">
+    {% for dp in kb.dissertation_primary_policies %}
+    <div class="card" style="border-top:4px solid {% if loop.index == 1 %}#0a4287{% elif loop.index in (2,3) %}#0284c7{% elif loop.index == 4 %}#7c3aed{% elif loop.index == 5 %}#dc2626{% else %}#0f766e{% endif %};">
+      <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+          <div>
+            <span class="kpi-badge badge-blue" style="font-size:10px;margin-bottom:5px;">{{ dp.code }}</span>
+            <span class="kpi-badge badge-green" style="font-size:10px;margin-bottom:5px;">{{ dp.pillar }}</span>
+            <h3 style="font-size:14px;font-weight:800;color:var(--navy);margin-top:4px;line-height:1.35;">{{ dp.title }}</h3>
+          </div>
+        </div>
+        <p style="font-size:12px;color:var(--text2);line-height:1.5;margin:0;">{{ dp.summary }}</p>
+        <ul style="margin:0 0 0 16px;font-size:11.5px;color:var(--text2);display:grid;gap:4px;">
+          {% for h in dp.highlights %}
+          <li>{{ h }}</li>
+          {% endfor %}
+        </ul>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px solid var(--line);">
+          <span class="font-mono" style="font-size:11px;color:var(--muted);">{{ dp.filename }} ({{ (dp.file_size_kb / 1024)|round(2) }} MB)</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <a href="/bms/policy-doc/{{ dp.download_id }}/download" class="btn btn-primary btn-sm">
+              <i class="fa-solid fa-download"></i> Unduh Rev. 2025
+            </a>
+            {% if dp.secondary_download_id %}
+            <a href="/bms/policy-doc/{{ dp.secondary_download_id }}/download" class="btn btn-outline btn-sm">
+              <i class="fa-solid fa-file-excel"></i> Unduh Lampiran Excel
+            </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Matriks Indikator Kinerja & SLA Divisi 10.b -->
+  <div class="card section-gap">
+    <div class="card-header">
+      <div class="card-title"><i class="fa-solid fa-stopwatch"></i> Standar Indikator Kinerja Elemen & SLA Waktu Tanggap Perbaikan (Divisi 10.b / SKh-2.10.b)</div>
+      <span class="kpi-badge badge-blue">Terintegrasi ke SMM, SOP & AI IBME 2.0</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Komponen</th>
+            <th>Indikator Kinerja Elemen Jembatan</th>
+            <th>Metode Pengukuran</th>
+            <th style="text-align:center;">SLA Maksimum</th>
+            <th>Kategori Penanganan BMS</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in kb.div10b_sla_matrix %}
+          <tr>
+            <td style="font-weight:700;color:var(--navy);">{{ s.komponen }}</td>
+            <td>{{ s.indikator }}</td>
+            <td style="font-size:12px;color:var(--text2);">{{ s.metode }}</td>
+            <td style="text-align:center;">
+              <span class="kpi-badge {% if s.sla_hari <= 7 %}badge-red{% elif s.sla_hari <= 14 %}badge-orange{% else %}badge-blue{% endif %}">
+                ≤ {{ s.sla_hari }} Hari
+              </span>
+            </td>
+            <td style="font-size:12px;">{{ s.kategori }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK AI SOP MODAL (dari klik tombol AI pada tabel Inventarisasi / Inspeksi / Penanganan) -->
+<div class="ai-modal-bg" id="aiModalBg" onclick="if(event.target===this) closeAiModal()">
+  <div class="ai-modal">
+    <div class="ai-modal-hdr">
+      <div>
+        <div style="font-size:11px;color:#7dd3fc;font-weight:700;" id="aiModalSub">AI Rekomendasi Standar BMS</div>
+        <h3 style="font-size:16px;font-weight:800;margin-top:2px;" id="aiModalTitle">Memuat...</h3>
+      </div>
+      <button type="button" onclick="closeAiModal()" style="background:rgba(255,255,255,0.12);border:0;color:#fff;width:32px;height:32px;border-radius:8px;font-size:18px;cursor:pointer;">&times;</button>
+    </div>
+    <div class="ai-modal-body" id="aiModalBody"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const BRIDGES = {{ bridges | tojson }};
+const INSPEKSI = {{ inspeksi | tojson }};
+const PACKAGES = {{ packages | tojson }};
+const KB = {{ kb | tojson }};
+const USER_ROLE = "{{ session.role }}";
+
+let activeTab = "{{ init_tab }}";
+let activePenSub = "{{ init_sub }}";
+let activeInspFilter = 'all';
+let activeRefPhase = 'all';
+let lastAiRec = null;
+
+function fmtRp(val) {
+  if (!val) return '-';
+  return 'Rp ' + Math.round(val / 1e6).toLocaleString('id-ID') + ' Jt';
+}
+
+function bmsBadge(cat, isDarurat) {
+  const cls = cat === 'Rehabilitasi' ? 'badge-orange' : cat === 'Pemeliharaan Berkala' ? 'badge-purple' : 'badge-blue';
+  const emg = isDarurat ? ' <span class="kpi-badge badge-red" style="font-size:10px;"><i class="fa-solid fa-bolt"></i> Darurat</span>' : '';
+  return `<span class="kpi-badge ${cls}" style="font-size:10.5px;">${cat}</span>${emg}`;
+}
+
+/* ======================== TAB & DROPDOWN LOGIC ======================== */
+function togglePenangananMenu(e) {
+  e.stopPropagation();
+  document.getElementById('penangananDdMenu').classList.toggle('open');
+}
+
+document.addEventListener('click', () => {
+  const m = document.getElementById('penangananDdMenu');
+  if (m) m.classList.remove('open');
+});
+
+function switchBmsTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.bms-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.bms-tab-btn').forEach(b => b.classList.remove('active'));
+  const pane = document.getElementById('pane-' + tab);
+  const btn = document.getElementById('tabBtn-' + tab);
+  if (pane) pane.classList.add('active');
+  if (btn) btn.classList.add('active');
+  document.getElementById('penangananDdMenu').classList.remove('open');
+
+  if (tab === 'inventarisasi') renderInventarisasi();
+  if (tab === 'inspeksi') renderInspeksi();
+  if (tab === 'penanganan') renderPenanganan();
+  if (tab === 'ai') { renderRefs(); if (!lastAiRec) runBridgeAi(); }
+}
+
+function selectPenanganan(sub, onlyDarurat = false) {
+  activePenSub = sub;
+  const labels = {
+    rutin: 'Penanganan · Rutin',
+    berkala: 'Penanganan · Berkala',
+    rehabilitasi: 'Penanganan · Rehabilitasi',
+  };
+  document.getElementById('penangananBtnLabel').textContent = labels[sub] || 'Penanganan';
+  document.querySelectorAll('#penangananDdMenu .bms-dd-item').forEach(it => it.classList.toggle('active', it.dataset.sub === sub));
+  document.querySelectorAll('#penangananSubPills .sub-pill').forEach(p => p.classList.toggle('active', p.dataset.sub === sub));
+  const chk = document.getElementById('onlyDaruratChk');
+  if (chk) chk.checked = Boolean(onlyDarurat && sub === 'rehabilitasi');
+  switchBmsTab('penanganan');
+}
+
+/* ======================== TAB 1: INVENTARISASI ======================== */
+function renderInventarisasi() {
+  const q = (document.getElementById('invSearch').value || '').trim().toLowerCase();
+  const cat = document.getElementById('invCat').value;
+  const bucket = document.getElementById('invBucket').value;
+
+  const list = BRIDGES.filter(b => {
+    if (q && !(b.nama.toLowerCase().includes(q) || b.id.toLowerCase().includes(q) || (b.sta_km||'').toLowerCase().includes(q) || (b.tipe||'').toLowerCase().includes(q))) return false;
+    if (cat && b.kategori_aset !== cat) return false;
+    if (bucket && b.bms.bms_bucket !== bucket) return false;
+    return true;
+  });
+
+  document.getElementById('invCounter').textContent = `${list.length} dari ${BRIDGES.length} aset`;
+  document.getElementById('invTbody').innerHTML = list.map(b => `
+    <tr>
+      <td>
+        <div class="font-mono" style="font-weight:800;color:#0a4287;font-size:12px;">${b.id}</div>
+        <div class="font-mono" style="font-size:10.5px;color:var(--muted);">${b.nomor_aset || '-'}</div>
+      </td>
+      <td>
+        <div style="font-weight:700;">${b.nama}</div>
+        <div style="font-size:11px;color:var(--muted);">${b.lokasi || ''}</div>
+      </td>
+      <td>
+        <span class="kpi-badge badge-gray" style="font-size:10px;">${b.kategori_aset || '-'}</span>
+        <div style="font-size:11px;color:var(--text2);margin-top:2px;">${b.tipe || '-'}</div>
+      </td>
+      <td class="font-mono" style="font-size:11.5px;white-space:nowrap;">${b.sta_km || '-'}</td>
+      <td class="font-mono" style="font-size:11.5px;white-space:nowrap;">${b.panjang}m × ${b.lebar}m</td>
+      <td class="font-mono" style="font-size:11.5px;">${b.tahun_bangun || '-'}</td>
+      <td style="text-align:center;"><span class="kpi-badge ${(b.nilai_kondisi||0)>=3?'badge-red':'badge-orange'}">${b.nilai_kondisi}</span></td>
+      <td>${bmsBadge(b.bms.primary_category, b.bms.is_darurat)}</td>
+      <td>
+        <div style="display:flex;gap:4px;">
+          <button type="button" class="btn btn-primary btn-sm" style="padding:4px 9px;font-size:11px;" onclick="openQuickAi('${b.id}')"><i class="fa-solid fa-wand-magic-sparkles"></i> AI</button>
+          <a href="/bim?jid=${b.id}" class="btn btn-outline btn-sm" style="padding:4px 8px;font-size:11px;" title="BIM 3D"><i class="fa-solid fa-cubes"></i></a>
+        </div>
+      </td>
+    </tr>`).join('') || '<tr><td colspan="9" style="text-align:center;padding:28px;color:var(--muted);">Tidak ada data inventarisasi yang sesuai filter.</td></tr>';
+}
+
+/* ======================== TAB 2: INSPEKSI ======================== */
+function filterInspeksiType(id, cardEl) {
+  document.querySelectorAll('.insp-type-card').forEach(c => c.classList.remove('active'));
+  if (cardEl) cardEl.classList.add('active');
+  const map = { inventarisasi: 'all', rutin: 'Rutin', detail: 'Detail', khusus: 'Khusus' };
+  setInspFilter(map[id] || 'all');
+}
+
+function setInspFilter(t) {
+  activeInspFilter = t;
+  document.querySelectorAll('#inspPills .sub-pill').forEach(p => p.classList.toggle('active', p.dataset.t === t));
+  renderInspeksi();
+}
+
+function renderInspeksi() {
+  const q = (document.getElementById('inspSearch').value || '').trim().toLowerCase();
+  const list = INSPEKSI.filter(i => {
+    if (activeInspFilter !== 'all' && (i.tipe_inspeksi || '') !== activeInspFilter) return false;
+    if (q && !((i.nama_jembatan||'').toLowerCase().includes(q) || (i.elemen||'').toLowerCase().includes(q) || (i.jenis_kerusakan||'').toLowerCase().includes(q) || (i.id_jembatan||'').toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  document.getElementById('inspTbody').innerHTML = list.slice(0, 80).map(i => {
+    const tCls = i.tipe_inspeksi === 'Darurat' ? 'badge-red' : i.tipe_inspeksi === 'Khusus' ? 'badge-purple' : i.tipe_inspeksi === 'Detail' ? 'badge-orange' : 'badge-blue';
+    const nkCls = (i.nk||0) >= 3 ? 'badge-red' : (i.nk||0) === 2 ? 'badge-orange' : 'badge-green';
+    return `
+    <tr>
+      <td class="font-mono" style="font-size:11px;white-space:nowrap;">${i.tanggal}</td>
+      <td>
+        <div style="font-weight:700;">${i.nama_jembatan || i.id_jembatan}</div>
+        <div style="font-size:11px;color:var(--muted);"><span class="font-mono">${i.id_jembatan}</span> · ${i.sta_km || i.lokasi_chainase || '-'}</div>
+      </td>
+      <td><span class="kpi-badge ${tCls}" style="font-size:10.5px;">${i.tipe_inspeksi}</span></td>
+      <td><strong>${i.elemen || '-'}</strong><div class="font-mono" style="font-size:10px;color:var(--muted);">${i.wbs_id || ''}</div></td>
+      <td>${i.jenis_kerusakan || '-'}<div style="font-size:10.5px;color:var(--muted);max-width:240px;">${(i.deskripsi||'').slice(0,90)}</div></td>
+      <td style="text-align:center;"><span class="kpi-badge ${nkCls}">NK ${i.nk}</span></td>
+      <td style="font-size:11.5px;">${i.inspector || '-'}</td>
+      <td>
+        <button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px;font-size:11px;" onclick="openQuickAi('${i.id_jembatan}')"><i class="fa-solid fa-brain"></i> Rekomendasi</button>
+      </td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="8" style="text-align:center;padding:28px;color:var(--muted);">Belum ada data inspeksi untuk kategori ini.</td></tr>';
+}
+
+/* ======================== TAB 3: PENANGANAN (3-WAY BMS SPLIT) ======================== */
+function renderPenanganan() {
+  const catNameMap = {
+    rutin: 'Pemeliharaan Rutin',
+    berkala: 'Pemeliharaan Berkala',
+    rehabilitasi: 'Rehabilitasi',
+  };
+  const catName = catNameMap[activePenSub] || 'Pemeliharaan Rutin';
+  const catMeta = KB.handling_categories[catName];
+  const banner = document.getElementById('penScopeBanner');
+  banner.className = 'scope-banner ' + (activePenSub === 'berkala' ? 'berkala' : activePenSub === 'rehabilitasi' ? 'rehab' : '');
+  banner.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <strong style="font-size:14px;color:var(--navy);">${catName} — <span style="color:${catMeta.color};">${catMeta.nk_range}</span></strong>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        ${catMeta.refs.map(r => `<span class="kpi-badge badge-gray" style="font-size:10px;background:#fff;">${r}</span>`).join('')}
+      </div>
+    </div>
+    <p style="font-size:12.5px;color:var(--text2);margin-top:6px;">${catMeta.summary}</p>
+    <ul class="scope-list">${catMeta.scope.map(s => `<li>${s}</li>`).join('')}</ul>
+  `;
+
+  document.getElementById('daruratToggleWrap').style.display = activePenSub === 'rehabilitasi' ? 'inline-flex' : 'none';
+  const onlyDarurat = activePenSub === 'rehabilitasi' && document.getElementById('onlyDaruratChk').checked;
+  const q = (document.getElementById('penSearch').value || '').trim().toLowerCase();
+
+  const bList = BRIDGES.filter(b => {
+    if (b.bms.bms_bucket !== activePenSub) return false;
+    if (onlyDarurat && !b.bms.is_darurat) return false;
+    if (q && !(b.nama.toLowerCase().includes(q) || b.id.toLowerCase().includes(q) || (b.sta_km||'').toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  document.getElementById('penBridgesTitle').innerHTML = `<i class="fa-solid fa-road-bridge"></i> Aset Jembatan — ${catName}`;
+  document.getElementById('penBridgesCount').textContent = `${bList.length} aset`;
+  document.getElementById('penBridgesTbody').innerHTML = bList.map(b => `
+    <tr>
+      <td>
+        <div style="font-weight:700;">${b.nama}</div>
+        <div style="font-size:11px;color:var(--muted);"><span class="font-mono" style="color:#0a4287;">${b.id}</span> · ${b.sta_km || '-'} ${b.bms.is_darurat ? '· <strong style="color:#dc2626;">DARURAT AKTIF</strong>' : ''}</div>
+      </td>
+      <td style="font-size:11.5px;">${b.kategori_aset || '-'}<div style="color:var(--muted);">Thn ${b.tahun_bangun || '-'}</div></td>
+      <td style="text-align:center;"><span class="kpi-badge ${(b.nilai_kondisi||0)>=3?'badge-red':'badge-orange'}">NK ${b.nilai_kondisi}</span></td>
+      <td style="font-size:11.5px;color:var(--text2);max-width:260px;">${b.bms.reason}</td>
+      <td>
+        <button type="button" class="btn btn-primary btn-sm" style="padding:5px 10px;font-size:11px;" onclick="openQuickAi('${b.id}')"><i class="fa-solid fa-wand-magic-sparkles"></i> SOP AI</button>
+      </td>
+    </tr>`).join('') || '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--muted);">Tidak ada aset yang cocok.</td></tr>';
+
+  const pList = PACKAGES.filter(p => {
+    if (p.tipe !== catName) return false;
+    if (onlyDarurat && !p.penanganan_darurat && !(p.jenis_pekerjaan||'').includes('DARURAT')) return false;
+    if (q && !((p.nama_jembatan||'').toLowerCase().includes(q) || (p.metode||'').toLowerCase().includes(q) || (p.id_jembatan||'').toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  document.getElementById('penPkgTitle').innerHTML = `<i class="fa-solid fa-list-check"></i> Paket Kerja — ${catName}`;
+  document.getElementById('penPkgCount').textContent = `${pList.length} paket`;
+  document.getElementById('penPkgList').innerHTML = pList.map(p => {
+    const stCls = p.status_pekerjaan === 'Selesai' ? 'badge-green' : p.status_pekerjaan === 'In Progress' ? 'badge-orange' : 'badge-blue';
+    return `
+    <div style="border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:10px;background:#fff;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+        <div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--navy);">${p.jenis_pekerjaan || p.tipe}</div>
+          <div style="font-size:11.5px;color:var(--text2);margin-top:2px;"><span class="font-mono" style="color:#0a4287;">${p.id_jembatan}</span> · ${p.nama_jembatan || ''}</div>
+        </div>
+        <span class="kpi-badge ${stCls}" style="font-size:10px;white-space:nowrap;">${p.status_pekerjaan}</span>
+      </div>
+      <div style="font-size:11.5px;color:var(--text2);margin-top:7px;line-height:1.45;"><strong>Metode BMS:</strong> ${p.metode || '-'}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:11px;color:var(--muted);">
+        <span><i class="fa-solid fa-layer-group"></i> ${p.elemen || '-'} (${p.volume || '-'} ${p.satuan || ''})</span>
+        <span><i class="fa-solid fa-coins"></i> <strong style="color:var(--text);">${fmtRp(p.biaya)}</strong></span>
+        <span><i class="fa-regular fa-calendar"></i> ${p.tanggal}</span>
+      </div>
+    </div>`;
+  }).join('') || '<div style="text-align:center;padding:28px;color:var(--muted);">Belum ada paket pekerjaan terdaftar pada kategori ini.</div>';
+}
+
+/* ======================== TAB 4: AI REKOMENDASI & REGULASI ======================== */
+function setAiMode(mode) {
+  document.getElementById('aiModeBridgeBtn').classList.toggle('active', mode === 'bridge');
+  document.getElementById('aiModeCustomBtn').classList.toggle('active', mode === 'custom');
+  document.getElementById('aiModeBridgeBox').style.display = mode === 'bridge' ? 'block' : 'none';
+  document.getElementById('aiModeCustomBox').style.display = mode === 'custom' ? 'flex' : 'none';
+  if (mode === 'bridge') runBridgeAi(); else runCustomAi();
+}
+
+function toggleSrkfp(btn) {
+  btn.classList.toggle('on');
+  const total = document.querySelectorAll('.srkfp-toggle.on').length;
+  document.getElementById('srkfpTotalLbl').textContent = `NK ${total}`;
+}
+
+function renderAiRecHtml(rec, canSave = false) {
+  const cat = rec.handling_primary;
+  const nk = rec.nk_critical_element !== undefined ? rec.nk_critical_element : rec.nk_computed;
+  const cls = rec.classification || {};
+  const prio = cls.priority_label || rec.priority_label || 'P3';
+  const inspNext = cls.inspection_next || rec.inspection_next || 'Pemeriksaan Rutin';
+  const reason = cls.reason || rec.rationale || '';
+  const el = rec.critical_element || {};
+  const srk = rec.srkfp || {};
+
+  const emgHtml = (rec.emergency_options && rec.emergency_options.length) ? `
+    <div style="padding:12px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:11px;margin-top:14px;">
+      <div style="font-size:12px;font-weight:800;color:#b91c1c;margin-bottom:6px;"><i class="fa-solid fa-triangle-exclamation"></i> Opsi Tindakan Darurat Resmi BMS (Buku Saku 2021 Tabel A.20)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        ${rec.emergency_options.map(o => `<div style="background:#fff;border:1px solid #fecaca;border-radius:8px;padding:7px 9px;font-size:11.5px;"><strong>${o.code} · ${o.name}</strong><div style="color:var(--muted);font-size:11px;">${o.desc}</div></div>`).join('')}
+      </div>
+    </div>` : '';
+
+  const dis = rec.dissertation_policy_package || null;
+  const disHtml = dis ? `
+    <div style="margin-top:16px;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg,#f0f9ff 0%,#ecfdf5 100%);border:1.5px solid #0a4287;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div style="font-size:12px;font-weight:800;color:#0a4287;text-transform:uppercase;letter-spacing:.04em;">
+          <i class="fa-solid fa-graduation-cap"></i> Kebijakan Referensi Utama Disertasi (Tier-1 IBME 2.0 · Rev. 2025)
+        </div>
+        <span class="kpi-badge badge-green" style="font-size:10.5px;">SLA Divisi 10.b: ${dis.smm ? dis.smm.sla_target : '≤ 28 Hari'}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div style="background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="cite-code">${dis.pedoman.code}</span>
+            <a href="/bms/policy-doc/${dis.pedoman.download_id}/download" style="font-size:10.5px;font-weight:700;color:#0284c7;text-decoration:none;"><i class="fa-solid fa-download"></i> Unduh</a>
+          </div>
+          <div style="font-size:12px;font-weight:800;color:var(--navy);margin-top:2px;">${dis.pedoman.title}</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px;">${dis.pedoman.scope}</div>
+        </div>
+        <div style="background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="cite-code">${dis.sop.code}</span>
+            <a href="/bms/policy-doc/${dis.sop.download_id}/download" style="font-size:10.5px;font-weight:700;color:#7c3aed;text-decoration:none;"><i class="fa-solid fa-download"></i> Unduh</a>
+          </div>
+          <div style="font-size:12px;font-weight:800;color:var(--navy);margin-top:2px;">${dis.sop.title}</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px;">${dis.sop.scope}</div>
+        </div>
+        <div style="background:#fff;border:1px solid #fecaca;border-radius:9px;padding:10px 12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="cite-code" style="color:#b91c1c;">${dis.smkk.code}</span>
+            <a href="/bms/policy-doc/${dis.smkk.download_id}/download" style="font-size:10.5px;font-weight:700;color:#b91c1c;text-decoration:none;"><i class="fa-solid fa-download"></i> Unduh</a>
+          </div>
+          <div style="font-size:11.5px;font-weight:800;color:#991b1b;margin-top:2px;">SMK3/SMKK · Risiko: ${dis.smkk.risk_level}</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px;"><strong>APD:</strong> ${(dis.smkk.apd_wajib||[]).slice(0,3).join(', ')}<br><strong>SDM/Biaya:</strong> ${dis.smkk.safety_resource}</div>
+        </div>
+        <div style="background:#fff;border:1px solid #a7f3d0;border-radius:9px;padding:10px 12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="cite-code" style="color:#0f766e;">IBME-SMM-01 (ISO 9001:2015)</span>
+            <a href="/bms/policy-doc/${dis.smm.download_id}/download" style="font-size:10.5px;font-weight:700;color:#0f766e;text-decoration:none;"><i class="fa-solid fa-download"></i> Unduh</a>
+          </div>
+          <div style="font-size:11.5px;font-weight:800;color:#065f46;margin-top:2px;">${dis.smm.code}</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px;"><strong>QC:</strong> ${dis.smm.qc_acceptance}</div>
+        </div>
+      </div>
+    </div>` : '';
+
+  return `
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:12px;background:#f8fafc;border-left:5px solid ${rec.handling_badge_color || '#0a4287'};">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Keputusan Penanganan Standar BMS & Disertasi IBME 2.0</div>
+        <div style="font-size:20px;font-weight:800;color:var(--navy);margin-top:2px;">${cat} ${rec.is_darurat ? '<span class="kpi-badge badge-red" style="font-size:11px;vertical-align:middle;">+ TINDAKAN DARURAT</span>' : ''}</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px;">${reason}</div>
+      </div>
+      <div style="text-align:right;">
+        <span class="kpi-badge ${nk>=3?'badge-red':nk===2?'badge-orange':'badge-green'}" style="font-size:12px;">${rec.nk_label}</span>
+        <div style="font-size:11px;font-weight:700;color:var(--text2);margin-top:4px;">${prio}</div>
+      </div>
+    </div>
+
+    ${rec.crack_criterion ? `<div style="margin-top:10px;padding:10px 13px;border-radius:9px;background:#fffbeb;border:1px solid #fde68a;font-size:12px;font-weight:700;color:#92400e;"><i class="fa-solid fa-ruler-horizontal"></i> ${rec.crack_criterion}</div>` : ''}
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;">
+      <div style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;">
+        <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;">Elemen & Kode Kerusakan BMS</div>
+        <div style="font-size:12.5px;font-weight:800;margin-top:3px;">[${el.bms_code || '-'}] ${el.nama || '-'}</div>
+        <div style="font-size:11px;color:#0a4287;font-weight:700;">Kode ${el.damage_code || '-'} — ${el.damage_name || '-'}</div>
+      </div>
+      <div style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;">
+        <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;">Skor S–R–K–F–P & Pemeriksaan</div>
+        <div class="font-mono" style="font-size:12.5px;font-weight:800;margin-top:3px;">S=${srk.S||0} · R=${srk.R||0} · K=${srk.K||0} · F=${srk.F||0} · P=${srk.P||0}</div>
+        <div style="font-size:11px;color:var(--text2);">Lanjut: ${inspNext}</div>
+      </div>
+      <div style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;">
+        <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;">Estimasi Biaya & SHMS</div>
+        <div style="font-size:11.5px;font-weight:800;color:#0f766e;margin-top:3px;">${rec.budget_estimate || '-'}</div>
+        <div style="font-size:11px;color:var(--muted);">${rec.shms_recommendation ? rec.shms_recommendation.name : ''}</div>
+      </div>
+    </div>
+
+    ${disHtml}
+    ${emgHtml}
+
+    <div style="margin-top:16px;">
+      <div style="font-size:12px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;">
+        <i class="fa-solid fa-list-ol" style="color:#0a4287;"></i> Prosedur Teknis Penanganan (SOP Standar Bina Marga)
+      </div>
+      ${(rec.repair_sop || []).map((st, idx) => `<div class="sop-step"><span class="sop-num">${idx + 1}</span><span>${st}</span></div>`).join('')}
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;">
+      <div style="padding:12px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;">
+        <div style="font-size:11px;font-weight:800;color:var(--navy);text-transform:uppercase;margin-bottom:6px;"><i class="fa-solid fa-microscope"></i> Rekomendasi Alat Uji NDT / Khusus</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;">
+          ${(rec.ndt_tools || []).map(t => `<span class="kpi-badge badge-blue" style="font-size:10.5px;">${t}</span>`).join('')}
+        </div>
+      </div>
+      <div style="padding:12px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;">
+        <div style="font-size:11px;font-weight:800;color:var(--navy);text-transform:uppercase;margin-bottom:6px;"><i class="fa-solid fa-cubes"></i> Integrasi BIM & K3 / Lalu Lintas</div>
+        <div style="font-size:11.5px;color:var(--text2);line-height:1.45;">${rec.bim_note}<br><span style="color:var(--muted);">${rec.traffic_k3_note}</span></div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;">
+      <div style="font-size:12px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;">
+        <i class="fa-solid fa-book-open" style="color:#0a4287;"></i> Sitasi Dokumen Kebijakan Terverifikasi (${(rec.citations||[]).length} Referensi)
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        ${(rec.citations || []).map(c => `
+          <div class="cite-card">
+            <span class="cite-code">${c.code} (${c.year})</span>
+            <strong style="font-size:12px;color:var(--text);">${c.title}</strong>
+            <span style="font-size:10.5px;color:var(--muted);">${c.bms_phase} · ${c.source}</span>
+          </div>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+async function runBridgeAi() {
+  const jid = document.getElementById('aiBridgeSelect').value;
+  document.getElementById('aiResultCanvas').innerHTML = '<div style="text-align:center;padding:36px;color:var(--muted);"><i class="fa-solid fa-spinner fa-spin"></i> Menghitung rekomendasi AI BMS...</div>';
+  try {
+    const res = await fetch(`/api/bms/recommend/${jid}`);
+    const rec = await res.json();
+    lastAiRec = rec;
+    document.getElementById('aiResultCanvas').innerHTML = renderAiRecHtml(rec, true);
+    const saveBtn = (USER_ROLE === 'admin' || USER_ROLE === 'inspector')
+      ? `<button type="button" class="btn btn-success btn-sm" onclick="saveAiAsPackage()"><i class="fa-solid fa-floppy-disk"></i> Simpan ke Paket ${rec.handling_primary}</button>`
+      : '';
+    document.getElementById('aiHeaderActions').innerHTML = saveBtn;
+  } catch (e) {
+    document.getElementById('aiResultCanvas').innerHTML = '<div style="color:var(--red);padding:20px;">Gagal memuat rekomendasi AI BMS.</div>';
+  }
+}
+
+async function runCustomAi() {
+  const srk = {};
+  document.querySelectorAll('.srkfp-toggle').forEach(b => { srk[b.dataset.k] = b.classList.contains('on') ? 1 : 0; });
+  const payload = {
+    wbs_id: document.getElementById('aiWbsSel').value,
+    damage_code: document.getElementById('aiDmgSel').value,
+    ...srk,
+    crack_width_mm: parseFloat(document.getElementById('aiCrackMm').value || '0'),
+    damage_pct: parseFloat(document.getElementById('aiDmgPct').value || '0'),
+    is_emergency: document.getElementById('aiEmgChk').checked,
+  };
+  document.getElementById('aiResultCanvas').innerHTML = '<div style="text-align:center;padding:36px;color:var(--muted);"><i class="fa-solid fa-spinner fa-spin"></i> Menjalankan mesin inferensi BMS...</div>';
+  try {
+    const res = await fetch('/api/bms/recommend/custom', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const rec = await res.json();
+    lastAiRec = rec;
+    document.getElementById('aiResultCanvas').innerHTML = renderAiRecHtml(rec, false);
+    document.getElementById('aiHeaderActions').innerHTML = '<span class="kpi-badge badge-purple" style="font-size:11px;">Mode Simulasi S-R-K-F-P</span>';
+  } catch (e) {
+    document.getElementById('aiResultCanvas').innerHTML = '<div style="color:var(--red);padding:20px;">Gagal menghitung simulasi BMS.</div>';
+  }
+}
+
+async function saveAiAsPackage() {
+  if (!lastAiRec || !lastAiRec.bridge_id) return;
+  const el = lastAiRec.critical_element || {};
+  try {
+    const res = await fetch('/api/bms/work-package', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id_jembatan: lastAiRec.bridge_id,
+        tipe: lastAiRec.handling_primary,
+        wbs_id: el.wbs_id,
+        elemen: el.nama,
+        jenis_pekerjaan: `${lastAiRec.is_darurat ? '[DARURAT] ' : ''}${lastAiRec.handling_primary} — ${el.damage_name || 'Struktur'}`,
+        metode: (lastAiRec.repair_sop || []).slice(0, 2).join(' | '),
+        catatan: `Dibuat dari AI Rekomendasi BMS (${(lastAiRec.citations||[]).map(c=>c.code).slice(0,3).join(', ')})`
+      })
+    });
+    const out = await res.json();
+    if (!res.ok) throw new Error(out.error || 'Gagal menyimpan');
+    showToast(`Paket ${out.tipe} untuk ${lastAiRec.bridge_id} berhasil disimpan!`, 'success');
+  } catch (e) {
+    showToast(e.message, 'error');
+  }
+}
+
+async function openQuickAi(jid) {
+  document.getElementById('aiModalBg').classList.add('open');
+  document.getElementById('aiModalTitle').textContent = `Analisis AI BMS — ${jid}`;
+  document.getElementById('aiModalBody').innerHTML = '<div style="text-align:center;padding:36px;color:var(--muted);"><i class="fa-solid fa-spinner fa-spin"></i> Mengambil SOP standar BMS...</div>';
+  try {
+    const res = await fetch(`/api/bms/recommend/${jid}`);
+    const rec = await res.json();
+    document.getElementById('aiModalTitle').textContent = `${rec.bridge_id} — ${rec.bridge_nama}`;
+    document.getElementById('aiModalSub').textContent = `AI Rekomendasi Standar BMS · ${rec.sta_km || ''} · ${rec.handling_primary}`;
+    document.getElementById('aiModalBody').innerHTML = renderAiRecHtml(rec, false);
+  } catch (e) {
+    document.getElementById('aiModalBody').innerHTML = '<div style="color:var(--red);padding:20px;">Gagal memuat rekomendasi.</div>';
+  }
+}
+
+function closeAiModal() {
+  document.getElementById('aiModalBg').classList.remove('open');
+}
+
+/* ======================== KATALOG REFERENSI KEBIJAKAN ======================== */
+function filterRefs(phase) {
+  activeRefPhase = phase;
+  document.querySelectorAll('#refPhasePills .sub-pill').forEach(p => p.classList.toggle('active', p.dataset.p === phase));
+  renderRefs();
+}
+
+function renderRefs() {
+  const q = (document.getElementById('refSearch').value || '').trim().toLowerCase();
+  const docs = (KB.policy_catalog || []).filter(d => {
+    if (activeRefPhase !== 'all' && d.bms_phase !== activeRefPhase) return false;
+    if (q && !(d.title.toLowerCase().includes(q) || d.code.toLowerCase().includes(q) || d.source.toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  document.getElementById('refTbody').innerHTML = docs.map(d => {
+    const isT1 = (d.tier || '').startsWith('Tier 1');
+    return `
+    <tr style="${isT1 ? 'background:#f0f9ff;' : ''}">
+      <td class="font-mono" style="font-weight:800;color:${isT1 ? '#0f766e' : '#0a4287'};font-size:11.5px;white-space:nowrap;">${d.code}</td>
+      <td style="font-weight:${isT1 ? '700' : '600'};">
+        ${isT1 ? '<span class="kpi-badge badge-green" style="font-size:9.5px;margin-right:5px;">UTAMA DISERTASI</span>' : ''}${d.title}
+      </td>
+      <td><span class="kpi-badge ${isT1 ? 'badge-green' : 'badge-blue'}" style="font-size:10.5px;">${d.bms_phase}</span></td>
+      <td style="font-size:11.5px;color:var(--text2);">${d.source}</td>
+      <td class="font-mono" style="font-size:11.5px;">${d.year}</td>
+      <td style="white-space:nowrap;">
+        ${d.download_id
+          ? `<a href="/bms/policy-doc/${d.download_id}/download" class="btn btn-primary btn-sm" style="padding:3px 9px;font-size:10.5px;"><i class="fa-solid fa-download"></i> Unduh</a>`
+          : `<span class="font-mono" style="font-size:11px;color:var(--muted);">${(d.file_size_kb / 1024).toFixed(2)} MB</span>`}
+      </td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted);">Tidak ada referensi yang cocok.</td></tr>';
+}
+
+/* ======================== INIT ======================== */
+document.addEventListener('DOMContentLoaded', () => {
+  const initJid = "{{ init_jid }}";
+  if (initJid) {
+    const sel = document.getElementById('aiBridgeSelect');
+    if (sel) sel.value = initJid;
+  }
+  if (activeTab === 'penanganan') {
+    selectPenanganan(activePenSub);
+  } else {
+    switchBmsTab(activeTab);
+  }
+});
+</script>
+{% endblock %}

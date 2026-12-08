@@ -1,0 +1,505 @@
+{% extends 'base.html' %}
+{% block title %}Drone Route Planning{% endblock %}
+{% block page_title %}Drone Route Planning{% endblock %}
+{% block page_sub %}Perencanaan jalur terbang UAV untuk inspeksi jembatan{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';" />
+<style>
+  #droneMap { height: 440px; border-radius: 12px; background: #1e293b; z-index: 0; }
+  .drone-layout { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }
+  .param-card { position: sticky; top: 80px; }
+
+  .param-group { margin-bottom: 14px; }
+  .param-label { font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-bottom:5px; }
+  .param-input { width:100%; padding:7px 10px; border:1.5px solid var(--line); border-radius:8px;
+    background:var(--bg); color:var(--text); font-size:13px; }
+  .param-input:focus { outline:none; border-color:var(--blue2); }
+
+  .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
+  .stat-box { background:var(--bg2); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .stat-box .n { font-size:18px; font-weight:800; }
+  .stat-box .l { font-size:10px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+
+  .wp-table td, .wp-table th { padding:6px 10px; font-size:11px; }
+  .wp-seq { display:inline-flex; align-items:center; justify-content:center;
+    width:22px; height:22px; border-radius:50%; background:var(--blue2); color:#fff; font-size:10px; font-weight:800; }
+
+  #noRoute { text-align:center; color:var(--muted); padding:40px 16px; }
+
+  .drone-legend { display:flex; gap:12px; flex-wrap:wrap; padding:10px 0 0; }
+  .legend-item { display:flex; align-items:center; gap:5px; font-size:11px; }
+  .legend-dot { width:10px; height:10px; border-radius:50%; }
+
+  @media (max-width:900px) {
+    .drone-layout { grid-template-columns: 1fr; }
+    .param-card { position: static; }
+    #droneMap { height: 300px; }
+    .stat-grid { grid-template-columns: repeat(3,1fr); }
+  }
+  @media (max-width:480px) {
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="drone-layout">
+
+  <!-- Sidebar params -->
+  <div class="param-card">
+    <div class="card" style="margin-bottom:14px;">
+      <div class="card-body">
+        <div class="section-title" style="font-size:11px;font-weight:800;color:var(--blue2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px;"><i class="fa-solid fa-gear"></i> Parameter Misi</div>
+
+        <div class="param-group">
+          <div class="param-label">Jembatan</div>
+          <select id="droneJid" class="param-input">
+            <option value="">-- Pilih Jembatan --</option>
+            {% for j in jembatan_list %}
+            <option value="{{ j.id }}" data-lat="{{ j.lat or -6.2 }}" data-lng="{{ j.lng or 106.8 }}"
+              data-panjang="{{ j.panjang }}" data-lebar="{{ j.lebar }}" data-nama="{{ j.nama }}">
+              {{ j.nama }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="param-group">
+          <div class="param-label">Ketinggian (m)</div>
+          <input type="number" class="param-input" id="pAlt" value="50" min="20" max="150" step="5">
+        </div>
+
+        <div class="param-group">
+          <div class="param-label">Kecepatan (m/s)</div>
+          <input type="number" class="param-input" id="pSpeed" value="8" min="2" max="20" step="1">
+        </div>
+
+        <div class="param-group">
+          <div class="param-label">Overlap (%)</div>
+          <input type="range" class="param-input" id="pOverlap" value="70" min="40" max="90" step="5"
+            oninput="document.getElementById('overlapVal').textContent=this.value+'%'">
+          <div style="font-size:12px;font-weight:600;text-align:right;margin-top:2px;" id="overlapVal">70%</div>
+        </div>
+
+        <div class="param-group">
+          <div class="param-label">FOV Kamera (°)</div>
+          <input type="number" class="param-input" id="pFov" value="84" min="40" max="120" step="2">
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;margin-top:8px;" onclick="generateRoute()">
+          <i class="fa-solid fa-helicopter"></i> Generate Route
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div id="droneStats" style="display:none;">
+      <div class="card">
+        <div class="card-body">
+          <div class="section-title" style="font-size:11px;font-weight:800;color:var(--blue2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;"><i class="fa-solid fa-chart-bar"></i> Statistik Misi</div>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="n" id="statDist">-</div><div class="l">Jarak (m)</div>
+            </div>
+            <div class="stat-box">
+              <div class="n" id="statTime">-</div><div class="l">Durasi (mnt)</div>
+            </div>
+            <div class="stat-box">
+              <div class="n" id="statStrips">-</div><div class="l">Strip</div>
+            </div>
+            <div class="stat-box">
+              <div class="n" id="statArea">-</div><div class="l">Area (m²)</div>
+            </div>
+            <div class="stat-box" style="grid-column:1/-1;">
+              <div class="n" id="statGsd">-</div><div class="l">GSD Resolusi</div>
+            </div>
+          </div>
+          <div class="drone-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div> Start</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div> Waypoints</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div> End</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#f59e0b;border-radius:2px;"></div> Bridge</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map + Waypoints -->
+  <div>
+    <div class="card" style="margin-bottom:14px;">
+      <div class="card-body" style="padding:12px;">
+        <div id="droneMap"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="section-title" style="font-size:11px;font-weight:800;color:var(--blue2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;"><i class="fa-solid fa-location-dot"></i> Waypoints</div>
+        <div id="noRoute">
+          <div style="font-size:32px;margin-bottom:8px;"><i class="fa-solid fa-helicopter"></i></div>
+          <div>Pilih jembatan dan generate route untuk melihat daftar waypoints</div>
+        </div>
+        <div class="table-wrap" id="wpTableWrap" style="display:none;">
+          <table class="wp-table" style="width:100%;">
+            <thead>
+              <tr><th>#</th><th>Latitude</th><th>Longitude</th><th>Altitudo (m)</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="wpTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <div class="card-body" style="padding:12px;">
+        <div class="section-title" style="font-size:11px;font-weight:800;color:var(--blue2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;padding:0 4px;"><i class="fa-solid fa-cube"></i> Preview 3D - Simulasi Terbang Drone</div>
+        <div id="drone3dWrap" style="position:relative;">
+          <canvas id="drone3dCanvas" style="width:100%;height:360px;border-radius:10px;display:block;background:#0a1628;"></canvas>
+          <div id="drone3dLabel" style="position:absolute;top:10px;left:14px;font-size:11px;font-weight:600;color:#93c5fd;background:rgba(7,24,47,.85);backdrop-filter:blur(6px);padding:5px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.1);">Pilih jembatan untuk melihat simulasi terbang drone</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';document.head.appendChild(s);"></script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+</script>
+<script>
+let map = null;
+let waypointMarkers = [];
+let routeLine = null;
+let bridgeRect = null;
+
+function initMap(lat, lng) {
+  if (typeof L === 'undefined') return;
+  if (map) {
+    map.setView([lat, lng], 16);
+    return;
+  }
+  map = L.map('droneMap', { zoomControl: true }).setView([lat, lng], 16);
+  const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri World Imagery', maxZoom: 19
+  });
+  const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors', maxZoom: 19
+  });
+  const voyager = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 19, subdomains: 'abcd'
+  });
+  sat.addTo(map);
+  L.control.layers({ 'Satelit (Esri)': sat, 'Peta Jalan (Carto)': voyager, 'OpenStreetMap': osm }).addTo(map);
+  setTimeout(() => map && map.invalidateSize(), 250);
+}
+
+function clearLayers() {
+  waypointMarkers.forEach(m => map.removeLayer(m));
+  waypointMarkers = [];
+  if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
+  if (bridgeRect) { map.removeLayer(bridgeRect); bridgeRect = null; }
+}
+
+function makeIcon(color, label) {
+  return L.divIcon({
+    className: '',
+    html: `<div style="background:${color};color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;border:2px solid #fff;box-shadow:0 1px 4px #0006;">${label}</div>`,
+    iconSize: [22, 22], iconAnchor: [11, 11]
+  });
+}
+
+async function generateRoute() {
+  const jidEl = document.getElementById('droneJid');
+  const jid = jidEl.value;
+  if (!jid) { showToast('Pilih jembatan terlebih dahulu', 'warn'); return; }
+
+  const opt = jidEl.selectedOptions[0];
+  const lat  = parseFloat(opt.dataset.lat);
+  const lng  = parseFloat(opt.dataset.lng);
+  const panjang = parseFloat(opt.dataset.panjang) || 100;
+  const lebar   = parseFloat(opt.dataset.lebar) || 12;
+  const nama = opt.dataset.nama;
+
+  initMap(lat, lng);
+
+  const alt     = parseFloat(document.getElementById('pAlt').value);
+  const speed   = parseFloat(document.getElementById('pSpeed').value);
+  const overlap = parseFloat(document.getElementById('pOverlap').value) / 100;
+  const fov     = parseFloat(document.getElementById('pFov').value);
+
+  try {
+    const res = await fetch('/api/drone-route/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jid, altitude: alt, speed, overlap, fov })
+    });
+    const data = await res.json();
+    if (!data.waypoints) { showToast(data.error || 'Gagal generate route', 'error'); return; }
+
+    clearLayers();
+
+    // Bridge footprint (approximate from panjang/lebar)
+    const degM = 1/111320;
+    const dLat = panjang/2 * degM;
+    const dLng = lebar/2 * degM / Math.cos(lat * Math.PI/180);
+    const bounds = [[lat-dLat, lng-dLng],[lat+dLat, lng+dLng]];
+    bridgeRect = L.rectangle(bounds, { color:'#f59e0b', weight:2, fillColor:'#fbbf24', fillOpacity:0.15, dashArray:'4,4' })
+      .addTo(map).bindTooltip(nama, {permanent:false});
+
+    const wps = data.waypoints;
+    const latlngs = wps.map(w=>[w.lat, w.lng]);
+
+    // Route polyline
+    routeLine = L.polyline(latlngs, { color:'#3b82f6', weight:2, opacity:0.7, dashArray:'6,4' }).addTo(map);
+
+    // Markers
+    wps.forEach((wp, i) => {
+      const isStart = i===0;
+      const isEnd   = i===wps.length-1;
+      const color   = isStart ? '#3b82f6' : isEnd ? '#ef4444' : '#22c55e';
+      const label   = isStart ? 'S' : isEnd ? 'E' : (i+1).toString();
+      const m = L.marker([wp.lat, wp.lng], { icon: makeIcon(color, label) })
+        .addTo(map)
+        .bindPopup(`<b>WP ${i+1}</b><br>Alt: ${wp.alt}m<br>${wp.lat.toFixed(6)}, ${wp.lng.toFixed(6)}`);
+      waypointMarkers.push(m);
+    });
+
+    map.fitBounds(L.latLngBounds(latlngs).pad(0.2));
+
+    // Stats
+    const s = data.stats;
+    document.getElementById('statDist').textContent  = Math.round(s.total_dist);
+    document.getElementById('statTime').textContent  = (s.flight_time/60).toFixed(1);
+    document.getElementById('statStrips').textContent = s.strips;
+    document.getElementById('statArea').textContent  = Math.round(s.area);
+    document.getElementById('statGsd').textContent   = s.gsd.toFixed(2) + ' cm/px';
+    document.getElementById('droneStats').style.display = 'block';
+
+    // Waypoint table
+    document.getElementById('noRoute').style.display = 'none';
+    document.getElementById('wpTableWrap').style.display = 'block';
+    document.getElementById('wpTbody').innerHTML = wps.map((wp,i)=>`
+      <tr>
+        <td><span class="wp-seq">${i+1}</span></td>
+        <td style="font-family:monospace;">${wp.lat.toFixed(7)}</td>
+        <td style="font-family:monospace;">${wp.lng.toFixed(7)}</td>
+        <td>${wp.alt}</td>
+        <td>
+          <button onclick="flyTo(${wp.lat},${wp.lng})" style="background:none;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:11px;cursor:pointer;"><i class="fa-solid fa-location-dot"></i> Lihat</button>
+        </td>
+      </tr>`).join('');
+
+    showToast(`Route berhasil digenerate: ${wps.length} waypoints`, 'success');
+
+    if (window.Drone3D) window.Drone3D.update(nama, panjang, lebar);
+
+  } catch(e) {
+    showToast('Error: ' + e.message, 'error');
+  }
+}
+
+function flyTo(lat, lng) {
+  if (map) map.setView([lat, lng], 19);
+}
+
+// Auto-init map on page load with default center
+document.addEventListener('DOMContentLoaded', () => {
+  initMap(-6.2, 106.8);
+});
+
+// Update map when bridge changes (preview bridge location)
+document.getElementById('droneJid').addEventListener('change', function() {
+  const opt = this.selectedOptions[0];
+  if (!opt || !opt.value) return;
+  const lat = parseFloat(opt.dataset.lat);
+  const lng  = parseFloat(opt.dataset.lng);
+  if (map) map.setView([lat, lng], 15);
+  if (window.Drone3D) {
+    window.Drone3D.update(opt.dataset.nama, parseFloat(opt.dataset.panjang), parseFloat(opt.dataset.lebar));
+  }
+});
+</script>
+
+<!-- Preview 3D - bridge generik + drone terbang, dipakai sebagai gambaran visual jalur inspeksi -->
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+let scene, camera, renderer, controls, canvas;
+let bridgeGroup = null;
+let droneGroup = null;
+let droneRotors = [];
+let droneBeacon = null;
+let animId = null;
+let droneRange = 24, droneHeight = 9;
+let orbitRadiusZ = 7, orbitYCenter = 9, orbitRadiusY = 6.5;
+
+function makeMat(color, roughness=0.8, metalness=0) {
+  return new THREE.MeshStandardMaterial({ color: new THREE.Color(color), roughness, metalness });
+}
+
+function buildGenericBridge(panjang, lebar) {
+  if (bridgeGroup) { scene.remove(bridgeGroup); }
+  bridgeGroup = new THREE.Group();
+
+  const worldLen   = Math.min(80, Math.max(30, (panjang || 100) * 0.4));
+  const worldWidth = Math.min(16, Math.max(6, (lebar || 9) * 0.7));
+  const deckY = 3.2;
+
+  // Deck
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(worldLen, 0.4, worldWidth), makeMat(0xCFD8DC, 0.8));
+  deck.position.set(0, deckY, 0);
+  bridgeGroup.add(deck);
+
+  // Piers (start, mid, end)
+  const pierH = deckY;
+  [-worldLen/2 + 1.5, 0, worldLen/2 - 1.5].forEach(px => {
+    const pier = new THREE.Mesh(new THREE.BoxGeometry(1.6, pierH, worldWidth*0.6), makeMat(0x90A4AE, 0.75));
+    pier.position.set(px, pierH/2, 0);
+    bridgeGroup.add(pier);
+  });
+
+  // Railings
+  [-worldWidth/2 + 0.3, worldWidth/2 - 0.3].forEach(pz => {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(worldLen, 0.08, 0.08), makeMat(0x546E7A, 0.4, 0.5));
+    rail.position.set(0, deckY + 0.55, pz);
+    bridgeGroup.add(rail);
+  });
+
+  // Ground + river
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(160, 90), new THREE.MeshStandardMaterial({color:0x1a2b1a, roughness:0.95}));
+  ground.rotation.x = -Math.PI/2;
+  bridgeGroup.add(ground);
+  const river = new THREE.Mesh(new THREE.PlaneGeometry(160, 16), new THREE.MeshStandardMaterial({color:0x0d2d40, roughness:0.1, metalness:0.3, opacity:0.85, transparent:true}));
+  river.rotation.x = -Math.PI/2;
+  river.position.y = 0.01;
+  bridgeGroup.add(river);
+
+  scene.add(bridgeGroup);
+
+  droneRange  = worldLen/2 + 4;
+  droneHeight = deckY + 6.5;
+  orbitRadiusZ = worldWidth/2 + 2.5;
+  orbitYCenter = deckY + 3;
+  orbitRadiusY = deckY + 3;
+}
+
+function createDrone() {
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(new THREE.BoxGeometry(0.5,0.18,0.5), makeMat(0xf5f5f5,0.35,0.1)));
+
+  const armGeo = new THREE.BoxGeometry(1.1,0.05,0.07);
+  const armMat = makeMat(0xe8eaed,0.35,0.15);
+  [45,-45].forEach(deg => {
+    const arm = new THREE.Mesh(armGeo, armMat);
+    arm.rotation.y = THREE.MathUtils.degToRad(deg);
+    g.add(arm);
+  });
+
+  const rotorMat = new THREE.MeshStandardMaterial({color:0x0f172a, roughness:0.3, metalness:0.6, transparent:true, opacity:0.55});
+  const rotorGeo = new THREE.CylinderGeometry(0.26,0.26,0.02,16);
+  [[0.5,0.5],[-0.5,0.5],[0.5,-0.5],[-0.5,-0.5]].forEach(([x,z]) => {
+    const rotor = new THREE.Mesh(rotorGeo, rotorMat);
+    rotor.position.set(x, 0.1, z);
+    g.add(rotor);
+    droneRotors.push(rotor);
+  });
+
+  const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.04,6,6),
+    new THREE.MeshStandardMaterial({color:0xff2d2d, emissive:0xff2d2d, emissiveIntensity:1}));
+  beacon.position.set(0,0.12,0);
+  g.add(beacon);
+  droneBeacon = beacon;
+
+  return g;
+}
+
+function updateDroneMotion(t) {
+  if (!droneGroup) return;
+  const x = Math.sin(t * 0.14) * droneRange;
+  const dir = Math.cos(t * 0.14);
+
+  // Lintasan memutar mengelilingi penampang jembatan: bawah → atas → bawah
+  const phi = t * 0.6;
+  const z = Math.sin(phi) * orbitRadiusZ;
+  const y = orbitYCenter - Math.cos(phi) * orbitRadiusY;
+
+  droneGroup.position.set(x, y, z);
+  droneGroup.rotation.y = dir >= 0 ? Math.PI/2 : -Math.PI/2;
+  droneGroup.rotation.z = Math.sin(phi) * -0.35;
+  droneGroup.rotation.x = Math.cos(phi) * 0.22;
+  droneRotors.forEach(r => { r.rotation.y += 1.1; });
+  if (droneBeacon) droneBeacon.material.emissiveIntensity = 0.4 + Math.sin(t * 6) * 0.6;
+}
+
+function onResize() {
+  if (!canvas || !camera || !renderer) return;
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  camera.aspect = W / H;
+  camera.updateProjectionMatrix();
+  renderer.setSize(W, H);
+}
+
+function initDrone3D() {
+  canvas = document.getElementById('drone3dCanvas');
+  if (!canvas) return;
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0a1628);
+  scene.fog = new THREE.Fog(0x0a1628, 60, 160);
+
+  scene.add(new THREE.AmbientLight(0x334466, 0.7));
+  scene.add(new THREE.HemisphereLight(0x8ab4cc, 0x1a2b1a, 0.7));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.3);
+  sun.position.set(20, 40, 25);
+  scene.add(sun);
+
+  const W = canvas.clientWidth || 600, H = canvas.clientHeight || 360;
+  camera = new THREE.PerspectiveCamera(50, W/H, 0.1, 400);
+  camera.position.set(38, 22, 38);
+  camera.lookAt(0, 4, 0);
+
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(window.devicePixelRatio);
+  renderer.setSize(W, H);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.minDistance = 12;
+  controls.maxDistance = 100;
+  controls.maxPolarAngle = Math.PI / 2.1;
+  controls.target.set(0, 4, 0);
+
+  buildGenericBridge(100, 9);
+  droneGroup = createDrone();
+  scene.add(droneGroup);
+
+  window.addEventListener('resize', onResize);
+
+  function animate() {
+    animId = requestAnimationFrame(animate);
+    controls.update();
+    updateDroneMotion(performance.now() / 1000);
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
+function update(nama, panjang, lebar) {
+  if (!scene) return;
+  buildGenericBridge(panjang, lebar);
+  const label = document.getElementById('drone3dLabel');
+  if (label && nama) label.textContent = `${nama} - simulasi jalur terbang drone`;
+}
+
+document.addEventListener('DOMContentLoaded', initDrone3D);
+window.Drone3D = { update };
+</script>
+{% endblock %}

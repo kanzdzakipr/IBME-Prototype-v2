@@ -1,0 +1,438 @@
+{% extends 'base.html' %}
+{% block title %}Settings{% endblock %}
+{% block page_title %}Settings{% endblock %}
+{% block page_sub %}Manajemen akun, pengguna, dan konfigurasi sistem{% endblock %}
+
+{% block head %}
+<style>
+  .settings-wrap { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: start; }
+  .settings-wrap > * { min-width: 0; }
+  .settings-nav { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; position: sticky; top: 24px; }
+  .settings-nav-item { display: flex; align-items: center; gap: 10px; padding: 11px 16px; font-size: 13px; font-weight: 500; color: var(--text2); cursor: pointer; border-left: 3px solid transparent; transition: .15s; }
+  .settings-nav-item:hover { background: var(--bg); color: var(--text); }
+  .settings-nav-item.active { background: rgba(37,99,235,.07); color: var(--blue); border-left-color: var(--blue); font-weight: 700; }
+  .settings-nav-item i { width: 16px; text-align: center; }
+  .settings-panel { display: none; flex-direction: column; gap: 20px; }
+  .settings-panel.active { display: flex; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; min-width: 0; max-width: 100%; }
+  .card-title { font-size: 14px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .form-row { margin-bottom: 14px; }
+  .form-label { font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 5px; display: block; }
+  .form-input { width: 100%; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 8px; font-size: 13px; font-family: inherit; color: var(--text); background: var(--bg); transition: .15s; }
+  .form-input:focus { outline: none; border-color: var(--blue); background: white; }
+  select.form-input { cursor: pointer; }
+  .btn { padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; font-family: inherit; transition: .15s; }
+  .btn-primary { background: var(--blue); color: white; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-danger { background: #dc2626; color: white; }
+  .btn-danger:hover { background: #b91c1c; }
+  .btn-ghost { background: var(--bg); color: var(--text2); border: 1.5px solid var(--line); }
+  .btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+  .btn-sm { padding: 5px 12px; font-size: 11px; }
+  .pw-strength { height: 4px; border-radius: 2px; margin-top: 6px; background: #e2e8f0; transition: .3s; }
+  .user-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .user-table th { text-align: left; padding: 8px 12px; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; border-bottom: 1.5px solid var(--line); }
+  .user-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .user-table tr:last-child td { border-bottom: none; }
+  .user-table tr:hover td { background: var(--bg); }
+  .role-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+  .role-admin     { background: rgba(37,99,235,.12); color: #2563eb; }
+  .role-inspector { background: rgba(5,150,105,.12); color: #059669; }
+  .role-viewer    { background: rgba(124,58,237,.12); color: #7c3aed; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .check-item:last-child { border-bottom: none; }
+  .check-icon { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+  .check-ok   { background: rgba(34,197,94,.15); color: #16a34a; }
+  .check-warn { background: rgba(245,158,11,.15); color: #d97706; }
+  .check-err  { background: rgba(239,68,68,.15);  color: #dc2626; }
+  .check-title { font-size: 13px; font-weight: 600; }
+  .check-desc  { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.5; }
+  .sys-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px,1fr)); gap: 12px; }
+  .sys-stat { background: var(--bg); border-radius: 10px; padding: 12px 14px; }
+  .sys-stat .val { font-size: 20px; font-weight: 800; }
+  .sys-stat .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 1000; align-items: center; justify-content: center; }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { background: white; border-radius: 16px; padding: 24px; width: 420px; max-width: 95vw; box-shadow: 0 20px 60px rgba(0,0,0,.15); }
+  .modal-title { font-size: 15px; font-weight: 700; margin-bottom: 16px; }
+  .modal-footer { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+  @media (max-width: 640px) {
+    .settings-wrap { grid-template-columns: 1fr; }
+    .settings-nav { position: static; display: flex; overflow-x: auto; border-radius: 10px; }
+    .settings-nav-item { flex-shrink: 0; border-left: none; border-bottom: 3px solid transparent; padding: 10px 14px; }
+    .settings-nav-item.active { border-bottom-color: var(--blue); border-left-color: transparent; }
+    .user-table { display: block; overflow-x: auto; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="settings-wrap">
+
+  <nav class="settings-nav">
+    <div class="settings-nav-item active" onclick="switchTab('profil',this)">
+      <i class="fa-solid fa-user"></i> Profil Saya
+    </div>
+    <div class="settings-nav-item" onclick="switchTab('password',this)">
+      <i class="fa-solid fa-key"></i> Password
+    </div>
+    <div class="settings-nav-item" onclick="switchTab('pengguna',this)">
+      <i class="fa-solid fa-users"></i> Pengguna
+    </div>
+    <div class="settings-nav-item" onclick="switchTab('sistem',this)">
+      <i class="fa-solid fa-server"></i> Sistem
+    </div>
+  </nav>
+
+  <div>
+
+    <!-- PROFIL -->
+    <div id="tab-profil" class="settings-panel active">
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-user" style="color:var(--blue);"></i> Profil Akun</div>
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--line);">
+          <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#0ea5e9);display:grid;place-items:center;font-size:22px;font-weight:800;color:white;flex-shrink:0;">
+            {{ user.nama[0]|upper if user.nama else 'A' }}
+          </div>
+          <div>
+            <div style="font-size:16px;font-weight:700;">{{ user.nama }}</div>
+            <div style="font-size:12px;color:var(--muted);">@{{ user.username }}</div>
+            <span class="role-badge role-{{ user.role }}" style="margin-top:6px;display:inline-flex;">
+              {% if user.role == 'admin' %}<i class="fa-solid fa-shield"></i> Admin
+              {% elif user.role == 'inspector' %}<i class="fa-solid fa-clipboard-check"></i> Inspector
+              {% else %}<i class="fa-solid fa-eye"></i> Viewer{% endif %}
+            </span>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Nama Lengkap</label>
+          <input id="inputNama" class="form-input" value="{{ user.nama }}" placeholder="Nama lengkap">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Username</label>
+          <input class="form-input" value="{{ user.username }}" disabled style="opacity:.6;cursor:not-allowed;">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Bergabung Sejak</label>
+          <input class="form-input" value="{{ user.created_at[:10] if user.created_at else '-' }}" disabled style="opacity:.6;cursor:not-allowed;">
+        </div>
+        <button class="btn btn-primary" onclick="saveProfile()">Simpan Perubahan</button>
+      </div>
+    </div>
+
+    <!-- PASSWORD -->
+    <div id="tab-password" class="settings-panel">
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-key" style="color:var(--blue);"></i> Ganti Password</div>
+        {% if sys_info.default_pw %}
+        <div style="background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.2);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:#dc2626;">
+          <i class="fa-solid fa-triangle-exclamation"></i> Masih menggunakan password default <strong>admin123</strong>. Segera ganti!
+        </div>
+        {% endif %}
+        <div class="form-row">
+          <label class="form-label">Password Saat Ini</label>
+          <input id="pwCurrent" type="password" class="form-input" placeholder="••••••••">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Password Baru</label>
+          <input id="pwNew" type="password" class="form-input" placeholder="Min. 8 karakter" oninput="checkStrength(this.value)">
+          <div id="pwStrengthBar" class="pw-strength" style="width:0;"></div>
+          <div id="pwStrengthLabel" style="font-size:11px;color:var(--muted);margin-top:4px;"></div>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Konfirmasi Password Baru</label>
+          <input id="pwConfirm" type="password" class="form-input" placeholder="Ulangi password baru">
+        </div>
+        <button class="btn btn-primary" onclick="changePassword()">Ubah Password</button>
+      </div>
+    </div>
+
+    <!-- PENGGUNA -->
+    <div id="tab-pengguna" class="settings-panel">
+      <div class="card">
+        <div class="card-title" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span><i class="fa-solid fa-users" style="color:var(--blue);"></i> Manajemen Pengguna</span>
+          <button class="btn btn-primary btn-sm" onclick="openAddUser()"><i class="fa-solid fa-plus"></i> Tambah User</button>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding:10px 12px;background:var(--bg);border-radius:8px;font-size:11px;align-items:center;">
+          <span style="color:var(--muted);font-weight:600;">Role:</span>
+          <span class="role-badge role-admin"><i class="fa-solid fa-shield"></i> Admin - Akses penuh + kelola user</span>
+          <span class="role-badge role-inspector"><i class="fa-solid fa-clipboard-check"></i> Inspector - Input inspeksi + view semua</span>
+          <span class="role-badge role-viewer"><i class="fa-solid fa-eye"></i> Viewer - Hanya lihat</span>
+        </div>
+
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;">
+        <table class="user-table">
+          <thead>
+            <tr>
+              <th>Nama / Username</th>
+              <th>Role</th>
+              <th>Bergabung</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for u in users %}
+            <tr id="user-row-{{ u.id }}">
+              <td>
+                <div style="font-weight:600;">{{ u.nama }}</div>
+                <div style="font-size:11px;color:var(--muted);">@{{ u.username }}</div>
+              </td>
+              <td>
+                <span class="role-badge role-{{ u.role }}">
+                  {% if u.role == 'admin' %}<i class="fa-solid fa-shield"></i> Admin
+                  {% elif u.role == 'inspector' %}<i class="fa-solid fa-clipboard-check"></i> Inspector
+                  {% else %}<i class="fa-solid fa-eye"></i> Viewer{% endif %}
+                </span>
+              </td>
+              <td style="color:var(--muted);font-size:11px;white-space:nowrap;">{{ u.created_at[:10] if u.created_at else '-' }}</td>
+              <td>
+                <div style="display:flex;gap:5px;justify-content:flex-end;white-space:nowrap;">
+                  <button class="btn btn-ghost btn-sm" onclick="openEditUser({{ u.id }}, '{{ u.nama|e }}', '{{ u.role }}')">Edit</button>
+                  <button class="btn btn-ghost btn-sm" onclick="openResetPw({{ u.id }}, '{{ u.username }}')">Reset PW</button>
+                  {% if u.id != user.id %}
+                  <button class="btn btn-danger btn-sm" onclick="deleteUser({{ u.id }}, '{{ u.username }}')">Hapus</button>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SISTEM -->
+    <div id="tab-sistem" class="settings-panel">
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-shield-check" style="color:var(--blue);"></i> Production Checklist</div>
+
+        {% macro check_row(ok, warn, title, desc_ok, desc_fail) %}
+        <div class="check-item">
+          <div class="check-icon {{ 'check-ok' if ok else ('check-warn' if warn else 'check-err') }}">
+            <i class="fa-solid {{ 'fa-check' if ok else ('fa-circle-info' if warn else 'fa-xmark') }}"></i>
+          </div>
+          <div>
+            <div class="check-title">{{ title }}</div>
+            <div class="check-desc">{{ desc_ok if ok else desc_fail }}</div>
+          </div>
+        </div>
+        {% endmacro %}
+
+        {{ check_row(sys_info.secret_key_set, false,
+          'SECRET_KEY',
+          'Sudah diset via environment variable - aman.',
+          'Belum diset! Tambahkan SECRET_KEY=<random_string> ke file .env') }}
+
+        {{ check_row(not sys_info.debug_mode, true,
+          'Debug Mode',
+          'Debug OFF - siap production.',
+          'Debug ON - set FLASK_DEBUG=0 saat deploy ke server') }}
+
+        {{ check_row(not sys_info.default_pw, false,
+          'Password Admin Default',
+          'Password sudah diubah dari default.',
+          'Masih pakai admin123! Ganti sekarang di tab Password') }}
+
+        {{ check_row(sys_info.forge_ready, true,
+          'Autodesk Forge Credentials',
+          'FORGE_CLIENT_ID + SECRET sudah diset - auto-token aktif.',
+          'Belum diset - BIM viewer pakai mode token manual (wajar untuk demo)') }}
+
+        <div class="check-item">
+          <div class="check-icon check-ok"><i class="fa-solid fa-check"></i></div>
+          <div>
+            <div class="check-title">Peta Koridor Interaktif (Gratis Tanpa API Key)</div>
+            <div class="check-desc">Aktif via Leaflet.js dengan 4 pilihan basemap gratis (Carto Voyager, OpenStreetMap, Esri World Imagery Satelit, dan Mode Gelap) + auto-failover & skema koridor offline. Tidak membutuhkan Google Maps / Mapbox API Key.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-icon check-warn"><i class="fa-solid fa-circle-info"></i></div>
+          <div>
+            <div class="check-title">Nginx + SSL/TLS</div>
+            <div class="check-desc">Diperlukan saat deploy ke VPS publik. Nginx sebagai reverse proxy + Certbot untuk HTTPS otomatis.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-icon check-warn"><i class="fa-solid fa-circle-info"></i></div>
+          <div>
+            <div class="check-title">Backup Database Otomatis</div>
+            <div class="check-desc">Setup cron job untuk backup <code>data/bridge.db</code> + <code>static/uploads/</code> secara berkala.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-server" style="color:var(--blue);"></i> Informasi Sistem</div>
+        <div class="sys-grid">
+          <div class="sys-stat"><div class="val">{{ sys_info.python_version }}</div><div class="lbl">Python</div></div>
+          <div class="sys-stat"><div class="val">{{ sys_info.db_size_kb }} KB</div><div class="lbl">Database</div></div>
+          <div class="sys-stat"><div class="val">{{ sys_info.upload_count }}</div><div class="lbl">Foto Upload</div></div>
+          <div class="sys-stat"><div class="val">{{ users|length }}</div><div class="lbl">Total User</div></div>
+        </div>
+        <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line);">
+          <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:8px;">Perintah Deploy Production</div>
+          <div style="background:#0f172a;border-radius:8px;padding:12px 14px;font-family:monospace;font-size:11px;color:#94a3b8;line-height:2;">
+            <span style="color:#4d7aaa;"># 1. Setup environment</span><br>
+            cp .env.example .env &amp;&amp; nano .env<br>
+            <span style="color:#4d7aaa;"># 2. Install dependencies</span><br>
+            pip install -r requirements.txt<br>
+            <span style="color:#4d7aaa;"># 3. Jalankan dengan Gunicorn</span><br>
+            <span style="color:#60a5fa;">gunicorn -w 4 -b 0.0.0.0:5000 app:app</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal: Add User -->
+<div class="modal-backdrop" id="modalAdd">
+  <div class="modal-box">
+    <div class="modal-title"><i class="fa-solid fa-user-plus" style="color:var(--blue);"></i> Tambah Pengguna Baru</div>
+    <div class="form-row">
+      <label class="form-label">Username *</label>
+      <input id="addUsername" class="form-input" placeholder="huruf kecil, tanpa spasi">
+    </div>
+    <div class="form-row">
+      <label class="form-label">Nama Lengkap *</label>
+      <input id="addNama" class="form-input" placeholder="Nama lengkap">
+    </div>
+    <div class="form-row">
+      <label class="form-label">Role *</label>
+      <select id="addRole" class="form-input">
+        <option value="viewer">Viewer - Hanya lihat</option>
+        <option value="inspector">Inspector - Input inspeksi + view</option>
+        <option value="admin">Admin - Akses penuh</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label class="form-label">Password Awal * (min. 8 karakter)</label>
+      <input id="addPassword" type="password" class="form-input" placeholder="••••••••">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modalAdd')">Batal</button>
+      <button class="btn btn-primary" onclick="createUser()">Tambah User</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Edit User -->
+<div class="modal-backdrop" id="modalEdit">
+  <div class="modal-box">
+    <div class="modal-title"><i class="fa-solid fa-user-pen" style="color:var(--blue);"></i> Edit Pengguna</div>
+    <input type="hidden" id="editUid">
+    <div class="form-row">
+      <label class="form-label">Nama Lengkap</label>
+      <input id="editNama" class="form-input">
+    </div>
+    <div class="form-row">
+      <label class="form-label">Role</label>
+      <select id="editRole" class="form-input">
+        <option value="viewer">Viewer - Hanya lihat</option>
+        <option value="inspector">Inspector - Input inspeksi + view</option>
+        <option value="admin">Admin - Akses penuh</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modalEdit')">Batal</button>
+      <button class="btn btn-primary" onclick="saveEdit()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Reset Password -->
+<div class="modal-backdrop" id="modalResetPw">
+  <div class="modal-box">
+    <div class="modal-title"><i class="fa-solid fa-key" style="color:var(--blue);"></i> Reset Password User</div>
+    <div id="resetPwLabel" style="font-size:13px;color:var(--muted);margin-bottom:12px;"></div>
+    <input type="hidden" id="resetUid">
+    <div class="form-row">
+      <label class="form-label">Password Baru (min. 8 karakter)</label>
+      <input id="resetPwInput" type="password" class="form-input" placeholder="••••••••">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modalResetPw')">Batal</button>
+      <button class="btn btn-primary" onclick="doResetPw()">Reset Password</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchTab(id, el) {
+  document.querySelectorAll('.settings-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.settings-nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  el.classList.add('active');
+}
+function toast(msg, type='success') {
+  const bg = {success:'#16a34a', error:'#dc2626', warn:'#d97706'}[type] || '#16a34a';
+  const t = document.createElement('div');
+  t.style.cssText = `position:fixed;top:20px;right:20px;z-index:9999;background:${bg};color:white;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:0 4px 20px rgba(0,0,0,.2);`;
+  t.textContent = msg; document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+async function saveProfile() {
+  const nama = document.getElementById('inputNama').value.trim();
+  if (!nama) { toast('Nama tidak boleh kosong', 'error'); return; }
+  const r = await fetch('/api/settings/update-profile', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nama})});
+  const d = await r.json();
+  d.success ? toast('Profil berhasil disimpan') : toast(d.error||'Gagal','error');
+}
+function checkStrength(pw) {
+  let s = 0;
+  if (pw.length>=8) s++; if (/[A-Z]/.test(pw)) s++; if (/[0-9]/.test(pw)) s++; if (/[^A-Za-z0-9]/.test(pw)) s++;
+  const cfg = [{w:'25%',bg:'#ef4444',txt:'Lemah'},{w:'50%',bg:'#f59e0b',txt:'Sedang'},{w:'75%',bg:'#3b82f6',txt:'Kuat'},{w:'100%',bg:'#16a34a',txt:'Sangat Kuat'}][Math.max(s-1,0)];
+  const bar = document.getElementById('pwStrengthBar');
+  bar.style.width = pw ? cfg.w : '0'; bar.style.background = cfg.bg;
+  const lbl = document.getElementById('pwStrengthLabel');
+  lbl.textContent = pw ? cfg.txt : ''; lbl.style.color = cfg.bg;
+}
+async function changePassword() {
+  const body = {current_password:document.getElementById('pwCurrent').value, new_password:document.getElementById('pwNew').value, confirm_password:document.getElementById('pwConfirm').value};
+  const r = await fetch('/api/settings/change-password', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const d = await r.json();
+  if (d.success) { toast('Password berhasil diubah'); ['pwCurrent','pwNew','pwConfirm'].forEach(id=>document.getElementById(id).value=''); document.getElementById('pwStrengthBar').style.width='0'; }
+  else toast(d.error||'Gagal','error');
+}
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-backdrop').forEach(m => m.addEventListener('click', e => { if(e.target===m) m.classList.remove('open'); }));
+function openAddUser() { ['addUsername','addNama','addPassword'].forEach(id=>document.getElementById(id).value=''); document.getElementById('addRole').value='viewer'; openModal('modalAdd'); }
+async function createUser() {
+  const body = {username:document.getElementById('addUsername').value.trim(), nama:document.getElementById('addNama').value.trim(), role:document.getElementById('addRole').value, password:document.getElementById('addPassword').value};
+  const r = await fetch('/api/settings/users', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const d = await r.json();
+  if (d.success) { toast('User berhasil ditambahkan'); closeModal('modalAdd'); setTimeout(()=>location.reload(),800); }
+  else toast(d.error||'Gagal','error');
+}
+function openEditUser(uid, nama, role) { document.getElementById('editUid').value=uid; document.getElementById('editNama').value=nama; document.getElementById('editRole').value=role; openModal('modalEdit'); }
+async function saveEdit() {
+  const uid = document.getElementById('editUid').value;
+  const body = {nama:document.getElementById('editNama').value.trim(), role:document.getElementById('editRole').value};
+  const r = await fetch(`/api/settings/users/${uid}`, {method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const d = await r.json();
+  if (d.success) { toast('User diperbarui'); closeModal('modalEdit'); setTimeout(()=>location.reload(),800); }
+  else toast(d.error||'Gagal','error');
+}
+function openResetPw(uid, username) { document.getElementById('resetUid').value=uid; document.getElementById('resetPwLabel').textContent=`Reset password untuk @${username}`; document.getElementById('resetPwInput').value=''; openModal('modalResetPw'); }
+async function doResetPw() {
+  const uid = document.getElementById('resetUid').value;
+  const r = await fetch(`/api/settings/users/${uid}/reset-password`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('resetPwInput').value})});
+  const d = await r.json();
+  d.success ? (toast('Password direset'),closeModal('modalResetPw')) : toast(d.error||'Gagal','error');
+}
+async function deleteUser(uid, username) {
+  if (!confirm(`Hapus user "@${username}"? Tidak bisa dibatalkan.`)) return;
+  const r = await fetch(`/api/settings/users/${uid}`, {method:'DELETE'});
+  const d = await r.json();
+  if (d.success) { toast('User dihapus'); document.getElementById(`user-row-${uid}`)?.remove(); }
+  else toast(d.error||'Gagal','error');
+}
+</script>
+{% endblock %}

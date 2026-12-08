@@ -1,0 +1,5027 @@
+[
+  {
+    "id": "BUJT-A01",
+    "nomor_aset": "AST-ALP-001",
+    "nama": "Jembatan Overpass Sektor Tengah KM 25+428",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 25+400",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 25+400",
+    "lat": -6.29039,
+    "lng": 107.10922,
+    "panjang": 81.5,
+    "lebar": 14.7,
+    "tahun_bangun": 2005,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-09",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A02",
+    "nomor_aset": "AST-ALP-002",
+    "nama": "Jembatan Jalan Lokal Sektor-C KM 35+300",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Local Road",
+    "sta_km": "KM 35+300",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 35+300",
+    "lat": -6.31549,
+    "lng": 107.17367,
+    "panjang": 40.1,
+    "lebar": 12.4,
+    "tahun_bangun": 2008,
+    "tipe": "Beton Bertulang (T-Beam)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-02",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A03",
+    "nomor_aset": "AST-ALP-003",
+    "nama": "Jembatan Jalan Lokal Sektor Timur KM 63+781",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Local Road",
+    "sta_km": "KM 63+780",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 63+780",
+    "lat": -6.41414,
+    "lng": 107.37176,
+    "panjang": 50.1,
+    "lebar": 12.2,
+    "tahun_bangun": 2012,
+    "tipe": "Beton Bertulang (T-Beam)",
+    "kondisi_global": "Buruk",
+    "nilai_kondisi": 3,
+    "tanggal_inspeksi": "2025-07-18",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": true,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A04",
+    "nomor_aset": "AST-ALP-004",
+    "nama": "Jembatan Overpass Sektor Tengah KM 28+077",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 28+000",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 28+000",
+    "lat": -6.29637,
+    "lng": 107.12593,
+    "panjang": 73.0,
+    "lebar": 14.5,
+    "tahun_bangun": 2005,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-01",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A05",
+    "nomor_aset": "AST-ALP-005",
+    "nama": "JPO Koridor Tengah KM 26+121",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "JPO",
+    "sta_km": "KM 26+100",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 26+100",
+    "lat": -6.29067,
+    "lng": 107.11383,
+    "panjang": 52.7,
+    "lebar": 3.7,
+    "tahun_bangun": 2012,
+    "tipe": "Rangka Baja & Beton Komposit",
+    "kondisi_global": "Buruk",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-03",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": true,
+    "penanganan_darurat": true,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A06",
+    "nomor_aset": "AST-ALP-006",
+    "nama": "Jembatan Jalan Lokal Sektor-C KM 32+550",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Local Road",
+    "sta_km": "KM 32+550",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 32+550",
+    "lat": -6.30951,
+    "lng": 107.15551,
+    "panjang": 40.1,
+    "lebar": 10.0,
+    "tahun_bangun": 2005,
+    "tipe": "Beton Bertulang (T-Beam)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-06-30",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A07",
+    "nomor_aset": "AST-ALP-007",
+    "nama": "Jembatan Jalan Lokal Sektor-D KM 55+215",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Local Road",
+    "sta_km": "KM 55+200",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 55+200",
+    "lat": -6.38742,
+    "lng": 107.30971,
+    "panjang": 51.7,
+    "lebar": 11.6,
+    "tahun_bangun": 2008,
+    "tipe": "Beton Bertulang (T-Beam)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-06-24",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A08",
+    "nomor_aset": "AST-ALP-008",
+    "nama": "Jembatan Overpass Sektor Barat KM 17+020",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 17+000",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 17+000",
+    "lat": -6.2757,
+    "lng": 107.05149,
+    "panjang": 65.8,
+    "lebar": 16.6,
+    "tahun_bangun": 2001,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-11",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A09",
+    "nomor_aset": "AST-ALP-009",
+    "nama": "Jembatan Kawasan Industri-A KM 31+776",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 31+780",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 31+780",
+    "lat": -6.30728,
+    "lng": 107.1513,
+    "panjang": 68.7,
+    "lebar": 16.7,
+    "tahun_bangun": 2008,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-21",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A10",
+    "nomor_aset": "AST-ALP-010",
+    "nama": "Jembatan Sungai Sektor Tengah (Jalur A) KM 28+597",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Sungai / Kanal",
+    "sta_km": "KM 28+600",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 28+600",
+    "lat": -6.29764,
+    "lng": 107.12937,
+    "panjang": 115.6,
+    "lebar": 21.1,
+    "tahun_bangun": 1992,
+    "tipe": "Beton Prategang Bentang Sungai",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-08-01",
+    "pml_rutin": false,
+    "pml_khusus": true,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A11",
+    "nomor_aset": "AST-ALP-011",
+    "nama": "JPO Sektor Barat KM 17+630",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "JPO",
+    "sta_km": "KM 17+600",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 17+600",
+    "lat": -6.27641,
+    "lng": 107.05657,
+    "panjang": 58.6,
+    "lebar": 4.3,
+    "tahun_bangun": 2016,
+    "tipe": "Rangka Baja & Beton Komposit",
+    "kondisi_global": "Buruk",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-10",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": true,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A12",
+    "nomor_aset": "AST-ALP-012",
+    "nama": "Jembatan Overpass Sektor Tengah KM 21+578",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 21+550",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 21+550",
+    "lat": -6.2844,
+    "lng": 107.08251,
+    "panjang": 76.9,
+    "lebar": 13.8,
+    "tahun_bangun": 2012,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-10",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A13",
+    "nomor_aset": "AST-ALP-013",
+    "nama": "Jembatan Interchange Simpang-C KM 31+260",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Interchange",
+    "sta_km": "KM 31+260",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 31+260",
+    "lat": -6.30464,
+    "lng": 107.14789,
+    "panjang": 151.5,
+    "lebar": 20.5,
+    "tahun_bangun": 2019,
+    "tipe": "Box Girder Prategang",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-02",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A14",
+    "nomor_aset": "AST-ALP-014",
+    "nama": "Jembatan Jalan Desa Sektor-D KM 59+220",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Local Road",
+    "sta_km": "KM 59+220",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 59+220",
+    "lat": -6.39905,
+    "lng": 107.33746,
+    "panjang": 47.7,
+    "lebar": 10.7,
+    "tahun_bangun": 2012,
+    "tipe": "Beton Bertulang (T-Beam)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-18",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A15",
+    "nomor_aset": "AST-ALP-015",
+    "nama": "Jembatan Interchange Simpang-B KM 24+635",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Interchange",
+    "sta_km": "KM 24+650",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 24+650",
+    "lat": -6.28996,
+    "lng": 107.10392,
+    "panjang": 150.3,
+    "lebar": 19.9,
+    "tahun_bangun": 1996,
+    "tipe": "Box Girder Prategang",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-16",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A16",
+    "nomor_aset": "AST-ALP-016",
+    "nama": "Jembatan Jalan Lokal Sektor-D KM 58+357",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Local Road",
+    "sta_km": "KM 58+360",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 58+360",
+    "lat": -6.3976,
+    "lng": 107.33123,
+    "panjang": 55.5,
+    "lebar": 12.0,
+    "tahun_bangun": 2001,
+    "tipe": "Beton Bertulang (T-Beam)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-14",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A17",
+    "nomor_aset": "AST-ALP-017",
+    "nama": "Jembatan Kanal Bendung Timur KM 57+615",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Sungai / Kanal",
+    "sta_km": "KM 57+615",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 57+615",
+    "lat": -6.39407,
+    "lng": 107.3268,
+    "panjang": 103.2,
+    "lebar": 23.5,
+    "tahun_bangun": 1992,
+    "tipe": "Beton Prategang Bentang Sungai",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-14",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A18",
+    "nomor_aset": "AST-ALP-018",
+    "nama": "Jembatan Interchange Simpang-A2 KM 17+008",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Interchange",
+    "sta_km": "KM 17+000",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 17+000",
+    "lat": -6.27808,
+    "lng": 107.0514,
+    "panjang": 143.6,
+    "lebar": 17.6,
+    "tahun_bangun": 2005,
+    "tipe": "Box Girder Prategang",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-11",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A19",
+    "nomor_aset": "AST-ALP-019",
+    "nama": "Jembatan Jalan Lokal Sektor-D KM 56+195",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Local Road",
+    "sta_km": "KM 56+200",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 56+200",
+    "lat": -6.39068,
+    "lng": 107.31666,
+    "panjang": 56.7,
+    "lebar": 11.8,
+    "tahun_bangun": 2008,
+    "tipe": "Beton Bertulang (T-Beam)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-14",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A20",
+    "nomor_aset": "AST-ALP-020",
+    "nama": "Jembatan Jalan Lokal Sektor-D KM 56+120",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Local Road",
+    "sta_km": "KM 56+120",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 56+120",
+    "lat": -6.38924,
+    "lng": 107.31523,
+    "panjang": 62.2,
+    "lebar": 12.0,
+    "tahun_bangun": 2001,
+    "tipe": "Beton Bertulang (T-Beam)",
+    "kondisi_global": "Buruk",
+    "nilai_kondisi": 3,
+    "tanggal_inspeksi": "2025-07-18",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": true,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A21",
+    "nomor_aset": "AST-ALP-021",
+    "nama": "Jembatan Overpass Permukiman Timur KM 20+335",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 20+350",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 20+350",
+    "lat": -6.28246,
+    "lng": 107.075,
+    "panjang": 77.5,
+    "lebar": 14.9,
+    "tahun_bangun": 1992,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-10",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A22",
+    "nomor_aset": "AST-ALP-022",
+    "nama": "JPO Sektor Tengah KM 22+796",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "JPO",
+    "sta_km": "KM 22+800",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 22+800",
+    "lat": -6.28529,
+    "lng": 107.0907,
+    "panjang": 55.9,
+    "lebar": 4.7,
+    "tahun_bangun": 2016,
+    "tipe": "Rangka Baja & Beton Komposit",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-09",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A23",
+    "nomor_aset": "AST-ALP-023",
+    "nama": "Jembatan Overpass Akses Timur-A KM 16+351",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 16+350",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 16+350",
+    "lat": -6.27495,
+    "lng": 107.04778,
+    "panjang": 57.4,
+    "lebar": 16.0,
+    "tahun_bangun": 1992,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-16",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A24",
+    "nomor_aset": "AST-ALP-024",
+    "nama": "Jembatan Jalan Lokal Sektor Timur KM 61+760",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Local Road",
+    "sta_km": "KM 61+760",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 61+760",
+    "lat": -6.4088,
+    "lng": 107.35596,
+    "panjang": 60.7,
+    "lebar": 9.4,
+    "tahun_bangun": 2012,
+    "tipe": "Beton Bertulang (T-Beam)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-18",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A25",
+    "nomor_aset": "AST-ALP-025",
+    "nama": "Jembatan Overpass Sektor Barat KM 18+367",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 18+350",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 18+350",
+    "lat": -6.27853,
+    "lng": 107.06161,
+    "panjang": 75.5,
+    "lebar": 15.9,
+    "tahun_bangun": 2012,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Buruk",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-10",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": true,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A26",
+    "nomor_aset": "AST-ALP-026",
+    "nama": "JPO Koridor Tengah KM 27+200",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "JPO",
+    "sta_km": "KM 27+200",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 27+200",
+    "lat": -6.2931,
+    "lng": 107.12011,
+    "panjang": 67.1,
+    "lebar": 2.8,
+    "tahun_bangun": 2016,
+    "tipe": "Rangka Baja & Beton Komposit",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-03",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A27",
+    "nomor_aset": "AST-ALP-027",
+    "nama": "Jembatan Overpass Sektor Barat KM 13+890",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 13+890",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 13+890",
+    "lat": -6.27498,
+    "lng": 107.03072,
+    "panjang": 65.5,
+    "lebar": 14.0,
+    "tahun_bangun": 2005,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-15",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A28",
+    "nomor_aset": "AST-ALP-028",
+    "nama": "Jembatan Kawasan Sentra Timur KM 37+450",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 37+450",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 37+450",
+    "lat": -6.32372,
+    "lng": 107.1879,
+    "panjang": 76.3,
+    "lebar": 16.7,
+    "tahun_bangun": 2001,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-06-20",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A29",
+    "nomor_aset": "AST-ALP-029",
+    "nama": "JPO Sektor Barat KM 12+645",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "JPO",
+    "sta_km": "KM 12+650",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 12+650",
+    "lat": -6.27157,
+    "lng": 107.02201,
+    "panjang": 68.0,
+    "lebar": 5.3,
+    "tahun_bangun": 2016,
+    "tipe": "Rangka Baja & Beton Komposit",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-21",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A30",
+    "nomor_aset": "AST-ALP-030",
+    "nama": "Jembatan Overpass Arteri Kota-B KM 14+600",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 14+600",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 14+600",
+    "lat": -6.27561,
+    "lng": 107.03477,
+    "panjang": 70.4,
+    "lebar": 15.3,
+    "tahun_bangun": 2019,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Buruk",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-16",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": true,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A31",
+    "nomor_aset": "AST-ALP-031",
+    "nama": "Jembatan Interchange Simpang-A1 (Jalur A) KM 13+380",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Interchange",
+    "sta_km": "KM 13+380",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 13+380",
+    "lat": -6.27335,
+    "lng": 107.02716,
+    "panjang": 139.1,
+    "lebar": 19.4,
+    "tahun_bangun": 2005,
+    "tipe": "Box Girder Prategang",
+    "kondisi_global": "Buruk",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-17",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": true,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A32",
+    "nomor_aset": "AST-ALP-032",
+    "nama": "Jembatan Interchange Simpang Akhir KM 67+795",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Interchange",
+    "sta_km": "KM 68+000",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 68+000",
+    "lat": -6.42095,
+    "lng": 107.40095,
+    "panjang": 156.6,
+    "lebar": 19.0,
+    "tahun_bangun": 2019,
+    "tipe": "Box Girder Prategang",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-28",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A33",
+    "nomor_aset": "AST-ALP-033",
+    "nama": "Flyover Perlintasan Rel & Jalan Lokal KM 73+000",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Railway / Flyover",
+    "sta_km": "KM 73+000",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 73+000",
+    "lat": -6.43242,
+    "lng": 107.44179,
+    "panjang": 159.1,
+    "lebar": 17.4,
+    "tahun_bangun": 2016,
+    "tipe": "Flyover PC-U Girder Komposit",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-29",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A34",
+    "nomor_aset": "AST-ALP-034",
+    "nama": "Jembatan Jalan Lokal Sektor Timur KM 60+300",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Local Road",
+    "sta_km": "KM 60+300",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 60+300",
+    "lat": -6.40345,
+    "lng": 107.34529,
+    "panjang": 58.7,
+    "lebar": 10.7,
+    "tahun_bangun": 2005,
+    "tipe": "Beton Bertulang (T-Beam)",
+    "kondisi_global": "Buruk",
+    "nilai_kondisi": 3,
+    "tanggal_inspeksi": "2025-07-18",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": true,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A35",
+    "nomor_aset": "AST-ALP-035",
+    "nama": "Box Culvert Ramp Timur Sektor-A KM 09+776",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Box Culvert",
+    "sta_km": "KM 09+780",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 09+780",
+    "lat": -6.26964,
+    "lng": 107.00172,
+    "panjang": 23.8,
+    "lebar": 26.1,
+    "tahun_bangun": 2008,
+    "tipe": "Box Culvert Beton Bertulang",
+    "kondisi_global": "Buruk",
+    "nilai_kondisi": 3,
+    "tanggal_inspeksi": "2025-07-29",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": true,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 4,
+        "kondisi": "Kritis"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A36",
+    "nomor_aset": "AST-ALP-036",
+    "nama": "Jembatan Kanal Timur-2 KM 42+925",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Sungai / Kanal",
+    "sta_km": "KM 42+925",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 42+925",
+    "lat": -6.34419,
+    "lng": 107.22435,
+    "panjang": 103.3,
+    "lebar": 21.8,
+    "tahun_bangun": 2001,
+    "tipe": "Beton Prategang Bentang Sungai",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-08-05",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A37",
+    "nomor_aset": "AST-ALP-037",
+    "nama": "Jembatan Jalan Lokal Sektor-C KM 37+900",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Local Road",
+    "sta_km": "KM 37+900",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 37+900",
+    "lat": -6.32524,
+    "lng": 107.19178,
+    "panjang": 57.6,
+    "lebar": 11.7,
+    "tahun_bangun": 2019,
+    "tipe": "Beton Bertulang (T-Beam)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-06-20",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A38",
+    "nomor_aset": "AST-ALP-038",
+    "nama": "Jembatan Jalan Lokal Sektor-C KM 33+975",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Local Road",
+    "sta_km": "KM 33+975",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 33+975",
+    "lat": -6.31136,
+    "lng": 107.16492,
+    "panjang": 45.0,
+    "lebar": 9.2,
+    "tahun_bangun": 2001,
+    "tipe": "Beton Bertulang (T-Beam)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-06-30",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A39",
+    "nomor_aset": "AST-ALP-039",
+    "nama": "Jembatan IC Akses Tol Selatan KM 34+700",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Interchange",
+    "sta_km": "KM 34+700",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 34+700",
+    "lat": -6.316,
+    "lng": 107.17061,
+    "panjang": 141.9,
+    "lebar": 20.4,
+    "tahun_bangun": 2008,
+    "tipe": "Box Girder Prategang",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-06-25",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A40",
+    "nomor_aset": "AST-ALP-040",
+    "nama": "Jembatan Interchange Simpang-D2 KM 54+358",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Interchange",
+    "sta_km": "KM 54+360",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 54+360",
+    "lat": -6.38451,
+    "lng": 107.30276,
+    "panjang": 153.1,
+    "lebar": 18.5,
+    "tahun_bangun": 2012,
+    "tipe": "Box Girder Prategang",
+    "kondisi_global": "Buruk",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-06-24",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": true,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A41",
+    "nomor_aset": "AST-ALP-041",
+    "nama": "Jembatan Sektor Industri Tengah (Jalur A) KM 36+737",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 36+740",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 36+740",
+    "lat": -6.32015,
+    "lng": 107.18408,
+    "panjang": 71.7,
+    "lebar": 14.8,
+    "tahun_bangun": 2005,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-06-20",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A42",
+    "nomor_aset": "AST-ALP-042",
+    "nama": "Jembatan Jalan Lokal Sektor-D KM 50+700",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Local Road",
+    "sta_km": "KM 50+700",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 50+700",
+    "lat": -6.37279,
+    "lng": 107.27724,
+    "panjang": 60.7,
+    "lebar": 9.8,
+    "tahun_bangun": 1992,
+    "tipe": "Beton Bertulang (T-Beam)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-06-23",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A43",
+    "nomor_aset": "AST-ALP-043",
+    "nama": "Box Underpass Sektor-D KM 49+844",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Box Culvert",
+    "sta_km": "KM 49+850",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 49+850",
+    "lat": -6.36847,
+    "lng": 107.27223,
+    "panjang": 21.7,
+    "lebar": 24.3,
+    "tahun_bangun": 2012,
+    "tipe": "Box Culvert Beton Bertulang",
+    "kondisi_global": "Buruk",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-06-23",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": true,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A44",
+    "nomor_aset": "AST-ALP-044",
+    "nama": "Jembatan Interchange Simpang-D1 KM 47+130",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Interchange",
+    "sta_km": "KM 47+130",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 47+130",
+    "lat": -6.35729,
+    "lng": 107.25275,
+    "panjang": 158.5,
+    "lebar": 18.3,
+    "tahun_bangun": 1992,
+    "tipe": "Box Girder Prategang",
+    "kondisi_global": "Buruk",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-06-23",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": true,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A45",
+    "nomor_aset": "AST-ALP-045",
+    "nama": "Jembatan Sektor Industri Tengah (Jalur B) KM 36+737",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 36+740",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 36+740",
+    "lat": -6.32255,
+    "lng": 107.18408,
+    "panjang": 65.6,
+    "lebar": 16.9,
+    "tahun_bangun": 2016,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-06-19",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A46",
+    "nomor_aset": "AST-ALP-046",
+    "nama": "Jembatan Overpass Sektor Barat KM 15+410",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 15+400",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 15+400",
+    "lat": -6.27518,
+    "lng": 107.04038,
+    "panjang": 60.7,
+    "lebar": 14.0,
+    "tahun_bangun": 2001,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-15",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A47",
+    "nomor_aset": "AST-ALP-047",
+    "nama": "Jembatan Overpass Sektor Tengah KM 23+482",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 23+500",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 23+500",
+    "lat": -6.28534,
+    "lng": 107.09621,
+    "panjang": 69.3,
+    "lebar": 16.4,
+    "tahun_bangun": 1996,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-07",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A48",
+    "nomor_aset": "AST-ALP-048",
+    "nama": "Jembatan Simpang Lintas Selatan KM 67+250",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Interchange",
+    "sta_km": "KM 67+250",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 67+250",
+    "lat": -6.42221,
+    "lng": 107.39683,
+    "panjang": 153.6,
+    "lebar": 18.2,
+    "tahun_bangun": 1996,
+    "tipe": "Box Girder Prategang",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-25",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A49",
+    "nomor_aset": "AST-ALP-049",
+    "nama": "Jembatan Jalan Desa Sektor-D KM 55+829",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Local Road",
+    "sta_km": "KM 55+830",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 55+830",
+    "lat": -6.38947,
+    "lng": 107.31406,
+    "panjang": 50.6,
+    "lebar": 9.6,
+    "tahun_bangun": 2016,
+    "tipe": "Beton Bertulang (T-Beam)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-14",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A50",
+    "nomor_aset": "AST-ALP-050",
+    "nama": "Jembatan Kanal Industri-B KM 51+000",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Sungai / Kanal",
+    "sta_km": "KM 51+000",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 51+000",
+    "lat": -6.37147,
+    "lng": 107.27931,
+    "panjang": 122.5,
+    "lebar": 23.9,
+    "tahun_bangun": 2005,
+    "tipe": "Beton Prategang Bentang Sungai",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-06-24",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A51",
+    "nomor_aset": "AST-ALP-051",
+    "nama": "Jembatan Kanal Irigasi Timur KM 62+720",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Sungai / Kanal",
+    "sta_km": "KM 62+720",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 62+720",
+    "lat": -6.41139,
+    "lng": 107.36391,
+    "panjang": 103.2,
+    "lebar": 22.0,
+    "tahun_bangun": 2005,
+    "tipe": "Beton Prategang Bentang Sungai",
+    "kondisi_global": "Buruk",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-31",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": true,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A52",
+    "nomor_aset": "AST-ALP-052",
+    "nama": "Jembatan Sungai Sektor Tengah (Jalur B) KM 28+597",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Sungai / Kanal",
+    "sta_km": "KM 28+600",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 28+600",
+    "lat": -6.29764,
+    "lng": 107.12937,
+    "panjang": 115.6,
+    "lebar": 24.4,
+    "tahun_bangun": 1992,
+    "tipe": "Beton Prategang Bentang Sungai",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-08-01",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A53",
+    "nomor_aset": "AST-ALP-053",
+    "nama": "Jembatan Overpass Sektor Barat KM 09+140",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 09+140",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 09+140",
+    "lat": -6.26927,
+    "lng": 106.99718,
+    "panjang": 79.7,
+    "lebar": 16.7,
+    "tahun_bangun": 1992,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-22",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A54",
+    "nomor_aset": "AST-ALP-054",
+    "nama": "Jembatan Sungai Sektor Timur KM 41+000",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Sungai / Kanal",
+    "sta_km": "KM 41+000",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 41+000",
+    "lat": -6.33724,
+    "lng": 107.21148,
+    "panjang": 122.7,
+    "lebar": 24.2,
+    "tahun_bangun": 1992,
+    "tipe": "Beton Prategang Bentang Sungai",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-06-20",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A55",
+    "nomor_aset": "AST-ALP-055",
+    "nama": "Jembatan Sungai Utama Koridor KM 53+511",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Sungai / Kanal",
+    "sta_km": "KM 53+510",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 53+510",
+    "lat": -6.38158,
+    "lng": 107.29771,
+    "panjang": 125.1,
+    "lebar": 24.0,
+    "tahun_bangun": 2008,
+    "tipe": "Beton Prategang Bentang Sungai",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-30",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A56",
+    "nomor_aset": "AST-ALP-056",
+    "nama": "Jembatan Overpass Sektor Barat KM 04+390",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 04+390",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 04+390",
+    "lat": -6.26697,
+    "lng": 106.96187,
+    "panjang": 62.4,
+    "lebar": 15.7,
+    "tahun_bangun": 1996,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-24",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A57",
+    "nomor_aset": "AST-ALP-057",
+    "nama": "Jembatan Penghubung Timur KM 72+100",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Local Road",
+    "sta_km": "KM 72+100",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 72+100",
+    "lat": -6.43107,
+    "lng": 107.43481,
+    "panjang": 53.4,
+    "lebar": 10.6,
+    "tahun_bangun": 2005,
+    "tipe": "Beton Bertulang (T-Beam)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-25",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A58",
+    "nomor_aset": "AST-ALP-058",
+    "nama": "Jembatan Interchange Sektor Barat-1 KM 09+880",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Interchange",
+    "sta_km": "KM 09+880",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 09+880",
+    "lat": -6.2709,
+    "lng": 107.00156,
+    "panjang": 159.5,
+    "lebar": 17.9,
+    "tahun_bangun": 2019,
+    "tipe": "Box Girder Prategang",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-17",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A59",
+    "nomor_aset": "AST-ALP-059",
+    "nama": "Jembatan Interchange Sektor Barat-2 KM 09+865",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Interchange",
+    "sta_km": "KM 09+865",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 09+865",
+    "lat": -6.26969,
+    "lng": 107.00236,
+    "panjang": 162.9,
+    "lebar": 19.4,
+    "tahun_bangun": 2008,
+    "tipe": "Box Girder Prategang",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-17",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A60",
+    "nomor_aset": "AST-ALP-060",
+    "nama": "Jembatan Interchange Simpang Susun Barat KM 09+931",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Interchange",
+    "sta_km": "KM 09+930",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 09+930",
+    "lat": -6.27213,
+    "lng": 107.00193,
+    "panjang": 157.2,
+    "lebar": 17.0,
+    "tahun_bangun": 2008,
+    "tipe": "Box Girder Prategang",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-21",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A61",
+    "nomor_aset": "AST-ALP-061",
+    "nama": "JPO Gerbang Tol Sektor-01 KM 04+180",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "JPO",
+    "sta_km": "KM 04+180",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 04+180",
+    "lat": -6.26808,
+    "lng": 106.96122,
+    "panjang": 45.5,
+    "lebar": 2.6,
+    "tahun_bangun": 2005,
+    "tipe": "Rangka Baja & Beton Komposit",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-25",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A62",
+    "nomor_aset": "AST-ALP-062",
+    "nama": "Jembatan Overpass Akses Barat-01 KM 04+400",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 04+400",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 04+400",
+    "lat": -6.26698,
+    "lng": 106.96194,
+    "panjang": 60.7,
+    "lebar": 14.3,
+    "tahun_bangun": 2012,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-24",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A63",
+    "nomor_aset": "AST-ALP-063",
+    "nama": "Jembatan Overpass Permukiman Barat KM 07+860",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 07+860",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 07+860",
+    "lat": -6.27099,
+    "lng": 106.988,
+    "panjang": 57.1,
+    "lebar": 15.1,
+    "tahun_bangun": 2019,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-23",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A64",
+    "nomor_aset": "AST-ALP-064",
+    "nama": "Jembatan Overpass Arteri Barat KM 09+150",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 09+150",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 09+150",
+    "lat": -6.27048,
+    "lng": 106.99635,
+    "panjang": 58.3,
+    "lebar": 14.6,
+    "tahun_bangun": 2019,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-22",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A65",
+    "nomor_aset": "AST-ALP-065",
+    "nama": "Jembatan Overpass Sektor Barat KM 06+640",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 06+640",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 06+640",
+    "lat": -6.26799,
+    "lng": 106.97918,
+    "panjang": 59.7,
+    "lebar": 16.7,
+    "tahun_bangun": 2016,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-03",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A66",
+    "nomor_aset": "AST-ALP-066",
+    "nama": "Jembatan Overpass Sektor Barat KM 06+296",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 06+300",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 06+300",
+    "lat": -6.27023,
+    "lng": 106.97579,
+    "panjang": 58.8,
+    "lebar": 14.5,
+    "tahun_bangun": 2016,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Buruk",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-23",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": true,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A67",
+    "nomor_aset": "AST-ALP-067",
+    "nama": "Jembatan Overpass Akses Kota-A KM 15+399",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 15+400",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 15+400",
+    "lat": -6.27517,
+    "lng": 107.04121,
+    "panjang": 64.2,
+    "lebar": 16.9,
+    "tahun_bangun": 1992,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-15",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A68",
+    "nomor_aset": "AST-ALP-068",
+    "nama": "Jembatan Overpass Sektor Tengah KM 25+440",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 25+450",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 25+450",
+    "lat": -6.28921,
+    "lng": 107.1084,
+    "panjang": 77.5,
+    "lebar": 15.9,
+    "tahun_bangun": 1996,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-07",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A69",
+    "nomor_aset": "AST-ALP-069",
+    "nama": "Jembatan Koridor Sektor-C KM 34+950",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 34+950",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 34+950",
+    "lat": -6.31679,
+    "lng": 107.17226,
+    "panjang": 73.6,
+    "lebar": 16.0,
+    "tahun_bangun": 2019,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Buruk",
+    "nilai_kondisi": 3,
+    "tanggal_inspeksi": "2025-06-25",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A70",
+    "nomor_aset": "AST-ALP-070",
+    "nama": "Jembatan Kawasan Manufaktur-B KM 47+275",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 47+275",
+    "lokasi": "Sektor Timur (KM 45–73) · STA 47+275",
+    "lat": -6.35903,
+    "lng": 107.25374,
+    "panjang": 67.9,
+    "lebar": 15.2,
+    "tahun_bangun": 2008,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-06-23",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A71",
+    "nomor_aset": "AST-ALP-071",
+    "nama": "Jembatan Interchange Simpang-A1 (Jalur B) KM 13+380",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Interchange",
+    "sta_km": "KM 13+380",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 13+380",
+    "lat": -6.27215,
+    "lng": 107.02716,
+    "panjang": 140.8,
+    "lebar": 18.8,
+    "tahun_bangun": 2016,
+    "tipe": "Box Girder Prategang",
+    "kondisi_global": "Buruk",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-17",
+    "pml_rutin": false,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": true,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A72",
+    "nomor_aset": "AST-ALP-072",
+    "nama": "Jembatan Overpass Sektor Barat KM 06+150",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 06+150",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 06+150",
+    "lat": -6.27017,
+    "lng": 106.97472,
+    "panjang": 68.7,
+    "lebar": 15.0,
+    "tahun_bangun": 2012,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-24",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A73",
+    "nomor_aset": "AST-ALP-073",
+    "nama": "Jembatan Overpass Residensial Barat KM 11+252",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Overpass",
+    "sta_km": "KM 11+250",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 11+250",
+    "lat": -6.27177,
+    "lng": 107.0122,
+    "panjang": 79.3,
+    "lebar": 16.0,
+    "tahun_bangun": 1992,
+    "tipe": "Beton Prategang (PC-I Girder)",
+    "kondisi_global": "Sedang",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-17",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A74",
+    "nomor_aset": "AST-ALP-074",
+    "nama": "JPO Sektor Barat KM 05+450",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "JPO",
+    "sta_km": "KM 05+450",
+    "lokasi": "Sektor Barat (KM 04–20) · STA 05+450",
+    "lat": -6.26745,
+    "lng": 106.96963,
+    "panjang": 52.5,
+    "lebar": 3.2,
+    "tahun_bangun": 2012,
+    "tipe": "Rangka Baja & Beton Komposit",
+    "kondisi_global": "Buruk",
+    "nilai_kondisi": 3,
+    "tanggal_inspeksi": "2025-07-28",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": false,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 0,
+        "kondisi": "Baik"
+      }
+    ]
+  },
+  {
+    "id": "BUJT-A75",
+    "nomor_aset": "AST-ALP-075",
+    "nama": "Jembatan Jalan Lokal Sektor Tengah KM 29+738",
+    "ruas": "KORIDOR TOL ALPHA (BUJT-01)",
+    "kategori_aset": "Local Road",
+    "sta_km": "KM 29+740",
+    "lokasi": "Sektor Tengah (KM 20–45) · STA 29+740",
+    "lat": -6.30174,
+    "lng": 107.13783,
+    "panjang": 44.5,
+    "lebar": 9.3,
+    "tahun_bangun": 2016,
+    "tipe": "Beton Bertulang (T-Beam)",
+    "kondisi_global": "Buruk",
+    "nilai_kondisi": 2,
+    "tanggal_inspeksi": "2025-07-01",
+    "pml_rutin": true,
+    "pml_khusus": false,
+    "rehabilitasi": false,
+    "penanganan_darurat": true,
+    "status_bujt": "Draft",
+    "elemen": [
+      {
+        "wbs_id": "WBS-1-1-1",
+        "nama": "Fondasi Tiang",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-1-2-1",
+        "nama": "Dinding Pier + Abutment",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      },
+      {
+        "wbs_id": "WBS-2-1-1",
+        "nama": "Gelagar Utama",
+        "nk": 0,
+        "kondisi": "Baik"
+      },
+      {
+        "wbs_id": "WBS-2-2-1",
+        "nama": "Struktur Lantai",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-2-3-1",
+        "nama": "Siar Muai",
+        "nk": 3,
+        "kondisi": "Rusak Berat"
+      },
+      {
+        "wbs_id": "WBS-2-4-1",
+        "nama": "Elastomer/Bearing",
+        "nk": 2,
+        "kondisi": "Rusak Sedang"
+      },
+      {
+        "wbs_id": "WBS-3-1-1",
+        "nama": "Railing",
+        "nk": 1,
+        "kondisi": "Rusak Ringan"
+      }
+    ]
+  }
+]

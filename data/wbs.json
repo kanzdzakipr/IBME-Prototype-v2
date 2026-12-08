@@ -1,0 +1,123 @@
+{
+  "id": "WBS-0",
+  "code": "WBS-0",
+  "name": "Proyek Pemeliharaan dan Perawatan Jembatan Beton",
+  "children": [
+    {
+      "id": "WBS-1",
+      "code": "WBS-1",
+      "name": "Bangunan Bawah",
+      "children": [
+        {
+          "id": "WBS-1-1",
+          "code": "WBS-1-1",
+          "name": "Fondasi",
+          "children": [
+            {"id": "WBS-1-1-1", "code": "WBS-1-1-1", "name": "Fondasi Tiang"},
+            {"id": "WBS-1-1-2", "code": "WBS-1-1-2", "name": "Pilecap"}
+          ]
+        },
+        {
+          "id": "WBS-1-2",
+          "code": "WBS-1-2",
+          "name": "Pier & Abutment",
+          "children": [
+            {"id": "WBS-1-2-1", "code": "WBS-1-2-1", "name": "Dinding Pier + Abutment"},
+            {"id": "WBS-1-2-2", "code": "WBS-1-2-2", "name": "Pier Head"},
+            {"id": "WBS-1-2-3", "code": "WBS-1-2-3", "name": "Drainase Pier"}
+          ]
+        },
+        {
+          "id": "WBS-1-3",
+          "code": "WBS-1-3",
+          "name": "Tanah Timbunan",
+          "children": [
+            {"id": "WBS-1-3-1", "code": "WBS-1-3-1", "name": "Tanah Timbunan Jalan Pendekat"},
+            {"id": "WBS-1-3-2", "code": "WBS-1-3-2", "name": "Wing Wall"}
+          ]
+        },
+        {
+          "id": "WBS-1-4",
+          "code": "WBS-1-4",
+          "name": "Struktur Penahan Tanah Jalan Pendekat",
+          "children": []
+        },
+        {
+          "id": "WBS-1-5",
+          "code": "WBS-1-5",
+          "name": "Perkerasan Jalan Pendekat",
+          "children": [
+            {"id": "WBS-1-5-1", "code": "WBS-1-5-1", "name": "Perkerasan Fleksibel Jalan Pendekat"},
+            {"id": "WBS-1-5-2", "code": "WBS-1-5-2", "name": "Pelat Injak"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WBS-2",
+      "code": "WBS-2",
+      "name": "Bangunan Atas",
+      "children": [
+        {
+          "id": "WBS-2-1",
+          "code": "WBS-2-1",
+          "name": "Gelagar",
+          "children": [
+            {"id": "WBS-2-1-1", "code": "WBS-2-1-1", "name": "Gelagar Utama"},
+            {"id": "WBS-2-1-2", "code": "WBS-2-1-2", "name": "Diafragma"},
+            {"id": "WBS-2-1-3", "code": "WBS-2-1-3", "name": "Drainase Gelagar"}
+          ]
+        },
+        {
+          "id": "WBS-2-2",
+          "code": "WBS-2-2",
+          "name": "Sistem Lantai",
+          "children": [
+            {"id": "WBS-2-2-1", "code": "WBS-2-2-1", "name": "Struktur Lantai"},
+            {"id": "WBS-2-2-2", "code": "WBS-2-2-2", "name": "Lapis Permukaan Sistem Lantai"},
+            {"id": "WBS-2-2-3", "code": "WBS-2-2-3", "name": "Trotoar dan Kerb"}
+          ]
+        },
+        {
+          "id": "WBS-2-3",
+          "code": "WBS-2-3",
+          "name": "Sambungan Siar Muai",
+          "children": [
+            {"id": "WBS-2-3-1", "code": "WBS-2-3-1", "name": "Sambungan/Siar Muai Aspal"}
+          ]
+        },
+        {
+          "id": "WBS-2-4",
+          "code": "WBS-2-4",
+          "name": "Landasan/Bearing",
+          "children": [
+            {"id": "WBS-2-4-1", "code": "WBS-2-4-1", "name": "Elastomer"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WBS-3",
+      "code": "WBS-3",
+      "name": "Perlengkapan",
+      "children": [
+        {
+          "id": "WBS-3-1",
+          "code": "WBS-3-1",
+          "name": "Pengaman Pengguna Jalan",
+          "children": [
+            {"id": "WBS-3-1-1", "code": "WBS-3-1-1", "name": "Struktur Sandaran Railing"}
+          ]
+        },
+        {
+          "id": "WBS-3-2",
+          "code": "WBS-3-2",
+          "name": "Penerangan",
+          "children": [
+            {"id": "WBS-3-2-1", "code": "WBS-3-2-1", "name": "Sistem Penerangan"}
+          ]
+        }
+      ]
+    }
+  ]
+}

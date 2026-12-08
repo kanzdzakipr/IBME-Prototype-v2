@@ -1,0 +1,41 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.venv/
+*.egg-info/
+
+# Runtime database (auto-created & auto-seeded by database.py on first startup)
+data/bridge.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+
+# Runtime session storage (auto-recreated by app.py on startup)
+data/sessions/*
+!data/sessions/.gitkeep
+
+# Uploaded inspection photos (user-generated at runtime)
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Internal reference PDFs, portable CLI binaries & local backups
+docs/reference/
+backups/
+tools/
+MIGRASI-VERIFIKASI.json
+1784170555738_start.bat
+
+# Logs & OS / editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

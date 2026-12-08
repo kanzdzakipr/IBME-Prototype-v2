@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64">
+  <title>IBME</title>
+  <rect width="64" height="64" rx="9" fill="#142D3B"/>
+  <path d="M10 31Q32 5 54 31" fill="none" stroke="#B9693D" stroke-width="4" stroke-linecap="round"/>
+  <path d="M11 35H53M22 38V50M42 38V50M25 24V31M39 24V31" fill="none" stroke="#F4F5F6" stroke-width="3.5"/>
+  <circle cx="10" cy="31" r="3" fill="#B9693D"/>
+  <circle cx="32" cy="18" r="3" fill="#B9693D"/>
+  <circle cx="54" cy="31" r="3" fill="#B9693D"/>
+</svg>
