@@ -1,0 +1,10 @@
+[build]
+  publish = "netlify-public"
+
+# Reverse proxy semua request (HTML, API, static, login) ke backend Python Flask.
+# GANTI URL di bawah ini dengan URL layanan Render / Railway / VPS Anda setelah backend live.
+[[redirects]]
+  from = "/*"
+  to = "https://ibme-prototype-v2.onrender.com/:splat"
+  status = 200
+  force = true

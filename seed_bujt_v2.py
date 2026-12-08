@@ -391,18 +391,18 @@ def build_dataset():
 
 
 def seed_all(call_init=True):
-    from database import init_db
+    from database import init_db, get_db, IS_VERCEL
     bridges_json, bridge_rows, inspeksi_rows, pemeliharaan_rows = build_dataset()
-    os.makedirs(os.path.dirname(JSON_PATH), exist_ok=True)
-    with open(JSON_PATH, 'w', encoding='utf-8') as f:
-        json.dump(bridges_json, f, ensure_ascii=False, indent=2)
-    print(f'[SEED v2] Wrote {len(bridges_json)} anonymized BUJT bridges -> {JSON_PATH}')
+    if not IS_VERCEL:
+        os.makedirs(os.path.dirname(JSON_PATH), exist_ok=True)
+        with open(JSON_PATH, 'w', encoding='utf-8') as f:
+            json.dump(bridges_json, f, ensure_ascii=False, indent=2)
+        print(f'[SEED v2] Wrote {len(bridges_json)} anonymized BUJT bridges -> {JSON_PATH}')
 
     if call_init:
         init_db(auto_seed=False)
 
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
+    conn = get_db()
     c = conn.cursor()
 
     # Bersihkan data lama agar bersih untuk IBME 2.0

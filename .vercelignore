@@ -1,0 +1,37 @@
+# Heavy local binaries and internal reference documents
+tools/
+docs/
+backups/
+
+# Local Python environments and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local Windows scripts and logs
+*.bat
+*.log
+BUKA-LOKAL.txt
+PETUNJUK-SETUP-LOKAL.txt
+PETUNJUK-DEPLOY-HOSTINGER-VPS.txt
+
+# Local secrets and runtime state (fresh DB is auto-seeded in /tmp on Vercel)
+.env
+.env.*
+data/sessions/
+data/bridge.db
+data/*.db-*
+data/local/
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Other hosting configs
+netlify-public/
+netlify.toml
+render.yaml
+Dockerfile
+docker-compose.yml
+MIGRASI-VERIFIKASI.json

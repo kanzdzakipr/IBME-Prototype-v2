@@ -1,13 +1,27 @@
 import sqlite3
 import os
 import json
+import shutil
+import tempfile
 from werkzeug.security import generate_password_hash
 
-DB_PATH = os.path.join(os.path.dirname(__file__), 'data', 'bridge.db')
+IS_VERCEL = bool(os.environ.get('VERCEL'))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BUNDLED_DB_PATH = os.path.join(BASE_DIR, 'data', 'bridge.db')
+DB_PATH = os.environ.get('DB_PATH') or (
+    os.path.join(tempfile.gettempdir(), 'ibme_bridge.db') if IS_VERCEL else BUNDLED_DB_PATH
+)
+UPLOAD_DIR = os.environ.get('UPLOAD_DIR') or (
+    os.path.join(tempfile.gettempdir(), 'ibme_uploads')
+    if IS_VERCEL
+    else os.path.join(BASE_DIR, 'static', 'uploads')
+)
 
 
 def get_db():
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+    if IS_VERCEL and not os.path.exists(DB_PATH) and os.path.exists(BUNDLED_DB_PATH):
+        shutil.copy2(BUNDLED_DB_PATH, DB_PATH)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn

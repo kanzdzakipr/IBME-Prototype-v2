@@ -26,9 +26,10 @@ data/sessions/*
 static/uploads/*
 !static/uploads/.gitkeep
 
-# Internal reference PDFs & local backups (excluded for anonymization & light repo size)
+# Internal reference PDFs, portable CLI binaries & local backups
 docs/reference/
 backups/
+tools/
 MIGRASI-VERIFIKASI.json
 1784170555738_start.bat
 

@@ -19,10 +19,9 @@ def settings():
     db.close()
 
     # System info
-    from database import DB_PATH
+    from database import DB_PATH, UPLOAD_DIR
     db_size = os.path.getsize(DB_PATH) / 1024 if os.path.exists(DB_PATH) else 0
-    upload_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'static', 'uploads')
-    upload_count = len(os.listdir(upload_dir)) if os.path.exists(upload_dir) else 0
+    upload_count = len(os.listdir(UPLOAD_DIR)) if os.path.exists(UPLOAD_DIR) else 0
 
     sys_info = {
         'python_version': sys.version.split()[0],

@@ -1,5 +1,6 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, send_from_directory
 from flask_session import Session
+from werkzeug.middleware.proxy_fix import ProxyFix
 from extensions import limiter
 import os
 
@@ -9,7 +10,7 @@ try:
 except ImportError:
     pass
 
-from database import init_db, get_db
+from database import init_db, get_db, IS_VERCEL, UPLOAD_DIR
 from routes.auth import auth_bp
 from routes.dashboard import dashboard_bp
 from routes.portfolio import portfolio_bp
@@ -29,7 +30,13 @@ from routes.testing_guide import bp as testing_guide_bp
 from routes.evidence_lab import bp as evidence_lab_bp, init_evidence_lab
 from routes.innovation_eval import bp as innovation_eval_bp, init_innovation_eval
 
-app = Flask(__name__)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+app = Flask(
+    __name__,
+    template_folder=os.path.join(BASE_DIR, 'templates'),
+    static_folder=os.path.join(BASE_DIR, 'static'),
+)
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_prefix=1)
 
 _secret = os.environ.get('SECRET_KEY')
 if not _secret:
@@ -38,18 +45,21 @@ if not _secret:
     _secret = 'dev-insecure-ibme-v2-2026'
 app.secret_key = _secret
 
-app.config['SESSION_TYPE'] = 'filesystem'
-app.config['SESSION_FILE_DIR'] = os.path.join(os.path.dirname(__file__), 'data', 'sessions')
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024
 app.config['SESSION_COOKIE_HTTPONLY'] = True
 app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
-if os.environ.get('HTTPS_ENABLED'):
+if os.environ.get('HTTPS_ENABLED', '1' if IS_VERCEL else '0') == '1':
     app.config['SESSION_COOKIE_SECURE'] = True
 
-os.makedirs(app.config['SESSION_FILE_DIR'], exist_ok=True)
-os.makedirs(os.path.join(os.path.dirname(__file__), 'static', 'uploads'), exist_ok=True)
+if IS_VERCEL:
+    os.makedirs(UPLOAD_DIR, exist_ok=True)
+else:
+    app.config['SESSION_TYPE'] = 'filesystem'
+    app.config['SESSION_FILE_DIR'] = os.path.join(os.path.dirname(__file__), 'data', 'sessions')
+    os.makedirs(app.config['SESSION_FILE_DIR'], exist_ok=True)
+    os.makedirs(UPLOAD_DIR, exist_ok=True)
+    Session(app)
 
-Session(app)
 limiter.init_app(app)
 
 app.register_blueprint(auth_bp)
@@ -85,6 +95,12 @@ def root():
     except Exception:
         pass
     return render_template('homepage.html', stats=stats)
+
+
+if IS_VERCEL:
+    @app.route('/static/uploads/<path:filename>')
+    def serve_vercel_upload(filename):
+        return send_from_directory(UPLOAD_DIR, filename)
 
 
 @app.errorhandler(403)

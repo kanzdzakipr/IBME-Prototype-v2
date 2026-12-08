@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from database import get_db
+from database import get_db, UPLOAD_DIR
 from routes.dashboard import login_required
 import os, uuid
 from werkzeug.utils import secure_filename
@@ -7,7 +7,6 @@ from werkzeug.utils import secure_filename
 pemeliharaan_bp = Blueprint('pemeliharaan', __name__)
 
 ALLOWED_EXT = {'.jpg', '.jpeg', '.png', '.webp', '.gif'}
-UPLOAD_DIR  = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'static', 'uploads')
 
 
 def _save_file(file_obj, prefix=''):
@@ -17,6 +16,7 @@ def _save_file(file_obj, prefix=''):
     if ext not in ALLOWED_EXT:
         return None
     fname = f"{prefix}{uuid.uuid4().hex}{ext}"
+    os.makedirs(UPLOAD_DIR, exist_ok=True)
     file_obj.save(os.path.join(UPLOAD_DIR, fname))
     return f'uploads/{fname}'
 

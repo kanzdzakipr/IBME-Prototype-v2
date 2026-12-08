@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, jsonify, session, redirect, url_for, flash
-from database import get_db
+from database import get_db, UPLOAD_DIR
 from routes.dashboard import login_required, role_required
 import json, os, uuid
 from werkzeug.utils import secure_filename
@@ -114,9 +114,8 @@ def upload_foto():
         return jsonify({'error': f'Tipe file tidak diizinkan ({ext})'}), 400
 
     fname = f"{uuid.uuid4().hex}{ext}"
-    upload_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'static', 'uploads')
-    os.makedirs(upload_dir, exist_ok=True)
-    file.save(os.path.join(upload_dir, fname))
+    os.makedirs(UPLOAD_DIR, exist_ok=True)
+    file.save(os.path.join(UPLOAD_DIR, fname))
 
     return jsonify({'success': True, 'path': f'uploads/{fname}'})
 
